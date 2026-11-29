@@ -1,19 +1,33 @@
 {
     "current":  {
-                    "version":  "1.7.3",
+                    "version":  "1.7.4",
                     "date":  "2026-11-29",
                     "setup":  {
-                                  "file":  "Sunlight-Setup-1.7.3.exe",
-                                  "size":  19024384,
-                                  "sha256":  "359939002c0bec4420f0eb7db3df763ac149651206f7f60c3578bb12403b8624"
+                                  "file":  "Sunlight-Setup-1.7.4.exe",
+                                  "size":  19065344,
+                                  "sha256":  "368fecf6acc0215efb3b69f22ad0aaf7d846f9e24e2b9701867728b1c86d9fce"
                               },
                     "zip":  {
-                                "file":  "Sunlight-Windows-1.7.3.zip",
-                                "size":  18860452,
-                                "sha256":  "44b2f473de39be9b509fe620b21dbda9e99d144af7822c600f4c3b545ef7b7a6"
+                                "file":  "Sunlight-Windows-1.7.4.zip",
+                                "size":  18901847,
+                                "sha256":  "c9c5f3e71769b45243c213f9de0a0f80089095cdc1dee4f02045b880fbf0dbc5"
                             }
                 },
     "previous":  [
+                     {
+                         "version":  "1.7.3",
+                         "date":  "2026-11-29",
+                         "setup":  {
+                                       "file":  "versions/Sunlight-Setup-1.7.3.exe",
+                                       "size":  19024384,
+                                       "sha256":  "359939002c0bec4420f0eb7db3df763ac149651206f7f60c3578bb12403b8624"
+                                   },
+                         "zip":  {
+                                     "file":  "versions/Sunlight-Windows-1.7.3.zip",
+                                     "size":  18860452,
+                                     "sha256":  "44b2f473de39be9b509fe620b21dbda9e99d144af7822c600f4c3b545ef7b7a6"
+                                 }
+                     },
                      {
                          "version":  "1.7.2",
                          "date":  "2026-11-29",
@@ -68,20 +82,6 @@
                                      "file":  "versions/Sunlight-Windows-1.6.1.zip",
                                      "size":  19413600,
                                      "sha256":  "db520d2404df21352cf797bca389385d59197118a1b824e2d21a7b5e31090c05"
-                                 }
-                     },
-                     {
-                         "version":  "1.6.0",
-                         "date":  "2026-11-25",
-                         "setup":  {
-                                       "file":  "versions/Sunlight-Setup-1.6.0.exe",
-                                       "size":  19573248,
-                                       "sha256":  "36986e9042daaca8b98f5ea846a84042db5171f57fc783928e5054458cb65120"
-                                   },
-                         "zip":  {
-                                     "file":  "versions/Sunlight-Windows-1.6.0.zip",
-                                     "size":  19409715,
-                                     "sha256":  "12e4f03cb3cff53723f92e7206c37d90497c0ecaabaff78b70aa3bcc7e09bcfb"
                                  }
                      }
                  ]

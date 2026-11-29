@@ -16,7 +16,7 @@
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="shell masthead">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Sunlight</a>
-    <nav aria-label="페이지 목차"><a href="#install">설치</a><a href="#guide">사용 안내</a><a href="#backup">백업</a><a href="#help">도움말</a></nav>
+    <nav aria-label="페이지 목차"><a href="#about">소개</a><a href="#install">설치</a><a href="#guide">사용 안내</a><a href="#backup">백업</a><a href="#help">도움말</a></nav>
   </header>
 
   <main id="main" class="shell">
@@ -39,6 +39,67 @@
         </figure>
     </section>
 
+    <section id="about" class="block about" aria-labelledby="about-title">
+      <h2 id="about-title">Sunlight 알아보기</h2>
+      <p class="about-lead">영어 논문 PDF를 한국어로 읽고 정리하는 Windows 앱입니다. PDF를 넣으면 원문과 같은 모양의 한국어 번역 PDF를 만들고, 근거가 붙은 요약을 정리하고, 읽다가 막히는 곳은 그 논문을 아는 AI에게 바로 물어볼 수 있습니다. 강의자료나 일반 문서도 같은 방식으로 읽을 수 있고, PDF와 메모는 모두 내 PC에 저장됩니다.</p>
+
+      <article class="feature wide" aria-labelledby="f-translate">
+        <div class="feature-copy">
+          <h3 id="f-translate">원문 모양 그대로 나오는 번역 PDF</h3>
+          <p>논문 텍스트를 AI 채팅창에 붙여 넣어 번역하면, 2단 편집의 문장 순서가 섞이기 쉽고 수식과 기호가 깨지며 그림과 표는 빠집니다. 긴 논문은 중간에 잘리고, 결과도 PDF가 아니라 긴 글 한 덩어리입니다.</p>
+          <p>Sunlight는 PDF에서 문단·그림·표·수식의 위치를 먼저 읽고, 문단만 번역해 <strong>원래 자리에 한국어로 다시 앉힙니다.</strong> 그림, 표, 수식, 쪽 번호와 저자 정보는 원문 그대로 남아서, 번역 PDF를 원문처럼 넘겨 가며 읽을 수 있습니다.</p>
+        </div>
+        <figure>
+          <a class="shot" href="images/translate-side.webp" tabindex="-1"><img src="images/translate-side.webp" width="1600" height="861" alt="Attention Is All You Need 3쪽을 병렬로 본 화면. 왼쪽 원문과 오른쪽 번역 모두 Transformer 구조 그림이 같은 자리에 있고, 그림 설명과 본문만 한국어로 바뀌었다." loading="lazy" decoding="async"></a>
+          <figcaption><span>병렬 보기: 왼쪽 원문, 오른쪽 번역 PDF. 그림은 그대로 두고 글만 바뀝니다.</span><a href="images/translate-side.webp" aria-label="병렬 보기 원본 크기로 보기">원본 보기</a></figcaption>
+        </figure>
+        <div class="feature-copy">
+          <ul class="points">
+            <li><strong>용어가 흔들리지 않습니다.</strong> 번역을 시작하기 전에 그 논문의 핵심 용어로 용어집을 만들고, 모든 쪽에서 같은 말로 옮깁니다.</li>
+            <li><strong>전문 용어는 영어 그대로 둡니다.</strong> "residual connection을 적용한 뒤"처럼 문장만 자연스러운 한국어로 바꾸고, 어색한 음차(레지듀얼 커넥션)는 쓰지 않습니다.</li>
+            <li><strong>수식·숫자·인용 번호는 그대로 옮깁니다.</strong> <em>N</em> = 6, LayerNorm(<em>x</em> + Sublayer(<em>x</em>)), [11] 같은 표기가 바뀌지 않고, 굵게·기울임도 유지됩니다.</li>
+            <li><strong>긴 논문도 끝까지 번역합니다.</strong> 쪽마다 나눠 번역하고, 실패한 쪽만 다시 번역할 수 있습니다. 한 쪽을 다시 번역해도 다른 쪽 번역은 그대로 남습니다.</li>
+          </ul>
+          <p>화면에서는 <strong>원문 · 번역 · 병렬</strong> 보기를 오가고, <strong>번역 PDF</strong>나 원문과 번역을 한 쪽씩 번갈아 담은 <strong>원문+번역 PDF</strong>로 내보낼 수 있습니다. 번역 PDF의 글꼴도 고를 수 있습니다.</p>
+        </div>
+        <figure>
+          <a class="shot" href="images/translate-detail.webp" tabindex="-1"><img src="images/translate-detail.webp" width="1600" height="293" alt="3.1절 Encoder와 Decoder 문단의 원문과 번역. 번역에서도 N = 6, LayerNorm(x + Sublayer(x)), d_model = 512 같은 수식과 residual connection 같은 용어가 그대로 남아 있다." loading="lazy" decoding="async"></a>
+          <figcaption><span>같은 쪽의 문단을 확대한 모습. 수식과 전문 용어는 그대로, 문장은 한국어로.</span><a href="images/translate-detail.webp" aria-label="번역 문단 확대 원본 크기로 보기">원본 보기</a></figcaption>
+        </figure>
+      </article>
+
+      <article class="feature" aria-labelledby="f-summary">
+        <div class="feature-copy">
+          <h3 id="f-summary">근거가 붙는 요약과, 논문을 아는 AI와의 대화</h3>
+          <p><strong>요약</strong>은 문제·방법·결과를 세 줄로 정리하고, 줄마다 근거가 된 원문 문장과 쪽 번호를 붙입니다. 요약이 끝나면 그 근거를 원문과 다시 대조해, 원문에서 확인되지 않은 내용은 따로 표시합니다. 그 아래에 핵심 용어 풀이, 연구 설계와 한계까지 담은 개요, 더 생각해 볼 질문이 이어집니다. 실험 규모가 작거나 결과에 단서가 있으면 그 한계도 함께 적습니다.</p>
+          <p><strong>대화</strong>에서는 논문 내용을 바탕으로 질문에 답하고, 답의 근거가 된 쪽을 (p.2)처럼 함께 적습니다. 논문에 없는 내용은 없다고 말합니다. 읽다가 문장을 드래그해 <strong>번역</strong>·<strong>설명</strong>·<strong>질문</strong>을 누르거나, <strong>영역 선택</strong>으로 그림·표·수식을 잘라 물어볼 수도 있습니다. 받은 답은 메모에 추가해 둘 수 있습니다.</p>
+          <p class="sub">문서 종류를 강의자료로 바꾸면 개념과 응용 중심으로, 일반 문서로 바꾸면 번역과 요약 중심으로 정리합니다.</p>
+        </div>
+        <div class="panel-pair">
+          <figure>
+            <a class="shot" href="images/summary-panel.webp" tabindex="-1"><img src="images/summary-panel.webp" width="632" height="1176" alt="요약 탭. AI 근거 대조 완료 표시 아래 3줄 요약이 있고, 각 줄 밑에 2쪽, 10쪽, 8쪽의 원문 인용이 붙어 있다." loading="lazy" decoding="async"></a>
+            <figcaption><span>요약: 줄마다 원문 근거와 쪽</span></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="images/chat-panel.webp" tabindex="-1"><img src="images/chat-panel.webp" width="632" height="1176" alt="대화 탭. self-attention이 RNN보다 나은 이유를 묻자 병렬 계산과 먼 단어 사이의 연결을 들어 설명하고, 각 문단 끝에 p.2, p.6 같은 쪽 번호를 붙였다." loading="lazy" decoding="async"></a>
+            <figcaption><span>대화: 논문 근거와 쪽 번호로 답변</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="more-features">
+        <h3>그 밖에</h3>
+        <ul>
+          <li><strong>메모와 강조</strong>: 문장을 강조하고 메모를 남기면 논문마다 <code>notes.md</code> 파일로도 정리됩니다.</li>
+          <li><strong>라이브러리</strong>: 폴더로 나누고, 제목·파일명·메모까지 검색합니다. 홈의 이어 읽기로 읽던 쪽에서 다시 시작합니다.</li>
+          <li><strong>논문 비교표</strong>: 여러 논문을 연구 방법·결과 같은 항목으로 나란히 정리하고 Excel·CSV로 저장합니다.</li>
+          <li><strong>여러 창</strong>: 논문 여러 편을 각각의 창에 띄워 오가며 읽습니다.</li>
+          <li><strong>휴대폰·Google Drive</strong>: 휴대폰에서 PC의 라이브러리를 읽고, Drive의 PDF를 바로 추가합니다.</li>
+          <li><strong>백업</strong>: 라이브러리 전체를 ZIP 하나로 백업하고 복원합니다.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="install" class="block start" aria-labelledby="install-title">
       <h2 id="install-title">설치하고 첫 PDF 열기</h2>
       <ol class="steps">
@@ -46,7 +107,7 @@
           <figure class="step-shot"><a class="shot" href="images/setup-install.webp" tabindex="-1"><img src="images/setup-install.webp" width="544" height="561" alt="Sunlight 설치 창. 설치 폴더와 바탕 화면 바로 가기 선택 아래 닫기와 설치 버튼이 있다." loading="lazy" decoding="async"></a></figure></li>
         <li><strong>설치 완료</strong>가 보이면 <strong>Sunlight 열기</strong>를 누르세요. 다음부터는 시작 메뉴에서 Sunlight를 열 수 있습니다.
           <figure class="step-shot"><a class="shot" href="images/setup-done.webp" tabindex="-1"><img src="images/setup-done.webp" width="544" height="599" alt="설치 완료 창. 설치된 폴더 경로 아래 Sunlight 열기 버튼이 있다." loading="lazy" decoding="async"></a></figure></li>
-        <li><strong>⋯ → 설정</strong>에서 구독 중인 AI(Codex, Claude, Gemini)를 고르고 <strong>연결하기</strong>를 눌러 평소 쓰는 계정으로 로그인하세요. API 키는 필요 없습니다.</li>
+        <li><strong>⋯ → 설정</strong>에서 사용할 AI(Codex, Claude, Gemini)를 고르고 <strong>연결하기</strong>를 눌러 계정에 로그인하세요. API 키는 필요 없습니다.</li>
         <li>홈에서 <strong>PDF 추가</strong>를 누르거나 PDF를 창에 끌어다 놓으세요. 번역과 요약이 함께 시작됩니다. Google Drive에 있는 파일은 <strong>PDF 추가 ▾ → Google Drive에서 선택</strong>으로 고르세요.</li>
       </ol>
       <p class="start-help"><a href="#warning-text">다운로드나 실행이 막힐 때</a> · 이미 쓰고 있다면 <a href="#update">기존 앱 업데이트하기</a></p>
@@ -68,9 +129,9 @@
       </article>
       <article class="feature" aria-labelledby="ai-title">
         <div class="feature-copy">
-          <h3 id="ai-title">구독 중인 AI로 번역·요약하기</h3>
-          <p>PDF를 추가하면 원문 배치를 살린 번역 PDF와 요약이 만들어집니다. 읽다가 모르는 문장은 드래그한 뒤 <strong>번역</strong>이나 <strong>설명</strong>을 누르면 읽던 곳에서 바로 답을 볼 수 있습니다.</p>
-          <p>모든 요청은 <strong>⋯ → 설정</strong>에서 연결한 내 AI 계정(Codex, Claude, Gemini)으로 처리되고, 사용량은 그 계정의 요금제에서 차감됩니다. Sunlight에 따로 내는 돈은 없습니다.</p>
+          <h3 id="ai-title">문장을 골라 번역·설명 받기</h3>
+          <p>읽다가 막히는 문장을 드래그하면 작은 도구 막대가 뜹니다. <strong>번역</strong>이나 <strong>설명</strong>을 누르면 읽던 곳에서 바로 답을 볼 수 있고, <strong>질문</strong>을 누르면 그 문장을 붙인 채 대화로 이어집니다.</p>
+          <p>보내기 전에 어떤 내용이 어느 AI로 가는지 막대 아래에 표시됩니다. AI는 <strong>⋯ → 설정</strong>에서 바꿀 수 있습니다.</p>
         </div>
         <figure>
           <a class="shot" href="images/selection-send.webp" tabindex="-1"><img src="images/selection-send.webp" width="900" height="315" alt="선택한 문장 아래 번역·설명·질문 버튼과 Codex로 보낼 내용이 표시된 메뉴" loading="lazy" decoding="async"></a>
@@ -205,7 +266,7 @@
     <section id="help" class="block help" aria-labelledby="help-title">
       <h2 id="help-title">도움말</h2>
       <details id="cost"><summary>요금이 드나요?</summary><div class="answer">
-        <p>Sunlight 자체에는 결제나 구독이 없습니다. 번역·요약·설명·비교표는 사용자가 이미 쓰고 있는 AI 계정(ChatGPT의 Codex, Claude, Gemini)으로 처리되어, 그 계정 요금제의 사용량에서 차감됩니다. 같은 AI에 API 요금을 한 번 더 낼 필요가 없습니다.</p>
+        <p>Sunlight 자체에는 결제나 구독이 없습니다. 번역·요약·설명·비교표는 연결한 AI 계정(ChatGPT의 Codex, Claude, Gemini)으로 처리되어, 그 계정 요금제의 사용량에서 차감됩니다.</p>
         <p>요금제의 사용 한도를 넘으면 그 서비스의 안내에 따라 잠시 기다리거나 다른 AI로 바꿔 연결하세요. 읽기·강조·메모는 AI 연결 없이도 쓸 수 있습니다.</p>
       </div></details>
       <details id="warning"><summary>다운로드나 실행이 막힐 때</summary>

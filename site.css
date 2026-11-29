@@ -116,16 +116,22 @@ h3 { font-size: 1.12rem; line-height: 1.4; }
 }
 .feature-copy h3 { font-size: clamp(1.18rem,2vw,1.45rem); letter-spacing: -.035em; }
 .start-help { font-size: .94rem; }
-/* 소개: what Sunlight does, with real screens. */
+/* 알아보기: each feature in plain words, a short 사용법, then the real screens. */
 .about-lead { font-size: 1.05rem; max-width: 46rem; }
-.points { padding-left: 1.2rem; display: grid; gap: .5rem; }
+.feature-index { display: flex; flex-wrap: wrap; gap: .4rem; max-width: 52rem; }
+.feature-index a { padding: .3rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: .9rem; }
+.feature-index a:hover, .feature-index a:focus-visible { border-color: var(--accent); color: var(--accent); }
+.how-title { margin-top: .25rem; font-weight: 700; font-size: .95rem; }
+.feature-shots { display: grid; gap: 1rem; min-width: 0; align-content: start; }
+.feature-shots figure { min-width: 0; }
+.feature-shots figure.narrow { max-width: 22rem; }
 .feature.wide { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 52rem) { .guide .feature { align-items: start; } .guide .feature:not(.wide) .feature-copy { position: sticky; top: 1rem; } }
 .feature.wide .feature-copy { max-width: 46rem; }
-.panel-pair { display: grid; gap: 1rem; min-width: 0; }
-.panel-pair figure { min-width: 0; max-width: 20rem; }
-@media (min-width: 32rem) { .panel-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panel-pair figure { max-width: none; } }
-.more-features { border-top: 1px solid var(--rule); padding-top: 1.75rem; max-width: 46rem; }
-.more-features ul { margin-top: .6rem; padding-left: 1.2rem; display: grid; gap: .4rem; }
+.feature.wide .feature-shots { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 52rem) {
+  .feature.wide .feature-shots:has(> .narrow) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+}
 /* Installer and backup screens: real windows shown at about their own size. */
 .step-shot { margin-top: .65rem; max-width: 17rem; }
 .backup-shots { display: grid; gap: 1rem; min-width: 0; }

@@ -118,9 +118,19 @@ h3 { font-size: 1.12rem; line-height: 1.4; }
 .start-help { font-size: .94rem; }
 /* 알아보기: each feature in plain words, a short 사용법, then the real screens. */
 .about-lead { font-size: 1.05rem; max-width: 46rem; }
-.feature-index { display: flex; flex-wrap: wrap; gap: .4rem; max-width: 52rem; }
-.feature-index a { padding: .3rem .7rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: .9rem; }
-.feature-index a:hover, .feature-index a:focus-visible { border-color: var(--accent); color: var(--accent); }
+/* Highlights first: every feature in a few words, each a link to its section. */
+.highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .6rem; }
+.highlights a { display: grid; gap: .15rem; padding: .8rem .95rem; border: 1px solid var(--rule); border-radius: .6rem; background: var(--surface); color: var(--ink); text-decoration: none; }
+.highlights a:hover, .highlights a:focus-visible { border-color: var(--accent); }
+.highlights strong { font-size: 1rem; }
+.highlights span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.highlights em, .whats-new span { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 .45em; margin-left: .3em; vertical-align: .15em; }
+/* A quiet "new" line above the title, the one place the page points at what changed. */
+.whats-new { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .9rem; color: var(--muted); font-size: .92rem; text-decoration: none; }
+.whats-new span { margin-left: 0; vertical-align: 0; }
+.whats-new:hover { color: var(--accent); }
+.eyebrow { color: var(--accent); font-size: .85rem; font-weight: 700; margin-bottom: -.4rem; }
+.subhead { font-size: 1.06rem; font-weight: 600; line-height: 1.5; }
 .how-title { margin-top: .25rem; font-weight: 700; font-size: .95rem; }
 .feature-shots { display: grid; gap: 1rem; min-width: 0; align-content: start; }
 .feature-shots figure { min-width: 0; }
@@ -171,3 +181,7 @@ h3 { font-size: 1.12rem; line-height: 1.4; }
 .older-notes { max-width: 46rem; }
 .older-notes > summary { cursor: pointer; color: var(--muted); min-height: 2.25rem; display: inline-flex; align-items: center; }
 .older-notes[open] > summary { margin-bottom: .6rem; }
+/* two tall panel shots side by side (요약) */
+.feature-shots:has(> .narrow + .narrow) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feature-shots:has(> .narrow + .narrow) > .narrow { max-width: none; }
+@media (min-width: 40rem) { .highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

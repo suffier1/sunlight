@@ -46,7 +46,11 @@ h1 { font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1.1; letter-spacing: -
 .download { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; margin-top: 1.5rem; padding: .7rem 1.3rem; border-radius: .55rem; background: var(--button); color: var(--button-ink); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
 .download:hover { filter: brightness(1.08); }
 .release-meta { margin-top: .5rem; color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; }
-.alt-download { margin-top: 1rem; font-size: .92rem; color: var(--muted); max-width: 34em; }
+/* The installer is the main download; the ZIP is folded underneath in small print. */
+.alt-download { margin-top: .9rem; font-size: .86rem; color: var(--muted); max-width: 34em; }
+.alt-download > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 2rem; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .25em; }
+.alt-download > summary:hover { color: var(--ink); }
+.alt-download > p { margin-top: .35rem; }
 .pending { margin-top: 1.25rem; padding: .75rem 1rem; border-radius: .5rem; background: var(--note); }
 .platform { margin-top: 1rem; color: var(--muted); }
 /* The main promise: use the AI plan you already pay for. */
@@ -112,6 +116,11 @@ h3 { font-size: 1.12rem; line-height: 1.4; }
 }
 .feature-copy h3 { font-size: clamp(1.18rem,2vw,1.45rem); letter-spacing: -.035em; }
 .start-help { font-size: .94rem; }
+/* Installer and backup screens: real windows shown at about their own size. */
+.step-shot { margin-top: .65rem; max-width: 17rem; }
+.backup-shots { display: grid; gap: 1rem; min-width: 0; }
+.backup-shots figure { min-width: 0; }
+.backup-done { max-width: 17rem; }
 .inline-help summary { color: var(--accent); font-size: .95rem; cursor: pointer; }
 .inline-help[open] > p { margin-top: .45rem; }
 

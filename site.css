@@ -124,11 +124,7 @@ h3 { font-size: 1.12rem; line-height: 1.4; }
 .highlights a:hover, .highlights a:focus-visible { border-color: var(--accent); }
 .highlights strong { font-size: 1rem; }
 .highlights span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
-.highlights em, .whats-new span { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 .45em; margin-left: .3em; vertical-align: .15em; }
-/* A quiet "new" line above the title, the one place the page points at what changed. */
-.whats-new { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .9rem; color: var(--muted); font-size: .92rem; text-decoration: none; }
-.whats-new span { margin-left: 0; vertical-align: 0; }
-.whats-new:hover { color: var(--accent); }
+.highlights em { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 .45em; margin-left: .3em; vertical-align: .15em; }
 .eyebrow { color: var(--accent); font-size: .85rem; font-weight: 700; margin-bottom: -.4rem; }
 .subhead { font-size: 1.06rem; font-weight: 600; line-height: 1.5; }
 .how-title { margin-top: .25rem; font-weight: 700; font-size: .95rem; }

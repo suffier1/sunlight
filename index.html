@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Sunlight 논문리더. 논문 PDF를 한국어로 번역하고 요약하는 Windows 앱. 쓰고 있는 AI 구독(ChatGPT·Claude·Gemini)을 그대로 연결해 추가 비용 없이 사용합니다.">
   <meta name="color-scheme" content="light dark">
@@ -25,6 +25,8 @@
         <h1 id="title">논문리더</h1>
         <p class="pitch">논문 PDF를 한국어로 번역하고 요약해 줍니다.</p>
         <p class="lead">쓰고 있는 AI 구독(ChatGPT·<wbr>Claude·<wbr>Gemini)을 그대로 연결해 추가 비용 없이 사용합니다.</p>
+      </div>
+      <div class="hero-get">
         <p class="platform">Windows 10·11 (64비트)용</p>
         <!-- release:current -->
         <a class="download" href="Sunlight-Setup-1.7.5.exe" download aria-describedby="release-meta">Windows용 설치파일 내려받기</a>
@@ -33,10 +35,20 @@
         <p>관리자가 설치를 막아 둔 PC에서만 필요합니다. <a href="Sunlight-Windows-1.7.5.zip" download>압축 버전 받기(ZIP, 18.9 MB)</a> 후 쓰기 가능한 폴더에 모두 풀고 <code>Sunlight.exe</code>를 엽니다. 시작 메뉴 바로 가기는 만들어지지 않습니다.</p></details>
         <!-- /release:current -->
       </div>
-      <figure class="hero-figure">
-          <a class="shot" href="images/reader-memo.webp" tabindex="-1"><img src="images/reader-memo.webp" width="2160" height="960" alt="Attention Is All You Need의 초록에서 강조한 문장과 오른쪽에 적어 둔 한국어 메모" fetchpriority="high" decoding="async"></a>
-          <figcaption><span><cite lang="en">Attention Is All You Need</cite>의 초록에 남긴 메모</span><a href="images/reader-memo.webp" aria-label="논문과 메모 화면 원본 크기로 보기">원본 보기</a></figcaption>
-        </figure>
+      <figure class="demo">
+        <div class="demo-frame">
+          <video id="demo" src="images/demo.mp4" poster="images/demo-poster.webp" width="1440" height="870" autoplay muted loop playsinline preload="auto"
+            aria-label="Sunlight 사용 장면. BERT 논문 PDF를 추가하면 번역과 요약이 시작되고, Attention Is All You Need를 열어 원문과 번역을 바꿔 보고, 초록 문장에 강조와 메모를 남기고, 요약을 훑어본 뒤 자동 하이라이트를 켠다."></video>
+          <button type="button" class="demo-toggle" id="demo-toggle" aria-label="영상 일시정지" hidden></button>
+        </div>
+        <ol class="demo-steps" id="demo-steps" aria-label="영상 장면" hidden>
+          <li><button type="button" data-at="0">논문 추가</button></li>
+          <li><button type="button" data-at="8">번역</button></li>
+          <li><button type="button" data-at="17">메모</button></li>
+          <li><button type="button" data-at="24">요약</button></li>
+          <li><button type="button" data-at="28">하이라이트</button></li>
+        </ol>
+      </figure>
     </section>
 
     <section id="guide" class="block guide" aria-labelledby="guide-title">

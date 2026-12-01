@@ -1,3 +1,38 @@
+// The demo loop: name the scene that is playing, jump to a scene, pause. Reduced motion: a still frame.
+(() => {
+  const video = document.getElementById('demo');
+  const steps = document.getElementById('demo-steps');
+  const toggle = document.getElementById('demo-toggle');
+  if (!video || !steps || !toggle) return;
+  const buttons = [...steps.querySelectorAll('button[data-at]')];
+  const at = buttons.map(b => Number(b.dataset.at));
+  const show = () => {
+    let i = 0;
+    while (i + 1 < at.length && video.currentTime >= at[i + 1]) i++;
+    buttons.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  };
+  const label = () => {
+    toggle.classList.toggle('paused', video.paused);
+    toggle.setAttribute('aria-label', video.paused ? '영상 재생' : '영상 일시정지');
+  };
+  video.addEventListener('timeupdate', show);
+  video.addEventListener('seeked', show);
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
+  buttons.forEach((b, i) => b.addEventListener('click', () => {
+    video.currentTime = at[i] + 0.05; show();
+    if (video.paused && !still) video.play().catch(() => {});
+  }));
+  toggle.addEventListener('click', () => { video.paused ? video.play().catch(() => {}) : video.pause(); });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) {
+    video.removeAttribute('autoplay'); video.pause();
+    const rest = () => { video.currentTime = 31; };
+    video.readyState >= 1 ? rest() : video.addEventListener('loadedmetadata', rest, { once: true });
+  }
+  steps.hidden = false; toggle.hidden = false; label(); show();
+})();
+
 // Optional: compare a downloaded file with the SHA-256 values printed on this page.
 // The page works without this script; the form stays hidden when the browser cannot hash files.
 (() => {

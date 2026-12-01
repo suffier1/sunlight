@@ -38,15 +38,16 @@
       <figure class="demo">
         <div class="demo-frame">
           <video id="demo" src="images/demo.mp4" poster="images/demo-poster.webp" width="1440" height="870" autoplay muted loop playsinline preload="auto"
-            aria-label="Sunlight 사용 장면. BERT 논문 PDF를 추가하면 번역과 요약이 시작되고, Attention Is All You Need를 열어 원문과 번역을 바꿔 보고, 초록 문장에 강조와 메모를 남기고, 요약을 훑어본 뒤 자동 하이라이트를 켠다."></video>
+            aria-label="Sunlight 사용 장면. BERT 논문 PDF를 추가하면 번역과 요약이 시작되고, 라이브러리 표에서 학회·연도와 별점을 보고, Attention Is All You Need를 열어 번역을 보고, 초록 문장에 메모를 남기고, 요약의 Contribution까지 내려 본 뒤, 자동 하이라이트를 켜고 번역 보기에서도 같은 문장에 표시되는 것을 본다."></video>
           <button type="button" class="demo-toggle" id="demo-toggle" aria-label="영상 일시정지" hidden></button>
         </div>
         <ol class="demo-steps" id="demo-steps" aria-label="영상 장면" hidden>
           <li><button type="button" data-at="0">논문 추가</button></li>
-          <li><button type="button" data-at="8">번역</button></li>
-          <li><button type="button" data-at="17">메모</button></li>
-          <li><button type="button" data-at="24">요약</button></li>
-          <li><button type="button" data-at="28">하이라이트</button></li>
+          <li><button type="button" data-at="6.2">라이브러리</button></li>
+          <li><button type="button" data-at="11.2">번역</button></li>
+          <li><button type="button" data-at="19.1">메모</button></li>
+          <li><button type="button" data-at="25.4">요약</button></li>
+          <li><button type="button" data-at="31.2">하이라이트</button></li>
         </ol>
       </figure>
     </section>
@@ -56,12 +57,12 @@
       <p class="about-lead">영어 논문 PDF를 한국어로 읽고 정리하는 Windows 앱입니다. 강의자료와 일반 문서도 읽을 수 있고, PDF와 메모는 모두 내 PC에 저장됩니다.</p>
       <nav class="highlights" aria-label="기능 목록">
         <a href="#f-translate"><strong>번역 PDF</strong><span>원문 모양 그대로 한국어로</span></a>
-        <a href="#f-autohl"><strong>자동 하이라이트 <em>새 기능</em></strong><span>핵심 문장을 색으로 표시</span></a>
+        <a href="#f-autohl"><strong>자동 하이라이트</strong><span>핵심 문장을 색으로 표시</span></a>
         <a href="#f-summary"><strong>요약</strong><span>줄마다 원문 근거, method·Contribution까지</span></a>
         <a href="#f-chat"><strong>AI 대화</strong><span>논문을 아는 AI에게 질문</span></a>
-        <a href="#f-notes"><strong>강조·메모</strong><span>읽던 쪽에서 이어 읽기</span></a>
+        <a href="#f-notes"><strong>강조·메모</strong><span>번역 보기에도 그대로</span></a>
         <a href="#f-compare"><strong>논문 비교표</strong><span>여러 편을 Excel 한 장으로</span></a>
-        <a href="#f-library"><strong>라이브러리</strong><span>별점·메모, AI 분류</span></a>
+        <a href="#f-library"><strong>라이브러리 <em>새 기능</em></strong><span>별점·메모, AI 분류</span></a>
         <a href="#f-phone"><strong>휴대폰</strong><span>PC 라이브러리를 휴대폰에서</span></a>
       </nav>
 
@@ -92,10 +93,9 @@
 
       <article class="feature wide" id="f-autohl" aria-labelledby="f-autohl-title">
         <div class="feature-copy">
-          <p class="eyebrow">새 기능</p>
           <h3 id="f-autohl-title">핵심 문장에 자동 하이라이트</h3>
           <p class="subhead">기여·방법·결과·한계를 색으로 나눠 원문에 표시합니다.</p>
-          <p>AI가 원문에서 그대로 옮긴 문장만 표시하므로, 칠해진 곳은 모두 실제 논문 문장입니다. 처음 한 번 만들고 나면 같은 버튼으로 언제든 켜고 끌 수 있고, 목록에서 문장을 누르면 그 자리로 이동합니다.</p>
+          <p>AI가 원문에서 그대로 옮긴 문장만 표시하므로, 칠해진 곳은 모두 실제 논문 문장입니다. 번역 보기에서도 같은 문장에 표시됩니다. 한 번 만들면 같은 버튼으로 언제든 켜고 끕니다.</p>
           <p class="how-title">사용법</p>
           <ol class="mini-steps">
             <li>논문 화면 위쪽 <strong>자동 하이라이트</strong>를 누릅니다.</li>
@@ -124,12 +124,12 @@
         </div>
         <div class="feature-shots">
           <figure class="narrow">
-            <a class="shot" href="images/summary-panel.webp" tabindex="-1"><img src="images/summary-panel.webp" width="632" height="1176" alt="요약 탭. AI 근거 대조 완료 표시 아래 3줄 요약이 있고, 각 줄 밑에 2쪽, 10쪽, 8쪽의 원문 인용이 붙어 있다." loading="lazy" decoding="async"></a>
-            <figcaption><span>3줄 요약마다 원문 근거와 쪽</span><a href="images/summary-panel.webp" aria-label="3줄 요약마다 원문 근거와 쪽 원본 크기로 보기">원본 보기</a></figcaption>
+            <a class="shot" href="images/summary-panel.webp" tabindex="-1"><img src="images/summary-panel.webp" width="768" height="1095" alt="요약 탭의 3줄 요약. 각 문장 아래에 원문 쪽 번호와 인용문이 붙어 있다." loading="lazy" decoding="async"></a>
+            <figcaption><span>3줄 요약마다 원문 근거와 쪽</span><a href="images/summary-panel.webp" aria-label="3줄 요약 화면 원본 크기로 보기">원본 보기</a></figcaption>
           </figure>
           <figure class="narrow">
-            <a class="shot" href="images/summary-method.webp" tabindex="-1"><img src="images/summary-method.webp" width="680" height="1480" alt="요약 탭의 방법 자세히를 펼친 화면. 입력에서 다음 토큰 확률까지, 어텐션 계산과 연결 방식 소제목 아래 Attention(Q, K, V) 수식과 각 기호의 뜻이 한국어로 정리되어 있다." loading="lazy" decoding="async"></a>
-            <figcaption><span>방법 자세히: 수식과 기호까지</span><a href="images/summary-method.webp" aria-label="방법 자세히 화면 원본 크기로 보기">원본 보기</a></figcaption>
+            <a class="shot" href="images/summary-method.webp" tabindex="-1"><img src="images/summary-method.webp" width="768" height="1000" alt="요약 탭 아래쪽. 접힌 핵심 method와 실험 결과 아래에 Contribution 네 가지가 번호와 함께 정리되어 있다." loading="lazy" decoding="async"></a>
+            <figcaption><span>핵심 method · 실험 결과 · Contribution</span><a href="images/summary-method.webp" aria-label="Contribution 화면 원본 크기로 보기">원본 보기</a></figcaption>
           </figure>
         </div>
       </article>
@@ -162,23 +162,28 @@
         <div class="feature-copy">
           <h3 id="f-notes-title">강조·메모와 이어 읽기</h3>
           <p class="subhead">AI 연결 없이도 쓰는 기본 읽기 도구입니다.</p>
-          <p>강조와 메모는 <strong>논문 도구 → 메모</strong>에 모이고, 논문마다 <code>notes.md</code> 파일로도 정리됩니다. 다시 열면 읽던 쪽에서 이어지고, 홈의 <strong>이어 읽기</strong>에 최근 논문이 보입니다.</p>
+          <p>원문에 남긴 강조와 메모는 <strong>번역 보기</strong>에도 같은 문장에 표시됩니다. 그림·표·수식은 필요한 부분만 골라 메모할 수 있습니다. 메모는 <strong>논문 도구 → 메모</strong>에 모이고 <code>notes.md</code>로도 정리되며, 다시 열면 읽던 쪽에서 이어집니다.</p>
           <p class="how-title">사용법</p>
           <ol class="mini-steps">
             <li>문장을 드래그하고 <strong>메모</strong>(N)를 누르거나 색을 고릅니다.</li>
-            <li>모아 보려면 <strong>논문 도구 → 메모</strong>, 파일로 쓰려면 <strong>⋯ → 내보내기 → 요약·메모 .md</strong>를 고릅니다.</li>
+            <li>그림 일부는 <strong>영역 선택</strong>으로 끌어 고른 뒤 <strong>메모</strong>를 누릅니다.</li>
           </ol>
         </div>
         <div class="feature-shots">
           <figure>
-            <a class="shot" href="images/home-continue.webp" tabindex="-1"><img src="images/home-continue.webp" width="1000" height="674" alt="홈 화면. 이어 읽기에 Attention Is All You Need 5쪽 읽는 중이 보이고, 그 아래 최근 추가한 논문에 BERT가 있다." loading="lazy" decoding="async"></a>
-            <figcaption><span>홈의 이어 읽기</span><a href="images/home-continue.webp" aria-label="홈의 이어 읽기 원본 크기로 보기">원본 보기</a></figcaption>
+            <a class="shot" href="images/notes-translated.webp" tabindex="-1"><img src="images/notes-translated.webp" width="1400" height="730" alt="Attention Is All You Need 초록의 번역 보기. 원문에서 노란색으로 강조한 문장이 번역문의 같은 문장에 표시되고, 앞에 메모 핀이 있다. 자동 하이라이트한 결과 문장도 주황색으로 표시되어 있다." loading="lazy" decoding="async"></a>
+            <figcaption><span>원문에 남긴 강조·메모가 번역 보기에도</span><a href="images/notes-translated.webp" aria-label="번역 보기의 강조와 메모 원본 크기로 보기">원본 보기</a></figcaption>
+          </figure>
+          <figure>
+            <a class="shot" href="images/region-memo.webp" tabindex="-1"><img src="images/region-memo.webp" width="1660" height="900" alt="Transformer 구조 그림에서 디코더 부분만 노란 테두리로 고르고, 오른쪽 메모에 Decoder의 masked attention 설명을 적은 화면." loading="lazy" decoding="async"></a>
+            <figcaption><span>그림의 필요한 부분만 골라 메모</span><a href="images/region-memo.webp" aria-label="그림 일부 메모 원본 크기로 보기">원본 보기</a></figcaption>
           </figure>
         </div>
       </article>
 
       <article class="feature" id="f-library" aria-labelledby="f-library-title">
         <div class="feature-copy">
+          <p class="eyebrow">새 기능</p>
           <h3 id="f-library-title">라이브러리와 검색</h3>
           <p>추가한 논문은 <strong>라이브러리</strong>에 학회·연도 · 제목 · 별점 · 메모 표로 모입니다. 한 논문을 여러 폴더에 넣을 수 있고, <strong>AI 분류</strong>로 한 번에 나눌 수도 있습니다. 제목·메모·강조 내용까지 검색합니다. 논문 안에서는 <kbd>Ctrl</kbd>+<kbd>F</kbd>로 원문과 번역을 함께 찾고, 목차나 인용·그림 링크를 따라간 뒤 <strong>← 이전 위치</strong>로 돌아옵니다.</p>
           <p class="how-title">사용법</p>

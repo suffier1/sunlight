@@ -27,7 +27,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still) {
     video.removeAttribute('autoplay'); video.pause();
-    const rest = () => { video.currentTime = 31; };
+    const rest = () => { video.currentTime = 37; };
     video.readyState >= 1 ? rest() : video.addEventListener('loadedmetadata', rest, { once: true });
   }
   steps.hidden = false; toggle.hidden = false; label(); show();

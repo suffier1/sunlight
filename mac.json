@@ -1,9 +1,9 @@
 {
-    "version":  "1.8.4",
+    "version":  "1.8.5",
     "page":  "https://suffier1.github.io/sunlight/#mac",
-    "file":  "Sunlight-Mac-1.8.4.zip",
-    "size":  21325973,
-    "sha256":  "e16216bc9243ac517ae6d561ed7742b358181cfe34e84f7332aba83285e347d0",
+    "file":  "Sunlight-Mac-1.8.5.zip",
+    "size":  31865121,
+    "sha256":  "60f2b8dfba7e160d61c8d09d975aae1dc68d224357959fe1a7d66610d0997451",
     "date":  "2026-12-04",
     "beta":  true
 }

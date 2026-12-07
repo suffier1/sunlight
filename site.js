@@ -33,6 +33,26 @@
   steps.hidden = false; toggle.hidden = false; label(); show();
 })();
 
+// Feature clips: play while on screen, pause when scrolled away. Reduced motion or no script: the poster stays.
+(() => {
+  const clips = [...document.querySelectorAll("video.clip")];
+  if (!clips.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mark = v => v.parentElement.classList.toggle("playing", !v.paused);
+  const play = v => { v.preload = "auto"; v.play().catch(() => {}); };
+  clips.forEach(v => {
+    v.addEventListener("play", () => mark(v));
+    v.addEventListener("pause", () => mark(v));
+    v.addEventListener("click", () => { v.paused ? play(v) : v.pause(); v.dataset.held = v.paused ? "1" : ""; });
+  });
+  if (still || !("IntersectionObserver" in window)) return;
+  const seen = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting && !v.dataset.held) play(v);
+    else if (!isIntersecting) v.pause();
+  }), { threshold: 0.4 });
+  clips.forEach(v => seen.observe(v));
+})();
+
 // Optional: compare a downloaded file with the SHA-256 values printed on this page.
 // The page works without this script; the form stays hidden when the browser cannot hash files.
 (() => {

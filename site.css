@@ -200,3 +200,79 @@ h3 { font-size: 1.12rem; line-height: 1.4; }
 .feature-shots:has(> .narrow + .narrow) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .feature-shots:has(> .narrow + .narrow) > .narrow { max-width: none; }
 @media (min-width: 40rem) { .highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ── 2026-12 개편: 한눈에, 짧은 영상, 흐름도, 카드 ── */
+.icon { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); flex: none; }
+.glance { padding-block: 0 2.5rem; }
+.glance-list { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.glance-list li { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; align-items: center; padding: 1rem 1.1rem; border-radius: .7rem; background: var(--mat); }
+.glance-list .icon { grid-row: span 2; width: 2rem; height: 2rem; }
+.glance-list strong { font-size: 1.02rem; }
+.glance-list span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+@media (min-width: 48rem) { .glance-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* short looping clips of the real app: a still poster until scrolled into view */
+.clip-frame { position: relative; border-radius: .6rem; overflow: hidden; border: 1px solid var(--rule); background: var(--surface); box-shadow: 0 14px 30px -24px rgb(0 0 0 / .4); }
+.clip { display: block; width: 100%; height: auto; cursor: pointer; }
+.clip-frame::after { content: ""; position: absolute; right: .55rem; bottom: .55rem; width: .55rem; height: .55rem; border-radius: 50%; background: #c0392b; opacity: 0; transition: opacity .2s; }
+.clip-frame.playing::after { opacity: .8; }
+.feature-media { min-width: 0; display: grid; gap: .45rem; }
+.feature-media figcaption { margin-top: 0; }
+.feature-media.tall { justify-items: center; }
+.feature-media.tall .clip-frame { width: min(100%, 17.5rem); }
+.feature-media.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: .9rem; align-items: start; }
+.points { padding-left: 1.15rem; display: grid; gap: .3rem; color: var(--ink); }
+.points li::marker { color: var(--accent); }
+.feature-copy > p:not(.eyebrow) { color: var(--muted); }
+@media (min-width: 52rem) {
+  .feature.flip { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .feature.flip .feature-copy { order: 2; }
+  .guide .feature .feature-copy { position: static; }
+}
+
+/* translation flow: four steps, arrows between them */
+.flow { list-style: none; padding: 1.1rem; margin-block: .25rem 1rem; display: grid; gap: .5rem; border-radius: .8rem; background: var(--note); counter-reset: flow; }
+.flow li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0 .7rem; align-items: center; padding: .7rem .85rem; border-radius: .55rem; background: var(--surface); }
+.flow .icon { grid-row: span 2; }
+.flow strong { font-size: .98rem; }
+.flow span { color: var(--muted); font-size: .86rem; line-height: 1.45; }
+.flow li + li::before { content: ""; position: absolute; left: 1.55rem; top: -.5rem; width: 2px; height: .5rem; background: var(--accent); opacity: .5; }
+@media (min-width: 52rem) {
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; }
+  .flow li { grid-template-columns: 1fr; justify-items: start; gap: .35rem; padding: .9rem 1rem; }
+  .flow .icon { grid-row: auto; }
+  .flow li + li::before { left: -1.15rem; top: 50%; width: .9rem; height: 2px; }
+  .flow li + li::after { content: ""; position: absolute; left: -.42rem; top: calc(50% - .25rem); border: .25rem solid transparent; border-left: .3rem solid var(--accent); opacity: .5; }
+}
+
+/* 그 밖에: compact cards */
+.more-title { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); font-size: clamp(1.18rem, 2vw, 1.45rem); letter-spacing: -.035em; }
+.more { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.card { display: grid; grid-template-rows: auto auto 1fr; gap: .5rem; padding: .8rem; border: 1px solid var(--rule); border-radius: .75rem; background: var(--surface); align-content: start; }
+.card .shot { aspect-ratio: 16 / 9; border-radius: .45rem; background: var(--mat); }
+.card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.card h4 { margin: .2rem 0 0; font-size: 1.04rem; }
+.card p { font-size: .93rem; color: var(--muted); }
+.path { display: block; margin-top: .4rem; color: var(--ink); font-size: .86rem; font-weight: 600; }
+.card .inline-help p { margin-top: .4rem; font-size: .9rem; }
+
+/* 시작하기: four cards, same picture height */
+.start-steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.start-steps > li { counter-increment: step; display: grid; grid-template-rows: auto auto 1fr; gap: .45rem; }
+.start-steps .shot, .start-steps .clip-frame, .ai-card { aspect-ratio: 4 / 3; border-radius: .6rem; }
+.start-steps .shot { position: relative; background: var(--mat); }
+.start-steps .shot img { position: absolute; inset: .7rem; width: calc(100% - 1.4rem); height: calc(100% - 1.4rem); object-fit: contain; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .18)); }
+.start-steps .clip-frame { display: grid; place-items: center; background: var(--mat); }
+.start-steps h3 { display: flex; align-items: center; gap: .5rem; margin-top: .3rem; }
+.start-steps h3::before { content: counter(step); width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: .85rem; }
+.start-steps p { color: var(--muted); font-size: .94rem; }
+.ai-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; padding: 1rem; border: 1px solid var(--rule); background: var(--mat); }
+.ai-card span { padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); font-weight: 600; font-size: .92rem; }
+.ai-card span:first-child { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ai-card p { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+.ai-card b { padding: .45rem 1.1rem; border-radius: .45rem; background: var(--button); color: var(--button-ink); font-size: .92rem; }
+#install .start-help { margin-top: 1.25rem; padding-left: 0; }
+@media (max-width: 40rem) {
+  .feature-media.pair { grid-template-columns: minmax(0, 1fr); }
+  .feature-media.pair > figure:first-child { width: min(100%, 15rem); justify-self: center; }
+}

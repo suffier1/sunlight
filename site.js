@@ -92,3 +92,14 @@
   });
   form.hidden = false;
 })();
+
+// A link to a folded help item (#linux, #mac-help, from the buttons or the apps' "새 버전") opens it.
+(() => {
+  const open = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    if (target instanceof HTMLDetailsElement && !target.open) { target.open = true; target.scrollIntoView(); }
+  };
+  addEventListener('hashchange', open);
+  open();
+})();

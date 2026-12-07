@@ -263,12 +263,19 @@
           <p><strong>PDF 추가</strong>를 누르거나 창에 끌어다 놓으면 번역과 요약이 시작됩니다.</p>
         </li>
       </ol>
-      <p class="start-help"><a href="#warning-text">다운로드나 실행이 막힐 때</a> · 이미 쓰고 있다면 <a href="#update">기존 앱 업데이트하기</a> · <a href="#mac-help">Mac에서 쓰기 (베타)</a></p>
+      <p class="start-help"><a href="#warning-text">다운로드나 실행이 막힐 때</a> · 이미 쓰고 있다면 <a href="#update">기존 앱 업데이트하기</a> · <a href="#mac-help">Mac에서 쓰기 (베타)</a> · <a href="#linux">Linux 서버에서 쓰기</a></p>
     </section>
 
     <section id="updates" class="block updates" aria-labelledby="updates-title">
       <h2 id="updates-title">업데이트 내역</h2>
       <ul class="versions release-notes">
+        <li>
+          <p class="version"><strong>1.8.9</strong> <span>Linux · 2026. 12. 7.</span></p>
+          <ul>
+            <li><strong>Linux 서버용(Ubuntu)</strong>을 처음 내놓았습니다. SSH로 접속하는 연구실 서버에 설치하고, 화면은 내 PC의 브라우저로 봅니다. <a href="#linux">Linux 서버에서 쓰기</a></li>
+            <li>PDF 폴더 자동 가져오기, Google Drive, 새 버전 알림과 <code>sunlight update</code>를 쓸 수 있습니다.</li>
+          </ul>
+        </li>
         <li>
           <p class="version"><strong>1.8.8</strong> <span>Windows · 2026. 12. 7.</span></p>
           <ul>
@@ -591,6 +598,26 @@
       <!-- release:mac -->
       <p class="sub mac-hash" data-file="Sunlight-Mac-1.8.7.zip" data-sha256="bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800">Sunlight-Mac-1.8.7.zip (1.8.7 · 32.0 MB · 2026. 12. 7.) SHA-256 <code>bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800</code></p>
       <!-- /release:mac -->
+      </div></details>
+      <details id="linux"><summary>Linux 서버에서 쓰기 (Ubuntu)</summary><div class="answer">
+        <p>연구실 서버처럼 <strong>SSH로 접속하는 Ubuntu 서버</strong>(20.04 이상, x86-64)에서 쓰는 명령어판입니다. 논문과 AI 작업은 서버에서 돌고, 화면은 내 PC의 브라우저로 봅니다. 관리자 권한 없이 내 계정에만 설치되고, 같은 서버의 다른 사용자(관리자 제외)는 내 라이브러리에 들어올 수 없습니다.</p>
+        <h3>설치</h3>
+      <!-- release:linux -->
+      <!-- /release:linux -->
+        <p>설치가 끝나면 나오는 안내대로 <code>~/.local/bin</code>을 PATH에 넣습니다. 다시 접속한 뒤 <code>sunlight</code>로 시작합니다.</p>
+        <h3>열기</h3>
+        <p>서버에서 <code>sunlight</code>를 실행하면 두 가지를 알려 줍니다. ① 내 PC에서 열 SSH 터널 명령(새 PowerShell 창에 붙여 넣고 그 창을 열어 둡니다) ② 브라우저에서 열 주소(2분 안에 한 번). 한 번 열고 나면 서버를 다시 켜기 전까지 즐겨찾기한 주소로 바로 열립니다. VS Code 원격 터미널에서는 주소를 Ctrl+클릭하면 됩니다.</p>
+        <h3>AI 연결</h3>
+        <p>AI 프로그램(Codex·Claude·Gemini)은 <strong>서버</strong>에 설치하고 로그인합니다. 브라우저의 AI 연결 창이 서버 터미널에 붙여 넣을 명령을 알려 줍니다. 이미 서버에서 쓰고 있다면 그대로 연결됩니다.</p>
+        <h3>자주 쓰는 명령</h3>
+        <pre class="command"><code>sunlight              # 시작하고 열 주소 보기
+sunlight add 논문.pdf  # PDF 추가 (폴더도 됨)
+sunlight folder ~/papers  # 이 폴더에 들어오는 PDF를 자동으로 가져오기
+sunlight status       # 상태 · 새 버전 알림
+sunlight update       # 새 버전으로 바꾸기
+sunlight stop         # 끄기
+sunlight autostart on # 서버가 다시 켜져도 자동 시작</code></pre>
+        <p>논문 PDF는 브라우저의 <strong>PDF 추가</strong>나 <strong>Google Drive</strong>로도 넣을 수 있습니다. Linux판에는 휴대폰 연결과 "폴더에서 보기"가 없습니다(파일이 서버에 있기 때문입니다).</p>
       </div></details>
     </section>
   </main>

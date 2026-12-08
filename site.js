@@ -25,9 +25,10 @@
   }));
   toggle.addEventListener('click', () => { video.paused ? video.play().catch(() => {}) : video.pause(); });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) { video.preload = 'auto'; video.play().catch(() => {}); }
   if (still) {
-    video.removeAttribute('autoplay'); video.pause();
-    const rest = () => { video.currentTime = 37; };
+    video.pause();
+    const rest = () => { video.currentTime = 17; };  // the 번역 scene
     video.readyState >= 1 ? rest() : video.addEventListener('loadedmetadata', rest, { once: true });
   }
   steps.hidden = false; toggle.hidden = false; label(); show();
@@ -43,7 +44,12 @@
   clips.forEach(v => {
     v.addEventListener("play", () => mark(v));
     v.addEventListener("pause", () => mark(v));
-    v.addEventListener("click", () => { v.paused ? play(v) : v.pause(); v.dataset.held = v.paused ? "1" : ""; });
+    const flip = () => { v.paused ? play(v) : v.pause(); v.dataset.held = v.paused ? "1" : ""; };
+    v.addEventListener("click", flip);
+    // keyboard: the clip is focusable and Enter/Space plays or pauses it
+    v.tabIndex = 0;
+    v.setAttribute("aria-description", "Enter로 재생·일시정지");
+    v.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
   });
   if (still || !("IntersectionObserver" in window)) return;
   const seen = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {

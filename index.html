@@ -5,652 +5,681 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Sunlight 논문리더. 논문 PDF를 원문 모양 그대로 한국어로 번역하고 근거가 붙은 요약을 만드는 Windows 앱(Mac 베타). 쓰고 있는 AI 구독(ChatGPT·Claude·Gemini)을 그대로 연결해 추가 비용 없이 사용합니다.">
+  <meta name="description" content="Sunlight 논문리더. 논문 PDF를 원문 모양 그대로 한국어로 번역하고, 근거가 붙은 요약을 만들고, 내 라이브러리의 논문끼리 인용으로 이어 읽습니다. 쓰고 있는 ChatGPT·Claude·Gemini 구독으로 추가 비용 없이. Windows·Mac·Linux 서버.">
   <meta name="color-scheme" content="light dark">
   <title>Sunlight — 논문리더</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="images/demo2.webp" fetchpriority="high">
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
-  <header class="shell masthead">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Sunlight</a>
-    <nav aria-label="페이지 목차"><a href="#guide">기능</a><a href="#install">시작하기</a><a href="#backup">백업</a><a href="#updates">업데이트</a><a href="#help">도움말</a></nav>
+  <header class="masthead">
+    <div class="shell masthead-in">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Sunlight</a>
+      <nav aria-label="페이지 목차"><a href="#new">2.0</a><a href="#features">기능</a><a href="#install">설치</a><a href="#updates">업데이트</a><a href="#help">도움말</a></nav>
+    </div>
   </header>
 
-  <main id="main" class="shell">
+  <main id="main">
     <section class="hero" aria-labelledby="title">
-      <div class="hero-copy">
+      <div class="shell hero-in">
+        <p class="kicker">Sunlight 2.0</p>
         <h1 id="title">논문리더</h1>
-        <p class="pitch">논문 PDF를 한국어로 번역하고 요약해 줍니다.</p>
-        <p class="lead">쓰고 있는 AI 구독(ChatGPT·<wbr>Claude·<wbr>Gemini)을 그대로 연결해 추가 비용 없이 사용합니다.</p>
+        <p class="pitch">번역하고, 요약하고,<br class="wide"> 논문끼리 이어 읽습니다.</p>
+        <p class="lead">쓰고 있는 ChatGPT·<wbr>Claude·<wbr>Gemini 구독을 연결해 추가 비용 없이 씁니다.</p>
+        <div class="get">
+          <!-- release:current -->
+          <a class="download" href="Sunlight-Setup-2.0.0.exe" download aria-describedby="release-meta">Windows용 내려받기</a>
+          <a class="download download-alt" id="mac" href="Sunlight-Mac-1.8.7.zip" download>Mac용 내려받기 <span class="ver">1.8.7</span></a>
+          <a class="download download-alt" id="linux-download" href="#linux">Linux 서버용</a>
+          <p class="release-meta" id="release-meta">2.0.0 · 19.4 MB · 2026. 12. 8.</p>
+          <details class="alt-download"><summary>설치할 수 없는 PC라면: 압축 버전(ZIP)</summary>
+          <p>관리자가 설치를 막아 둔 PC에서만 필요합니다. <a href="Sunlight-Windows-2.0.0.zip" download>압축 버전 받기(ZIP, 19.2 MB)</a> 후 쓰기 가능한 폴더에 모두 풀고 <code>Sunlight.exe</code>를 엽니다. 시작 메뉴 바로 가기는 만들어지지 않습니다.</p></details>
+          <!-- /release:current -->
+        </div>
+        <p class="platforms">Windows 10·11 · macOS 13 이상 · Ubuntu 20.04 이상 서버</p>
       </div>
-      <div class="hero-get">
-        <p class="platform">Windows 10·11 (64비트)용</p>
-        <!-- release:current -->
-        <a class="download" href="Sunlight-Setup-2.0.0.exe" download aria-describedby="release-meta">Windows용 설치파일 내려받기</a>
-        <a class="download download-alt" id="mac" href="Sunlight-Mac-1.8.7.zip" download>Mac 버전 (베타)</a>
-        <a class="download download-alt" id="linux-download" href="#linux">Linux 서버용 (Ubuntu)</a>
-        <p class="release-meta" id="release-meta">2.0.0 · 19.4 MB · 2026. 12. 8.</p>
-        <details class="alt-download"><summary>설치할 수 없는 PC라면: 압축 버전(ZIP)</summary>
-        <p>관리자가 설치를 막아 둔 PC에서만 필요합니다. <a href="Sunlight-Windows-2.0.0.zip" download>압축 버전 받기(ZIP, 19.2 MB)</a> 후 쓰기 가능한 폴더에 모두 풀고 <code>Sunlight.exe</code>를 엽니다. 시작 메뉴 바로 가기는 만들어지지 않습니다.</p></details>
-        <!-- /release:current -->
-      </div>
-      <figure class="demo">
+      <figure class="demo shell">
         <div class="demo-frame">
-          <video id="demo" src="images/demo.mp4" poster="images/demo-poster.webp" width="1440" height="870" autoplay muted loop playsinline preload="auto"
-            aria-label="Sunlight 사용 장면. BERT 논문 PDF를 추가하면 번역과 요약이 시작되고, 라이브러리 표에서 학회·연도와 별점을 보고, Attention Is All You Need를 열어 번역을 보고, 초록 문장에 메모를 남기고, 요약의 Contribution까지 내려 본 뒤, 자동 하이라이트를 켜고 번역 보기에서도 같은 문장에 표시되는 것을 본다."></video>
+          <video id="demo" src="images/demo2.mp4" poster="images/demo2.webp" width="1440" height="856" muted loop playsinline preload="metadata"
+            aria-label="Sunlight 2.0 둘러보기: 폴더의 자주 인용된 논문을 열고, 논문을 번역으로 바꿔 보고, 인용 번호와 그림 번호를 미리 보고, 이 논문을 인용한 내 논문을 확인합니다."></video>
           <button type="button" class="demo-toggle" id="demo-toggle" aria-label="영상 일시정지" hidden></button>
         </div>
         <ol class="demo-steps" id="demo-steps" aria-label="영상 장면" hidden>
-          <li><button type="button" data-at="0">논문 추가</button></li>
-          <li><button type="button" data-at="6.2">라이브러리</button></li>
-          <li><button type="button" data-at="11.2">번역</button></li>
-          <li><button type="button" data-at="19.1">메모</button></li>
-          <li><button type="button" data-at="25.4">요약</button></li>
-          <li><button type="button" data-at="31.2">하이라이트</button></li>
+          <li><button type="button" data-at="0">라이브러리</button></li>
+          <li><button type="button" data-at="3.6">자주 인용된 논문</button></li>
+          <li><button type="button" data-at="14.2">번역</button></li>
+          <li><button type="button" data-at="24.6">미리보기</button></li>
+          <li><button type="button" data-at="36.4">인용한 내 논문</button></li>
         </ol>
       </figure>
     </section>
 
-    <section class="glance" aria-label="한눈에">
-      <ul class="glance-list">
-        <li>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0V7ZM12 16v5"/></svg>
-          <strong>추가 비용 없음</strong>
-          <span>번역·요약은 이미 쓰는 ChatGPT·Claude·Gemini 계정으로 처리합니다.</span>
-        </li>
-        <li>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h6"/></svg>
-          <strong>원문 모양 그대로</strong>
-          <span>그림·표·수식은 제자리에 두고, 문장만 한국어로 바꿉니다.</span>
-        </li>
-        <li>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3V5ZM8 20h8M12 16v4"/></svg>
-          <strong>내 PC에 저장</strong>
-          <span>PDF와 메모, 읽던 위치는 PC의 Sunlight 폴더에 남습니다.</span>
-        </li>
+    <section class="promises" aria-label="Sunlight의 약속">
+      <ul class="shell promise-list">
+        <li><strong>추가 비용 없음</strong><span>이미 쓰는 AI 계정으로 번역·요약합니다.</span></li>
+        <li><strong>원문 모양 그대로</strong><span>그림·표·수식은 제자리, 문장만 한국어로.</span></li>
+        <li><strong>내 컴퓨터에 저장</strong><span>PDF·메모·읽던 위치는 내 Sunlight 폴더에.</span></li>
       </ul>
     </section>
 
-    <section id="guide" class="block guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">기능</h2>
-      <nav class="highlights" aria-label="기능 목록">
-        <a href="#f-translate"><strong>번역 PDF</strong><span>원문 모양 그대로</span></a>
-        <a href="#f-summary"><strong>요약</strong><span>줄마다 원문 근거</span></a>
-        <a href="#f-autohl"><strong>자동 하이라이트</strong><span>기여·방법·결과·한계</span></a>
-        <a href="#f-notes"><strong>강조·메모</strong><span>번역 보기에도 그대로</span></a>
-        <a href="#f-chat"><strong>AI 대화</strong><span>근거 쪽을 붙여 답변</span></a>
-        <a href="#f-library"><strong>라이브러리</strong><span>폴더·별점·AI 분류</span></a>
-        <a href="#f-compare"><strong>논문 비교표</strong><span>Excel·CSV로</span></a>
-        <a href="#f-phone"><strong>휴대폰</strong><span>PC 라이브러리를 그대로</span></a>
-      </nav>
-
-      <article class="feature" id="f-translate" aria-labelledby="f-translate-title">
-        <div class="feature-copy">
-          <p class="eyebrow">번역</p>
-          <h3 id="f-translate-title">원문 모양 그대로, 한국어 번역 PDF</h3>
-          <p>채팅창에 붙여 넣으면 2단 순서가 섞이고 수식이 깨집니다. Sunlight는 문단 위치를 먼저 읽고, 번역한 문장을 <strong>원래 자리에</strong> 다시 앉힙니다.</p>
-          <ul class="points">
-            <li>그림·표 안의 글자와 수식은 원문 그대로, 캡션은 번역</li>
-            <li>전문 용어와 인용 번호([11])는 그대로</li>
-            <li><strong>원문 · 번역 · 병렬</strong>로 바꿔 보기, <strong>⋯ → 내보내기</strong>로 PDF 저장</li>
-          </ul>
+    <section id="new" class="band new" aria-labelledby="new-title">
+      <div class="shell">
+        <p class="kicker">2.0에서 새로워진 것</p>
+        <h2 id="new-title">한 편이 아니라,<br class="wide"> 라이브러리를 함께 읽습니다.</h2>
+        <div class="bento">
+          <article class="tile tile-wide" id="n-common" aria-labelledby="n-common-title">
+            <div class="tile-copy">
+              <h3 id="n-common-title">자주 인용된 논문</h3>
+              <p>폴더의 논문들이 함께 인용한 논문을 많이 인용된 순서로 모읍니다. 아직 내 라이브러리에 없는 논문만 골라 볼 수도 있습니다.</p>
+              <p class="path">라이브러리 → 자주 인용된 논문</p>
+            </div>
+            <div class="tile-media"><div class="clip-frame tall"><video class="clip" src="images/new-common.mp4" poster="images/new-common.webp" width="1020" height="1136" muted loop playsinline preload="none"
+            aria-label="딥러닝 기초 폴더에서 자주 인용된 논문 목록을 열고, 내 라이브러리에 없는 논문만 골라 보는 모습"></video></div></div>
+          </article>
+          <article class="tile tile-wide" id="n-citedby" aria-labelledby="n-citedby-title">
+            <div class="tile-copy">
+              <h3 id="n-citedby-title">이 논문을 인용한 내 논문</h3>
+              <p>어느 논문이 어떤 문장으로 인용했는지 쪽과 함께 보여 줍니다. AI로 지지·다른 결과·방법 활용·일반 언급으로 나누고, 판단하기 어려우면 미분류로 둡니다.</p>
+              <p class="path">⋯ → 이 논문을 인용한 내 논문</p>
+            </div>
+            <div class="tile-media"><div class="clip-frame tall"><video class="clip" src="images/new-citedby.mp4" poster="images/new-citedby.webp" width="1020" height="1136" muted loop playsinline preload="none"
+            aria-label="Attention Is All You Need를 인용한 내 논문과 인용 문장을 보고, 쪽 번호를 눌러 그 논문을 여는 모습"></video></div></div>
+          </article>
+          <article class="tile" id="n-mention" aria-labelledby="n-mention-title">
+            <div class="tile-copy">
+              <h3 id="n-mention-title">여러 논문에 함께 묻기</h3>
+              <p>대화 칸에 <kbd>@</kbd>를 쓰고 논문이나 폴더를 고릅니다. 답은 어느 논문에서 나왔는지 [P2]처럼 밝힙니다.</p>
+            </div>
+            <div class="tile-media"><div class="clip-frame"><video class="clip" src="images/new-mention.mp4" poster="images/new-mention.webp" width="1080" height="716" muted loop playsinline preload="none"
+            aria-label="대화 칸에 @bert를 입력해 BERT 논문을 고르고 두 논문에 함께 질문하는 모습"></video></div></div>
+          </article>
+          <article class="tile" id="n-preview" aria-labelledby="n-preview-title">
+            <div class="tile-copy">
+              <h3 id="n-preview-title">그 자리에서 미리보기</h3>
+              <p>본문의 <code>Figure 1</code>·<code>Table 2</code>·<code>(5)</code>·<code>[12]</code>·<code>Vaswani et al. 2017</code>에 마우스를 올리면 그림과 참고문헌이 바로 뜹니다.</p>
+            </div>
+            <div class="tile-media"><div class="clip-frame"><video class="clip" src="images/new-preview.mp4" poster="images/new-preview.webp" width="1080" height="700" muted loop playsinline preload="none"
+            aria-label="본문의 인용 번호와 Figure 1에 마우스를 올려 참고문헌과 그림을 미리 보는 모습"></video></div></div>
+          </article>
+          <article class="tile tile-text" id="n-define" aria-labelledby="n-define-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5"/></svg>
+            <h3 id="n-define-title">정의 찾기</h3>
+            <p>기호나 용어를 고르고 <kbd>D</kbd>. 논문이 정의한 문장과 쪽으로 갑니다. 풀어 쓴 약어는 뜻이 바로 뜹니다.</p>
+          </article>
+          <article class="tile tile-text" id="n-glossary" aria-labelledby="n-glossary-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4ZM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>
+            <h3 id="n-glossary-title">용어집</h3>
+            <p>AI가 정한 번역어를 고치면 이후 번역이 그대로 따릅니다. 모든 논문에 쓸 용어도 정할 수 있습니다.</p>
+          </article>
+          <article class="tile tile-text" id="n-annot" aria-labelledby="n-annot-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7V3ZM14 3v4h4M4 10l3 3-3 3M10 14h5"/></svg>
+            <h3 id="n-annot-title">다른 PDF 앱과 주고받기</h3>
+            <p>하이라이트·메모를 표준 PDF 주석으로 내보내 Acrobat·Zotero·macOS 미리보기에서 봅니다. 다른 앱에서 단 것도 가져옵니다.</p>
+          </article>
         </div>
-        <figure class="feature-media">
-          <div class="clip-frame"><video class="clip" src="images/clip-translate.mp4" poster="images/clip-translate.webp" width="900" height="667" muted loop playsinline preload="none"
-            aria-label="Attention Is All You Need 1쪽. 위쪽 번역을 누르면 영어 초록이 같은 자리의 한국어 초록으로 바뀐다."></video></div>
-          <figcaption>원문 → 번역: 같은 쪽, 같은 자리</figcaption>
-        </figure>
-      </article>
-
-      <ol class="flow" aria-label="번역이 진행되는 순서">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></svg><strong>PDF 추가</strong><span>끌어다 놓기도 됩니다</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4ZM13 4h7v4h-7V4ZM13 10h7v10h-7V10ZM4 13h7v7H4v-7Z"/></svg><strong>문단 위치 읽기</strong><span>단·그림·표·수식을 구분</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8 4v2M5 6c1 4 4 7 7 8M11 6c-1 4-4 7-7 8M14 20l3.5-9 3.5 9M15.2 17h4.6"/></svg><strong>쪽마다 번역</strong><span>연결한 AI가 문단만 번역</span></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 14l2 2 4-4"/></svg><strong>같은 자리에 다시</strong><span>번역 PDF 완성, 실패한 쪽만 다시</span></li>
-      </ol>
-
-      <article class="feature flip" id="f-summary" aria-labelledby="f-summary-title">
-        <div class="feature-copy">
-          <p class="eyebrow">요약</p>
-          <h3 id="f-summary-title">근거가 붙는 요약</h3>
-          <p>3줄 요약 · 핵심 요약 · 핵심 method · 실험 결과 · Contribution. 줄마다 원문 문장과 쪽을 붙이고, 원문에서 확인되지 않은 내용은 따로 표시합니다.</p>
-          <ul class="points">
-            <li><strong>논문 도구 → 요약</strong>에서 봅니다</li>
-            <li>보일 항목은 <strong>설정 → 요약에 보일 항목</strong>에서</li>
-            <li>강의자료·일반 문서는 그에 맞게 요약</li>
-          </ul>
-        </div>
-        <figure class="feature-media tall">
-          <div class="clip-frame"><video class="clip" src="images/clip-summary.mp4" poster="images/clip-summary.webp" width="410" height="821" muted loop playsinline preload="none"
-            aria-label="요약 탭을 내려 3줄 요약의 원문 근거, 핵심 method, 실험 결과, Contribution을 차례로 본다."></video></div>
-          <figcaption>3줄 요약에서 Contribution까지</figcaption>
-        </figure>
-      </article>
-
-      <article class="feature" id="f-autohl" aria-labelledby="f-autohl-title">
-        <div class="feature-copy">
-          <p class="eyebrow">자동 하이라이트</p>
-          <h3 id="f-autohl-title">핵심 문장을 색으로</h3>
-          <p>기여·방법·결과·한계를 색으로 나눠 표시합니다. AI가 원문에서 그대로 옮긴 문장만 칠하므로 칠해진 곳은 모두 실제 논문 문장이고, 번역 보기에도 같은 문장에 보입니다.</p>
-          <ul class="points">
-            <li>위쪽 <strong>자동 하이라이트</strong>로 켜고 끄기</li>
-            <li>종류별 목록은 <strong>논문 도구 → 메모</strong> 맨 위</li>
-          </ul>
-        </div>
-        <figure class="feature-media">
-          <div class="clip-frame"><video class="clip" src="images/clip-highlight.mp4" poster="images/clip-highlight.webp" width="900" height="721" muted loop playsinline preload="none"
-            aria-label="자동 하이라이트를 켜면 초록의 문장들이 종류별 색으로 칠해지고, 번역 보기로 바꿔도 같은 문장에 표시된다."></video></div>
-          <figcaption>원문에 칠한 문장이 번역 보기에도</figcaption>
-        </figure>
-      </article>
-
-      <article class="feature flip" id="f-notes" aria-labelledby="f-notes-title">
-        <div class="feature-copy">
-          <p class="eyebrow">강조·메모</p>
-          <h3 id="f-notes-title">강조하고 메모하고, 이어 읽기</h3>
-          <p>문장을 드래그해 색을 고르거나 <strong>메모</strong>(N)를 누릅니다. AI 연결 없이도 쓰는 기본 도구이고, 다시 열면 읽던 쪽에서 이어집니다.</p>
-          <ul class="points">
-            <li>원문의 강조·메모가 <strong>번역 보기</strong>에도 표시</li>
-            <li>그림·표·수식은 <strong>영역 선택</strong>(R)으로 일부만 골라 메모</li>
-            <li>메모는 <strong>논문 도구 → 메모</strong>와 <code>notes.md</code>에 모임</li>
-          </ul>
-        </div>
-        <figure class="feature-media">
-          <div class="clip-frame"><video class="clip" src="images/clip-memo.mp4" poster="images/clip-memo.webp" width="960" height="580" muted loop playsinline preload="none"
-            aria-label="초록의 한 문장을 드래그하고 도구 막대에서 메모를 눌러, 오른쪽 메모 탭에 메모를 적는다."></video></div>
-          <figcaption>드래그 → 메모(N)</figcaption>
-        </figure>
-      </article>
-
-      <article class="feature" id="f-chat" aria-labelledby="f-chat-title">
-        <div class="feature-copy">
-          <p class="eyebrow">AI 대화</p>
-          <h3 id="f-chat-title">논문을 아는 AI에게 묻기</h3>
-          <p>답마다 근거가 된 쪽을 (p.2)처럼 붙이고, 논문에 없는 내용은 없다고 말합니다.</p>
-          <ul class="points">
-            <li>문장을 드래그하고 <strong>번역</strong>(T)·<strong>설명</strong>(E)·<strong>질문</strong>(Q)</li>
-            <li>수식은 클릭하면 번호까지 한 번에 골라 질문</li>
-            <li>받은 설명은 <strong>메모에 추가</strong>로 남기기</li>
-          </ul>
-        </div>
-        <div class="feature-media pair">
-          <figure>
-            <a class="shot" href="images/chat-panel.webp" tabindex="-1"><img src="images/chat-panel.webp" width="632" height="1176" alt="대화 탭. self-attention이 RNN보다 나은 이유를 묻자 병렬 계산과 먼 단어 사이의 연결을 들어 설명하고, 각 문단 끝에 p.2, p.6 같은 쪽 번호를 붙였다." loading="lazy" decoding="async"></a>
-            <figcaption>근거 쪽을 붙인 답</figcaption>
-          </figure>
-          <figure>
-            <a class="shot" href="images/explain-memo.webp" tabindex="-1"><img src="images/explain-memo.webp" width="1400" height="844" alt="초록의 한 문장을 강조하고 설명을 받은 화면. 문장 옆에 선택한 문장 설명 창이 떠 있고, 오른쪽 메모 탭에 그 문장과 설명이 메모로 저장되어 있다." loading="lazy" decoding="async"></a>
-            <figcaption>문장 설명을 메모로</figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <article class="feature flip" id="f-library" aria-labelledby="f-library-title">
-        <div class="feature-copy">
-          <p class="eyebrow">라이브러리</p>
-          <h3 id="f-library-title">학회·연도, 별점, 메모가 한 줄에</h3>
-          <p>추가한 논문은 표로 모입니다. 한 논문을 여러 폴더에 넣을 수 있고, <strong>AI 분류</strong>로 한 번에 나눌 수도 있습니다.</p>
-          <ul class="points">
-            <li>제목·메모·강조 내용까지 검색</li>
-            <li>논문 안에서는 <kbd>Ctrl</kbd>+<kbd>F</kbd>로 원문과 번역을 함께 찾기</li>
-            <li>인용·그림 링크를 따라간 뒤 <strong>← 이전 위치</strong></li>
-          </ul>
-        </div>
-        <figure class="feature-media">
-          <div class="clip-frame"><video class="clip" src="images/clip-library.mp4" poster="images/clip-library.webp" width="960" height="455" muted loop playsinline preload="none"
-            aria-label="라이브러리 표. 폴더 목록 옆에 학회·연도, 제목, 별점, 메모가 한 줄씩 보이고, 별점을 매긴다."></video></div>
-          <figcaption>라이브러리 표</figcaption>
-        </figure>
-      </article>
-
-      <h3 class="more-title">그 밖에</h3>
-      <div class="more">
-        <article class="card" id="f-compare" aria-labelledby="f-compare-title">
-          <a class="shot" href="images/compare-result.webp" tabindex="-1"><img src="images/compare-result.webp" width="1600" height="942" alt="완성된 논문 비교표. BERT와 Attention Is All You Need가 저자, 연도, 학회·학술지, 제목, 주요 내용, 새로운 점 열로 정리되어 있고, 다운로드 메뉴에 Excel과 CSV가 보인다." loading="lazy" decoding="async"></a>
-          <h4 id="f-compare-title">논문 비교표</h4>
-          <p>여러 편을 같은 항목으로 한 편당 한 행에 정리하고 Excel·CSV로 받습니다. 열은 직접 바꾸거나 AI에 제안받습니다. <span class="path">⋯ → 논문 비교표 → 새 표</span></p>
-        </article>
-        <article class="card" id="f-windows" aria-labelledby="f-windows-title">
-          <a class="shot" href="images/windows.webp" tabindex="-1"><img src="images/windows.webp" width="1400" height="849" alt="창 두 개를 겹쳐 띄운 화면. 뒤쪽 창은 Attention Is All You Need 번역본과 요약, 앞쪽 창은 BERT 원문이다." loading="lazy" decoding="async"></a>
-          <h4 id="f-windows-title">여러 창으로</h4>
-          <p>논문마다 창을 띄워 오갑니다. 이미 열린 논문은 그 창을 앞으로 가져옵니다. <span class="path">새 창에서 열기 · <kbd>Ctrl</kbd>+클릭</span></p>
-        </article>
-        <article class="card" id="f-import" aria-labelledby="f-import-title">
-          <a class="shot" href="images/import-menu.webp" tabindex="-1"><img src="images/import-menu.webp" width="1000" height="670" alt="PDF 추가 옆 메뉴. 가져올 곳에 이 PC에서 선택과 Google Drive에서 선택이, 추가 방식에 추가하면서 번역·요약과 원문만 추가가 있다." loading="lazy" decoding="async"></a>
-          <h4 id="f-import-title">PDF 추가와 Google Drive</h4>
-          <p>PC나 Google Drive에서 고르고, 번역·요약까지 할지 원문만 넣을지 정합니다. <strong>PDF 폴더 연결</strong>로 폴더를 이어 두면 새 PDF가 자동으로 들어옵니다. <span class="path">PDF 추가 ▾</span></p>
-        </article>
-        <article class="card" id="f-phone" aria-labelledby="phone-title">
-          <a class="shot" href="images/phone-connect.webp" tabindex="-1"><img src="images/phone-connect.webp" width="1040" height="445" alt="PC의 휴대폰 연결 창에 내 Tailscale로 연결 버튼이 보인다." loading="lazy" decoding="async"></a>
-          <h4 id="phone-title"><span id="f-phone-title">휴대폰에서 읽기</span></h4>
-          <p>PC 라이브러리를 휴대폰에서 읽고, 휴대폰의 PDF를 PC로 보냅니다. PC와 휴대폰을 같은 Tailscale에 연결하고, PC에서 승인한 기기만 씁니다. <span class="path">⋯ → 휴대폰 연결 → 내 Tailscale로 연결</span></p>
-        </article>
-        <article class="card" id="backup" aria-labelledby="backup-title">
-          <a class="shot" href="images/backup-menu.webp" tabindex="-1"><img src="images/backup-menu.webp" width="673" height="360" alt="Sunlight 창에서 연 Windows 앱 관리 메뉴. 백업 및 복원 아래 라이브러리 백업과 백업에서 복원이 보인다." loading="lazy" decoding="async"></a>
-          <h4 id="backup-title">라이브러리 백업과 복원</h4>
-          <p>PDF, 번역·요약, 메모, 폴더, 설정을 ZIP 하나로 저장합니다. AI 계정 로그인 정보는 넣지 않습니다. <span class="path">⋯ → Windows 앱 관리 → 백업 및 복원</span></p>
-          <details class="inline-help"><summary>자세히</summary>
-            <p>백업할 곳은 외장 드라이브나 OneDrive처럼 PC 밖으로 이어지는 폴더가 안전합니다. 백업하는 동안에도 앱을 쓸 수 있습니다. 새 PC에서는 같은 메뉴의 <strong>백업에서 복원…</strong>으로 ZIP을 고르면 Sunlight가 잠시 닫혔다가 백업한 상태로 열리고, 복원 전 자료는 Sunlight 폴더 안에 따로 남습니다.</p>
-          </details>
-        </article>
       </div>
     </section>
 
-    <section id="install" class="block" aria-labelledby="install-title">
-      <h2 id="install-title">시작하기</h2>
-      <ol class="start-steps">
-        <li>
-          <a class="shot" href="images/setup-install.webp" tabindex="-1"><img src="images/setup-install.webp" width="544" height="561" alt="Sunlight 설치 창. 설치 폴더와 바탕 화면 바로 가기 선택 아래 닫기와 설치 버튼이 있다." loading="lazy" decoding="async"></a>
-          <h3>설치</h3>
-          <p>받은 <code>Sunlight-Setup</code>을 열고 <strong>설치</strong>. 관리자 권한은 필요 없습니다.</p>
-        </li>
-        <li>
-          <a class="shot" href="images/setup-done.webp" tabindex="-1"><img src="images/setup-done.webp" width="544" height="599" alt="설치 완료 창. 설치된 폴더 경로 아래 Sunlight 열기 버튼이 있다." loading="lazy" decoding="async"></a>
-          <h3>열기</h3>
-          <p><strong>Sunlight 열기</strong>. 다음부터는 시작 메뉴에서 엽니다.</p>
-        </li>
-        <li>
-          <div class="ai-card" aria-hidden="true"><p><span>Codex</span><span>Claude</span><span>Gemini</span></p><b>연결하기</b></div>
-          <h3>AI 연결</h3>
-          <p><strong>⋯ → 설정</strong>에서 쓰는 AI를 고르고 <strong>연결하기</strong>로 로그인합니다. 모델은 자동으로 두면 됩니다.</p>
-        </li>
-        <li>
-          <div class="clip-frame"><video class="clip" src="images/clip-add.mp4" poster="images/clip-add.webp" width="960" height="580" muted loop playsinline preload="none"
-            aria-label="홈에서 PDF 추가로 BERT 논문을 넣으면 바로 열리고 번역과 요약이 시작된다."></video></div>
-          <h3>PDF 추가</h3>
-          <p><strong>PDF 추가</strong>를 누르거나 창에 끌어다 놓으면 번역과 요약이 시작됩니다.</p>
-        </li>
-      </ol>
-      <p class="start-help"><a href="#warning-text">다운로드나 실행이 막힐 때</a> · 이미 쓰고 있다면 <a href="#update">기존 앱 업데이트하기</a> · <a href="#mac-help">Mac에서 쓰기 (베타)</a> · <a href="#linux">Linux 서버에서 쓰기</a></p>
-    </section>
+    <section id="features" class="features" aria-labelledby="features-title">
+      <div class="shell">
+        <p class="kicker">기본 기능</p>
+        <h2 id="features-title">읽는 데 필요한 것은 모두.</h2>
+      </div>
 
-    <section id="updates" class="block updates" aria-labelledby="updates-title">
-      <h2 id="updates-title">업데이트 내역</h2>
-      <ul class="versions release-notes">
-        <li>
-          <p class="version"><strong>2.0.0</strong> <span>Windows · Linux · 2026. 12. 8.</span></p>
-          <ul>
-            <li><strong>자주 인용된 논문:</strong> 폴더의 논문 2편 이상이 함께 인용한 논문을 많이 인용된 순서로 보여 줍니다. 아직 내 라이브러리에 없는 논문만 추려 볼 수 있습니다.</li>
-            <li><strong>이 논문을 인용한 내 논문:</strong> 인용한 문장과 쪽을 바로 보여 주고, AI로 지지·다른 결과·방법 활용·일반 언급으로 나눌 수 있습니다. 판단하기 어려우면 미분류로 둡니다.</li>
-            <li>대화 칸에 <code>@</code>를 써서 다른 논문이나 폴더를 함께 물을 수 있습니다.</li>
-            <li>용어집에서 번역어를 고치면 이후 번역이 그대로 따릅니다. 모든 논문에 쓸 용어도 정할 수 있습니다.</li>
-            <li>하이라이트·메모를 넣은 원문 PDF를 내보내 Acrobat·Zotero 등에서 볼 수 있고, 다른 앱에서 단 하이라이트·메모를 가져올 수 있습니다.</li>
-            <li>기호·용어의 정의 찾기, 본문의 그림·표·수식 번호 미리보기, 저자·연도 형식 인용의 참고문헌 보기를 더했습니다.</li>
-            <li>속도와 안정성을 개선했습니다.</li>
+      <article class="feature shell" id="f-translate" aria-labelledby="f-translate-title">
+        <div class="feature-copy">
+          <p class="eyebrow">번역</p>
+          <h3 id="f-translate-title">원문 모양 그대로,<br> 한국어 번역 PDF.</h3>
+          <p>문단 위치를 먼저 읽고, 번역한 문장을 원래 자리에 다시 앉힙니다. 그림·표·수식은 원문 그대로, 캡션은 번역합니다.</p>
+          <ul class="points">
+            <li><strong>원문 · 번역 · 병렬</strong>로 바꿔 보기</li>
+            <li>전문 용어와 인용 번호는 그대로</li>
+            <li><strong>⋯ → 내보내기</strong>로 번역 PDF·원문+번역 PDF 저장</li>
           </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.10</strong> <span>Windows · Linux · 2026. 12. 8.</span></p>
-          <ul>
-            <li>본문의 인용 번호(<code>[6]</code>, <code>[2, 3]</code>)에 마우스를 올리면 그 논문의 참고문헌 항목이 뜹니다. 인용한 논문이 내 라이브러리에 있으면 3줄 요약도 함께 보입니다.</li>
-            <li>번역을 바꾸다 멈춘 논문을 이전 번역으로 되돌리거나 지금 상태로 계속할 수 있습니다.</li>
-            <li>원문+번역 PDF는 내려받을 때 만들어, 라이브러리와 백업 용량이 줄었습니다.</li>
-            <li>논문 비교표에서 긴 논문을 일부만 분석했을 때 그렇다고 알려 줍니다.</li>
-            <li>Linux판을 허용한 연구실 웹 페이지 안에서도 열 수 있습니다. <a href="#linux">Linux 서버에서 쓰기</a></li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.9</strong> <span>Windows · Linux · 2026. 12. 7.</span></p>
-          <ul>
-            <li><strong>Linux 서버용(Ubuntu)</strong>을 처음 내놓았습니다. SSH로 접속하는 연구실 서버에 설치하고, 화면은 내 PC의 브라우저로 봅니다. <a href="#linux">Linux 서버에서 쓰기</a></li>
-            <li>PDF 폴더 자동 가져오기, Google Drive, 새 버전 알림과 <code>sunlight update</code>를 쓸 수 있습니다.</li>
-            <li>보안을 강화했습니다.</li>
-            <li>AI 연결을 기다리는 동안 설정 화면이 깜빡이지 않습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.8</strong> <span>Windows · 2026. 12. 7.</span></p>
-          <ul>
-            <li>보안을 강화했습니다.</li>
-            <li>AI가 덧붙인 예시 문구가 번역에 섞이지 않습니다. 다시 번역이 일부 실패해도 이전 번역을 지킵니다.</li>
-            <li>읽던 위치와 별점·메모가 더 확실하게 저장됩니다. 한 쪽만 번역할 때 더 빨리 끝납니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.7</strong> <span>Windows · Mac 베타 · 2026. 12. 7.</span></p>
-          <ul>
-            <li>보안을 강화했습니다.</li>
-            <li>번역이 더 빨리 시작되고, 번역 중 미리보기를 덜 자주 다시 만들어 가벼워졌습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.6</strong> <span>Windows · 2026. 12. 4.</span></p>
-          <ul>
-            <li>번역 중 AI 답의 형식이 일부 틀려도 나머지 문단의 번역을 잃지 않도록 고쳤습니다. 틀린 부분만 다시 번역합니다.</li>
-          </ul>
-        </li>
-      </ul>
-      <details class="older-notes"><summary>이전 업데이트</summary>
-      <ul class="versions release-notes">
-        <li>
-          <p class="version"><strong>1.8.5</strong> <span>Mac 베타 · 2026. 12. 4.</span></p>
-          <ul>
-            <li>Mac판에 <strong>앱 관리</strong>(PDF 폴더 연결, 백업 및 복원, 진단 정보 저장)와 <strong>새 버전 알림</strong>을 넣었습니다.</li>
-            <li>Intel Mac용도 함께 넣었습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.4</strong> <span>2026. 12. 4.</span></p>
-          <ul>
-            <li>수식을 클릭해 질문할 때 식의 일부만 선택되던 문제를 고쳤습니다. 이제 여러 줄 수식도 번호까지 한 번에 선택됩니다.</li>
-            <li>Mac(Apple 칩)용 <strong>베타</strong>를 처음 공개했습니다. 맨 위 <strong>Mac 버전 (베타)</strong>에서 받을 수 있습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.3</strong> <span>2026. 12. 2.</span></p>
-          <ul>
-            <li>번역 PDF의 수식이 확대해도 흐리지 않고 선명하게 보입니다.</li>
-            <li>수식 글자(𝑛, 𝑘 등)가 빠지거나 문단이 중간에 잘리던 문제, 번역 PDF에 네모가 보이던 문제를 고쳤습니다.</li>
-            <li>그림·표·알고리즘 안의 글자는 원문 그대로 두고 캡션만 번역합니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.2</strong> <span>2026. 12. 2.</span></p>
-          <ul>
-            <li>업데이트 알림을 받은 뒤 새 버전이 나오면 설치 파일을 받지 못하던 문제를 고쳤습니다. 이제 업데이트를 누르면 그때의 최신 버전을 받습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.1</strong> <span>2026. 12. 2.</span></p>
-          <ul>
-            <li>직접 고친 학회·연도가 분석이나 요약 뒤에 자동값으로 바뀌던 문제를 고쳤습니다.</li>
-            <li>라이브러리 검색에서 일부 메모가 빠지던 문제, 비교표 목록 하나가 손상되면 새 표를 만들 수 없던 문제를 고쳤습니다.</li>
-            <li>PC와 휴대폰이 같은 쪽을 읽을 때 휴대폰의 위치가 저장되지 않던 문제를 고쳤습니다.</li>
-            <li>쪽이 많은 PDF를 더 빨리 열고, 큰 라이브러리의 정렬·선택이 가벼워졌습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.0</strong> <span>2026. 12. 1.</span></p>
-          <ul>
-            <li>라이브러리 목록이 <strong>학회·연도 · 제목 · 별점 · 메모</strong> 표로 바뀌었습니다. 학회 약자와 연도는 자동으로 채워지고, 별점순으로 정렬할 수 있습니다.</li>
-            <li>한 논문을 여러 폴더에 넣을 수 있고, 제목 앞 색 표시로 어느 폴더인지 보입니다. <strong>AI 분류</strong>로 한 번에 나누고 한 번 되돌릴 수 있습니다.</li>
-            <li>요약에 <strong>Contribution</strong>이 추가되고, 순서가 3줄 요약 · 핵심 요약 · 핵심 method · 실험 결과 · Contribution으로 바뀌었습니다.</li>
-            <li>그림·표·수식의 일부를 골라 메모할 수 있고, 하이라이트와 메모가 번역 보기에도 같은 문장에 표시됩니다.</li>
-            <li>IEEE에서 받은 일부 논문(ISSCC 등)의 번역이 검게 보이거나 겹치던 문제를 고쳤습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.7.5</strong> <span>2026. 11. 30.</span></p>
-          <ul>
-            <li>다른 프로그램이 Sunlight의 포트(8770)를 쓰고 있으면 실행되지 않던 문제를 고쳤습니다. 이제 빈 포트를 찾아 실행합니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.7.4</strong> <span>2026. 11. 30.</span></p>
-          <ul>
-            <li><strong>자동 하이라이트</strong>가 추가되었습니다. 논문 화면 위쪽 버튼을 누르면 AI가 핵심 문장을 골라 기여·방법·결과·한계별 색으로 원문에 표시합니다. 같은 버튼으로 언제든 켜고 끌 수 있고, 목록은 <strong>논문 도구 → 메모</strong>에 있습니다.</li>
-            <li>논문 요약에 <strong>방법 자세히</strong>와 <strong>실험 자세히</strong>가 추가되었습니다. 이전 요약은 다시 요약하면 추가됩니다.</li>
-            <li>요약에 보일 항목을 <strong>설정 → 요약에 보일 항목</strong>에서 고를 수 있습니다. 기본은 모두 표시입니다.</li>
-            <li>새 버전을 6시간마다 확인하고, 있으면 ⋯ 옆에 작게 표시합니다.</li>
-            <li>Codex 모델 <strong>자동</strong>이 예전 설정 대신 최신 추천 모델(지금은 GPT-6.2-Sol)을 쓰고, 새 모델이 나오면 따라갑니다.</li>
-            <li>표 머리글을 장 제목으로 잘못 잡던 문제를 고치고, 요약에 참고문헌을 보내지 않아 AI 사용량을 줄였습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.7.3</strong> <span>2026. 11. 29.</span></p>
-          <ul>
-            <li>제목이 두 줄인 논문(예: BERT)에서 제목 일부만 보이던 문제를 고쳤습니다.</li>
-            <li>일부 쪽만 번역하면 나머지 쪽까지 "번역하지 못했습니다"로 표시되던 문제를 고쳤습니다. 이제 "아직 번역하지 않은 쪽"으로 안내하고 <strong>나머지 쪽 번역</strong>으로 이어서 번역할 수 있습니다.</li>
-            <li>일부 PDF(예: ICLR 양식)에서 장 제목과 각주가 번역에서 빠지고 목차가 비던 문제를 고쳤습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.7.2</strong> <span>2026. 11. 29.</span></p>
-          <ul>
-            <li>오른쪽 위 <strong>⋯</strong> 메뉴를 창·도구·설정처럼 묶어 다시 정리했습니다. 항목마다 아이콘과 단축키가 표시되고, 논문 화면에서는 <strong>이 논문</strong>에 쓰는 기능과 앱 전체 기능이 나뉘어 보입니다.</li>
-            <li><strong>전체 화면</strong>이 동작하지 않던 문제를 고쳤습니다. 창마다 켤 수 있고, F11로 켜고 끄거나 Esc로 끝냅니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.7.1</strong> <span>2026. 11. 29.</span></p>
-          <ul>
-            <li>여러 논문을 각각의 창에 띄워 오가며 읽을 수 있습니다. 라이브러리의 <strong>새 창에서 열기</strong>, 제목 Ctrl+클릭, <strong>⋯ → 새 창</strong>(Ctrl+N)으로 엽니다. 창을 여러 개 열어도 메모리를 적게 쓰도록 최적화했습니다.</li>
-            <li>번역 PDF 기본 글꼴이 Pretendard·마루부리·Paperlogy로 바뀌었습니다.</li>
-            <li>이제 원하는 글꼴을 직접 추가할 수 있습니다. <strong>설정 → 번역 PDF 글꼴 → ＋ 글꼴 추가</strong>에서 이 PC에 설치된 글꼴이나 TTF 파일을 고르세요.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.7.0</strong> <span>2026. 11. 27.</span></p>
-          <ul>
-            <li>Google Drive 연동 기능이 추가되었습니다. 홈의 <strong>PDF 추가 ▾ → Google Drive에서 선택</strong>으로 Drive의 PDF를 고르면 바로 추가됩니다. 폴더 안에서 여러 개를 한 번에 고를 수 있고, Google 슬라이드·문서는 PDF로 바꿔 추가합니다.</li>
-            <li>라이브러리에서 제목 앞 아이콘으로 Google Drive 문서와 이 PC 문서를 구분할 수 있습니다.</li>
-            <li>이제 설명창 위치를 마음대로 옮길 수 있습니다. 제목줄을 끌면 되고, 두 번 클릭하면 원래 자리로 돌아갑니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.6.1</strong> <span>2026. 11. 26.</span></p>
-          <ul>
-            <li>원문 대조에서 일부 내용이 확인되지 않아도 요약이 저장됩니다. 확인되지 않은 내용은 요약 아래에 따로 표시됩니다.</li>
-            <li>요약의 작은 소제목이 너무 작게 보이던 문제를 수정했습니다.</li>
-            <li>슬라이드 PDF에서 "PowerPoint 프레젠테이션" 같은 기본 제목이 보이던 문제를 수정했습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.6.0</strong> <span>2026. 11. 25.</span></p>
-          <ul>
-            <li>문서 종류(논문·강의자료·일반)를 고를 수 있습니다. 강의자료는 개념과 응용 중심, 일반 문서는 번역과 요약 중심으로 정리합니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.5.3</strong> <span>2026. 11. 25.</span></p>
-          <ul>
-            <li>휴대폰 연결에서 Tailscale 포트를 자동으로 찾습니다.</li>
-            <li>요약의 근거 인용문이 원문과 맞지 않던 문제를 줄였습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.5.2</strong> <span>2026. 11. 25.</span></p>
-          <ul>
-            <li>PDF를 추가하면 번역과 요약이 바로 시작됩니다. 원문만 추가하도록 바꿀 수 있습니다.</li>
-            <li>한 쪽을 다시 번역해도 다른 쪽의 번역이 남습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.5.1</strong> <span>2026. 11. 25.</span></p>
-          <ul>
-            <li>일부 2단 논문에서 번역문이 두 단에 걸쳐 보이던 문제를 수정했습니다.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="version"><strong>1.5.0</strong> <span>2026. 11. 25.</span></p>
-          <ul>
-            <li>쪽 이동·배율·본문 찾기·목차와 바로 메모하기가 추가되었습니다.</li>
-            <li>번역·요약을 중지하고 이어서 할 수 있으며, AI 서비스로 Gemini를 고를 수 있습니다.</li>
-            <li>라이브러리 백업·복원과 휴대폰 읽기 화면이 개선되었습니다.</li>
-          </ul>
-        </li>
-      </ul>
-      </details>
-    </section>
-
-    <section id="help" class="block help" aria-labelledby="help-title">
-      <h2 id="help-title">도움말</h2>
-      <details id="cost"><summary>요금이 드나요?</summary><div class="answer">
-        <p>Sunlight 자체에는 결제나 구독이 없습니다. 번역·요약·설명·비교표는 연결한 AI 계정(ChatGPT의 Codex, Claude, Gemini)으로 처리되어, 그 계정 요금제의 사용량에서 차감됩니다.</p>
-        <p>요금제의 사용 한도를 넘으면 그 서비스의 안내에 따라 잠시 기다리거나 다른 AI로 바꿔 연결하세요. 읽기·강조·메모는 AI 연결 없이도 쓸 수 있습니다.</p>
-      </div></details>
-      <details id="warning"><summary>다운로드나 실행이 막힐 때</summary>
-        <div class="answer" id="warning-text">
-          <p>설치 파일에 Windows 게시자 인증서가 없어 경고가 뜰 수 있습니다. 이 페이지에서 받은 파일인지 먼저 확인하세요. <a href="#verify-text">받은 파일 확인</a></p>
-          <p>‘일반적으로 다운로드되지 않는 파일’ 안내는 다운로드 목록(<kbd>Ctrl</kbd>+<kbd>J</kbd>)에서 확인할 수 있습니다. Chrome은 <strong>계속</strong>, Edge는 <strong>⋯ → 유지</strong>로 표시합니다. Edge가 다시 물으면 <strong>자세히 표시 → 그래도 유지</strong>를 확인하세요.</p>
-          <p>정상 파일인지 확인한 뒤 ‘Windows의 PC 보호’ 창에서 <strong>추가 정보 → 실행</strong>을 선택하세요. 회사나 학교 PC에서 실행이 제한되면 관리자에게 문의하세요.</p>
         </div>
-      </details>
-      <details id="verify"><summary id="verify-title">받은 파일 확인</summary>
-        <div class="answer" id="verify-text">
-          <p>받은 파일을 선택하면 이 페이지에 게시한 SHA-256 값과 비교합니다. 선택한 파일은 브라우저 안에서만 읽습니다.</p>
+        <figure class="feature-media"><div class="clip-frame"><video class="clip" src="images/clip-translate.mp4" poster="images/clip-translate.webp" width="1280" height="760" muted loop playsinline preload="none"
+            aria-label="원문 PDF를 같은 모양의 한국어 번역과 병렬 보기로 바꿔 보는 모습"></video></div></figure>
+      </article>
+
+      <article class="feature flip shell" id="f-summary" aria-labelledby="f-summary-title">
+        <div class="feature-copy">
+          <p class="eyebrow">요약</p>
+          <h3 id="f-summary-title">줄마다 근거가 붙는 요약.</h3>
+          <p>3줄 요약, 핵심 요약, 핵심 method, 실험 결과, Contribution. 줄마다 원문 문장과 쪽을 붙이고, 원문에서 확인되지 않은 내용은 따로 표시합니다.</p>
+          <ul class="points">
+            <li><strong>논문 도구 → 요약</strong></li>
+            <li>보일 항목은 <strong>설정</strong>에서 고르기</li>
+            <li>강의자료·일반 문서는 형식에 맞춰 요약</li>
+          </ul>
+        </div>
+        <figure class="feature-media"><div class="clip-frame tall"><video class="clip" src="images/clip-summary.mp4" poster="images/clip-summary.webp" width="960" height="1136" muted loop playsinline preload="none"
+            aria-label="요약 탭에서 근거 문장과 쪽이 붙은 3줄 요약과 핵심 요약을 읽는 모습"></video></div></figure>
+      </article>
+
+      <article class="feature shell" id="f-autohl" aria-labelledby="f-autohl-title">
+        <div class="feature-copy">
+          <p class="eyebrow">자동 하이라이트</p>
+          <h3 id="f-autohl-title">핵심 문장을 색으로.</h3>
+          <p>기여·방법·결과·한계를 색으로 나눕니다. 원문 문장만 칠하므로 칠해진 곳은 모두 실제 논문 문장이고, 번역 보기에도 같은 문장에 보입니다.</p>
+        </div>
+        <figure class="feature-media"><div class="clip-frame"><video class="clip" src="images/clip-highlight.mp4" poster="images/clip-highlight.webp" width="1280" height="760" muted loop playsinline preload="none"
+            aria-label="자동 하이라이트를 켜서 기여·방법·결과 문장이 색으로 칠해지는 모습"></video></div></figure>
+      </article>
+
+      <article class="feature flip shell" id="f-notes" aria-labelledby="f-notes-title">
+        <div class="feature-copy">
+          <p class="eyebrow">강조·메모</p>
+          <h3 id="f-notes-title">드래그하고, 메모하고,<br> 이어 읽기.</h3>
+          <p>문장을 드래그해 색을 고르거나 <kbd>N</kbd>으로 메모합니다. AI 연결 없이 쓰고, 다시 열면 읽던 자리에서 이어집니다.</p>
+          <ul class="points">
+            <li>원문의 강조·메모가 번역 보기에도</li>
+            <li>그림·표·수식은 <strong>영역 선택</strong>(<kbd>R</kbd>)으로 골라 메모</li>
+            <li>메모는 <strong>논문 도구 → 메모</strong>와 <code>notes.md</code>에</li>
+          </ul>
+        </div>
+        <figure class="feature-media"><div class="clip-frame"><video class="clip" src="images/clip-memo.mp4" poster="images/clip-memo.webp" width="1280" height="760" muted loop playsinline preload="none"
+            aria-label="문장을 드래그해 메모를 다는 모습"></video></div></figure>
+      </article>
+
+      <article class="feature shell" id="f-chat" aria-labelledby="f-chat-title">
+        <div class="feature-copy">
+          <p class="eyebrow">AI 대화</p>
+          <h3 id="f-chat-title">논문을 아는 AI에게 묻기.</h3>
+          <p>답마다 근거가 된 쪽을 (p.2)처럼 붙이고, 논문에 없는 내용은 없다고 말합니다.</p>
+          <ul class="points">
+            <li>문장을 고르고 <strong>번역</strong>(<kbd>T</kbd>)·<strong>설명</strong>(<kbd>E</kbd>)·<strong>질문</strong>(<kbd>Q</kbd>)</li>
+            <li>수식은 클릭 한 번으로 번호까지 골라 질문</li>
+            <li>받은 설명은 <strong>메모에 추가</strong></li>
+          </ul>
+        </div>
+        <figure class="feature-media"><div class="clip-frame tall"><img src="images/chat-ask.webp" width="740" height="1136" alt="대화 탭에서 질문에 답하며 근거 쪽을 (p.2, p.6)처럼 붙인 답변" loading="lazy" decoding="async"></div></figure>
+      </article>
+
+      <article class="feature flip shell" id="f-library" aria-labelledby="f-library-title">
+        <div class="feature-copy">
+          <p class="eyebrow">라이브러리</p>
+          <h3 id="f-library-title">학회·연도, 별점, 메모가<br> 한 줄에.</h3>
+          <p>추가한 논문은 표로 모입니다. 한 논문을 여러 폴더에 넣고, <strong>AI 분류</strong>로 한 번에 나눌 수도 있습니다.</p>
+          <ul class="points">
+            <li>제목·메모·강조한 문장까지 검색</li>
+            <li>논문 안에서는 <kbd>Ctrl</kbd>+<kbd>F</kbd>로 원문과 번역을 함께</li>
+          </ul>
+        </div>
+        <figure class="feature-media"><div class="clip-frame"><video class="clip" src="images/clip-library.mp4" poster="images/clip-library.webp" width="1280" height="760" muted loop playsinline preload="none"
+            aria-label="라이브러리 표에서 폴더를 고르고 논문에 별점을 매기는 모습"></video></div></figure>
+      </article>
+
+      <div class="shell">
+        <h3 class="more-title">그리고</h3>
+        <ul class="more">
+          <li id="f-compare">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5ZM3 10h18M9 5v14"/></svg>
+            <h4>논문 비교표</h4>
+            <p>여러 편을 같은 항목으로 한 편당 한 줄에 정리하고 Excel·CSV로 받습니다.</p>
+          </li>
+          <li id="f-windows">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v12H3V7ZM8 4h13v12"/></svg>
+            <h4>여러 창으로</h4>
+            <p>논문마다 창을 띄워 오갑니다. <kbd>Ctrl</kbd>+클릭이면 새 창.</p>
+          </li>
+          <li id="f-import">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg>
+            <h4>PDF 추가와 Google Drive</h4>
+            <p>내 컴퓨터나 Google Drive에서 고릅니다. PDF 폴더를 연결하면 새 PDF가 저절로 들어옵니다.</p>
+          </li>
+          <li id="f-phone">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v20H7V2ZM11 18h2"/></svg>
+            <h4 id="phone-title">휴대폰에서 읽기</h4>
+            <p>PC 라이브러리를 휴대폰에서 읽고, 휴대폰의 PDF를 PC로 보냅니다. 같은 Tailscale에 연결하고 PC에서 승인한 기기만 씁니다.</p>
+          </li>
+          <li id="backup">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            <h4>백업과 복원</h4>
+            <p>PDF·번역·요약·메모·폴더·설정을 ZIP 하나로. 새 PC에서는 그 ZIP으로 복원합니다. <span class="path">⋯ → 앱 관리 → 백업 및 복원</span></p>
+          </li>
+          <li id="f-shortcuts">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6ZM7 10h1M11 10h1M15 10h2M7 14h10"/></svg>
+            <h4>키보드로</h4>
+            <p>번역 <kbd>T</kbd> · 설명 <kbd>E</kbd> · 질문 <kbd>Q</kbd> · 메모 <kbd>N</kbd> · 정의 <kbd>D</kbd> · 영역 <kbd>R</kbd>. 전체 목록은 <kbd>?</kbd>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install" class="band install" aria-labelledby="install-title">
+      <div class="shell">
+        <p class="kicker">설치</p>
+        <h2 id="install-title">내 컴퓨터에서, 연구실 서버에서.</h2>
+        <div class="platform-grid">
+          <article class="platform" aria-labelledby="p-win">
+            <h3 id="p-win">Windows</h3>
+            <p class="req">Windows 10·11, 64비트</p>
+            <ol>
+              <li>설치 파일을 열고 <strong>설치</strong>. 관리자 권한은 필요 없습니다.</li>
+              <li><strong>⋯ → 설정</strong>에서 쓰는 AI를 고르고 <strong>연결하기</strong>.</li>
+              <li><strong>PDF 추가</strong>를 누르거나 창에 끌어다 놓습니다.</li>
+            </ol>
+            <p class="more-link"><a href="#warning">실행이 막힐 때</a> · <a href="#update">업데이트</a></p>
+          </article>
+          <article class="platform" aria-labelledby="p-mac">
+            <h3 id="p-mac">Mac</h3>
+            <p class="req">macOS 13 이상, Apple 칩·Intel</p>
+            <ol>
+              <li>ZIP을 풀고 <strong>Sunlight</strong>를 <strong>응용 프로그램</strong>으로 옮깁니다.</li>
+              <li>처음 열 때 경고가 나오면 <a href="#mac-help">이렇게 엽니다</a>.</li>
+              <li>설정에서 AI를 연결하고 PDF를 추가합니다.</li>
+            </ol>
+            <p class="more-link"><a href="#mac-help">Mac에서 쓰기</a></p>
+          </article>
+          <article class="platform" aria-labelledby="p-linux">
+            <h3 id="p-linux">Linux 서버</h3>
+            <p class="req">Ubuntu 20.04 이상, x86-64, SSH 접속</p>
+            <ol>
+              <li>서버에서 받기 명령 세 줄을 붙여 넣습니다. 관리자 권한은 필요 없습니다.</li>
+              <li><code>sunlight</code>를 실행하고, 알려 주는 주소를 내 PC 브라우저에서 엽니다.</li>
+              <li>AI는 서버에 설치하고 로그인합니다.</li>
+            </ol>
+            <p class="more-link"><a href="#linux">Linux 서버에서 쓰기</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="updates" aria-labelledby="updates-title">
+      <div class="shell narrow">
+        <h2 id="updates-title">업데이트 내역</h2>
+        <ul class="versions release-notes">
+          <li>
+              <p class="version"><strong>2.0.1</strong> <span>Windows · Linux · 2026. 12. 8.</span></p>
+              <ul>
+                <li>자주 인용된 논문에서 제목에 콜론이 있는 논문(예: <em>Adam: A Method…</em>)도 내 라이브러리에 있다고 알아보고, 쪽 번호를 연도로 읽던 문제를 고쳤습니다.</li>
+                <li>이 논문을 인용한 내 논문에서 인용 문장을 찾지 못한 논문을 따로 모아 보여 줍니다.</li>
+                <li>논문 안 찾기(<kbd>Ctrl</kbd>+<kbd>F</kbd>)에서 처음 누른 Enter가 보이던 결과로 바로 갑니다.</li>
+                <li>PDF를 내보내는 동안 진행 상태를 보여 주고, 실패하면 알림으로 알려 줍니다.</li>
+                <li>용어집에서 모든 논문에 쓰는 용어를 빼면 저장 전에 알려 줍니다.</li>
+                <li>속도와 안정성을 개선했습니다.</li>
+              </ul>
+          </li>
+          <li>
+              <p class="version"><strong>2.0.0</strong> <span>Windows · Linux · 2026. 12. 8.</span></p>
+              <ul>
+                <li><strong>자주 인용된 논문:</strong> 폴더의 논문 2편 이상이 함께 인용한 논문을 많이 인용된 순서로 보여 줍니다. 아직 내 라이브러리에 없는 논문만 추려 볼 수 있습니다.</li>
+                <li><strong>이 논문을 인용한 내 논문:</strong> 인용한 문장과 쪽을 바로 보여 주고, AI로 지지·다른 결과·방법 활용·일반 언급으로 나눌 수 있습니다. 판단하기 어려우면 미분류로 둡니다.</li>
+                <li>대화 칸에 <code>@</code>를 써서 다른 논문이나 폴더를 함께 물을 수 있습니다.</li>
+                <li>용어집에서 번역어를 고치면 이후 번역이 그대로 따릅니다. 모든 논문에 쓸 용어도 정할 수 있습니다.</li>
+                <li>하이라이트·메모를 넣은 원문 PDF를 내보내 Acrobat·Zotero 등에서 볼 수 있고, 다른 앱에서 단 하이라이트·메모를 가져올 수 있습니다.</li>
+                <li>기호·용어의 정의 찾기, 본문의 그림·표·수식 번호 미리보기, 저자·연도 형식 인용의 참고문헌 보기를 더했습니다.</li>
+                <li>속도와 안정성을 개선했습니다.</li>
+              </ul>
+          </li>
+          <li>
+              <p class="version"><strong>1.8.10</strong> <span>Windows · Linux · 2026. 12. 8.</span></p>
+              <ul>
+                <li>본문의 인용 번호(<code>[6]</code>, <code>[2, 3]</code>)에 마우스를 올리면 그 논문의 참고문헌 항목이 뜹니다. 인용한 논문이 내 라이브러리에 있으면 3줄 요약도 함께 보입니다.</li>
+                <li>번역을 바꾸다 멈춘 논문을 이전 번역으로 되돌리거나 지금 상태로 계속할 수 있습니다.</li>
+                <li>원문+번역 PDF는 내려받을 때 만들어, 라이브러리와 백업 용량이 줄었습니다.</li>
+                <li>논문 비교표에서 긴 논문을 일부만 분석했을 때 그렇다고 알려 줍니다.</li>
+                <li>Linux판을 허용한 연구실 웹 페이지 안에서도 열 수 있습니다. <a href="#linux">Linux 서버에서 쓰기</a></li>
+              </ul>
+          </li>
+        </ul>
+        <details class="older">
+          <summary>이전 업데이트 내역</summary>
+          <ul class="versions release-notes">
+            <li>
+                <p class="version"><strong>1.8.9</strong> <span>Windows · Linux · 2026. 12. 7.</span></p>
+                <ul>
+                  <li><strong>Linux 서버용(Ubuntu)</strong>을 처음 내놓았습니다. SSH로 접속하는 연구실 서버에 설치하고, 화면은 내 PC의 브라우저로 봅니다. <a href="#linux">Linux 서버에서 쓰기</a></li>
+                  <li>PDF 폴더 자동 가져오기, Google Drive, 새 버전 알림과 <code>sunlight update</code>를 쓸 수 있습니다.</li>
+                  <li>보안을 강화했습니다.</li>
+                  <li>AI 연결을 기다리는 동안 설정 화면이 깜빡이지 않습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.8</strong> <span>Windows · 2026. 12. 7.</span></p>
+                <ul>
+                  <li>보안을 강화했습니다.</li>
+                  <li>AI가 덧붙인 예시 문구가 번역에 섞이지 않습니다. 다시 번역이 일부 실패해도 이전 번역을 지킵니다.</li>
+                  <li>읽던 위치와 별점·메모가 더 확실하게 저장됩니다. 한 쪽만 번역할 때 더 빨리 끝납니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.7</strong> <span>Windows · Mac · 2026. 12. 7.</span></p>
+                <ul>
+                  <li>보안을 강화했습니다.</li>
+                  <li>번역이 더 빨리 시작되고, 번역 중 미리보기를 덜 자주 다시 만들어 가벼워졌습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.6</strong> <span>Windows · 2026. 12. 4.</span></p>
+                <ul>
+                  <li>번역 중 AI 답의 형식이 일부 틀려도 나머지 문단의 번역을 잃지 않도록 고쳤습니다. 틀린 부분만 다시 번역합니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.5</strong> <span>Mac · 2026. 12. 4.</span></p>
+                <ul>
+                  <li>Mac판에 <strong>앱 관리</strong>(PDF 폴더 연결, 백업 및 복원, 진단 정보 저장)와 <strong>새 버전 알림</strong>을 넣었습니다.</li>
+                  <li>Intel Mac용도 함께 넣었습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.4</strong> <span>2026. 12. 4.</span></p>
+                <ul>
+                  <li>수식을 클릭해 질문할 때 식의 일부만 선택되던 문제를 고쳤습니다. 이제 여러 줄 수식도 번호까지 한 번에 선택됩니다.</li>
+                  <li>Mac(Apple 칩)용을 처음 내놓았습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.3</strong> <span>2026. 12. 2.</span></p>
+                <ul>
+                  <li>번역 PDF의 수식이 확대해도 흐리지 않고 선명하게 보입니다.</li>
+                  <li>수식 글자(𝑛, 𝑘 등)가 빠지거나 문단이 중간에 잘리던 문제, 번역 PDF에 네모가 보이던 문제를 고쳤습니다.</li>
+                  <li>그림·표·알고리즘 안의 글자는 원문 그대로 두고 캡션만 번역합니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.2</strong> <span>2026. 12. 2.</span></p>
+                <ul>
+                  <li>업데이트 알림을 받은 뒤 새 버전이 나오면 설치 파일을 받지 못하던 문제를 고쳤습니다. 이제 업데이트를 누르면 그때의 최신 버전을 받습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.1</strong> <span>2026. 12. 2.</span></p>
+                <ul>
+                  <li>직접 고친 학회·연도가 분석이나 요약 뒤에 자동값으로 바뀌던 문제를 고쳤습니다.</li>
+                  <li>라이브러리 검색에서 일부 메모가 빠지던 문제, 비교표 목록 하나가 손상되면 새 표를 만들 수 없던 문제를 고쳤습니다.</li>
+                  <li>PC와 휴대폰이 같은 쪽을 읽을 때 휴대폰의 위치가 저장되지 않던 문제를 고쳤습니다.</li>
+                  <li>쪽이 많은 PDF를 더 빨리 열고, 큰 라이브러리의 정렬·선택이 가벼워졌습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.8.0</strong> <span>2026. 12. 1.</span></p>
+                <ul>
+                  <li>라이브러리 목록이 <strong>학회·연도 · 제목 · 별점 · 메모</strong> 표로 바뀌었습니다. 학회 약자와 연도는 자동으로 채워지고, 별점순으로 정렬할 수 있습니다.</li>
+                  <li>한 논문을 여러 폴더에 넣을 수 있고, 제목 앞 색 표시로 어느 폴더인지 보입니다. <strong>AI 분류</strong>로 한 번에 나누고 한 번 되돌릴 수 있습니다.</li>
+                  <li>요약에 <strong>Contribution</strong>이 추가되고, 순서가 3줄 요약 · 핵심 요약 · 핵심 method · 실험 결과 · Contribution으로 바뀌었습니다.</li>
+                  <li>그림·표·수식의 일부를 골라 메모할 수 있고, 하이라이트와 메모가 번역 보기에도 같은 문장에 표시됩니다.</li>
+                  <li>IEEE에서 받은 일부 논문(ISSCC 등)의 번역이 검게 보이거나 겹치던 문제를 고쳤습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.7.5</strong> <span>2026. 11. 30.</span></p>
+                <ul>
+                  <li>다른 프로그램이 Sunlight의 포트(8770)를 쓰고 있으면 실행되지 않던 문제를 고쳤습니다. 이제 빈 포트를 찾아 실행합니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.7.4</strong> <span>2026. 11. 30.</span></p>
+                <ul>
+                  <li><strong>자동 하이라이트</strong>가 추가되었습니다. 논문 화면 위쪽 버튼을 누르면 AI가 핵심 문장을 골라 기여·방법·결과·한계별 색으로 원문에 표시합니다. 같은 버튼으로 언제든 켜고 끌 수 있고, 목록은 <strong>논문 도구 → 메모</strong>에 있습니다.</li>
+                  <li>논문 요약에 <strong>방법 자세히</strong>와 <strong>실험 자세히</strong>가 추가되었습니다. 이전 요약은 다시 요약하면 추가됩니다.</li>
+                  <li>요약에 보일 항목을 <strong>설정 → 요약에 보일 항목</strong>에서 고를 수 있습니다. 기본은 모두 표시입니다.</li>
+                  <li>새 버전을 6시간마다 확인하고, 있으면 ⋯ 옆에 작게 표시합니다.</li>
+                  <li>Codex 모델 <strong>자동</strong>이 예전 설정 대신 최신 추천 모델(지금은 GPT-6.2-Sol)을 쓰고, 새 모델이 나오면 따라갑니다.</li>
+                  <li>표 머리글을 장 제목으로 잘못 잡던 문제를 고치고, 요약에 참고문헌을 보내지 않아 AI 사용량을 줄였습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.7.3</strong> <span>2026. 11. 29.</span></p>
+                <ul>
+                  <li>제목이 두 줄인 논문(예: BERT)에서 제목 일부만 보이던 문제를 고쳤습니다.</li>
+                  <li>일부 쪽만 번역하면 나머지 쪽까지 "번역하지 못했습니다"로 표시되던 문제를 고쳤습니다. 이제 "아직 번역하지 않은 쪽"으로 안내하고 <strong>나머지 쪽 번역</strong>으로 이어서 번역할 수 있습니다.</li>
+                  <li>일부 PDF(예: ICLR 양식)에서 장 제목과 각주가 번역에서 빠지고 목차가 비던 문제를 고쳤습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.7.2</strong> <span>2026. 11. 29.</span></p>
+                <ul>
+                  <li>오른쪽 위 <strong>⋯</strong> 메뉴를 창·도구·설정처럼 묶어 다시 정리했습니다. 항목마다 아이콘과 단축키가 표시되고, 논문 화면에서는 <strong>이 논문</strong>에 쓰는 기능과 앱 전체 기능이 나뉘어 보입니다.</li>
+                  <li><strong>전체 화면</strong>이 동작하지 않던 문제를 고쳤습니다. 창마다 켤 수 있고, F11로 켜고 끄거나 Esc로 끝냅니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.7.1</strong> <span>2026. 11. 29.</span></p>
+                <ul>
+                  <li>여러 논문을 각각의 창에 띄워 오가며 읽을 수 있습니다. 라이브러리의 <strong>새 창에서 열기</strong>, 제목 Ctrl+클릭, <strong>⋯ → 새 창</strong>(Ctrl+N)으로 엽니다. 창을 여러 개 열어도 메모리를 적게 쓰도록 최적화했습니다.</li>
+                  <li>번역 PDF 기본 글꼴이 Pretendard·마루부리·Paperlogy로 바뀌었습니다.</li>
+                  <li>이제 원하는 글꼴을 직접 추가할 수 있습니다. <strong>설정 → 번역 PDF 글꼴 → ＋ 글꼴 추가</strong>에서 이 PC에 설치된 글꼴이나 TTF 파일을 고르세요.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.7.0</strong> <span>2026. 11. 27.</span></p>
+                <ul>
+                  <li>Google Drive 연동 기능이 추가되었습니다. 홈의 <strong>PDF 추가 ▾ → Google Drive에서 선택</strong>으로 Drive의 PDF를 고르면 바로 추가됩니다. 폴더 안에서 여러 개를 한 번에 고를 수 있고, Google 슬라이드·문서는 PDF로 바꿔 추가합니다.</li>
+                  <li>라이브러리에서 제목 앞 아이콘으로 Google Drive 문서와 이 PC 문서를 구분할 수 있습니다.</li>
+                  <li>이제 설명창 위치를 마음대로 옮길 수 있습니다. 제목줄을 끌면 되고, 두 번 클릭하면 원래 자리로 돌아갑니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.6.1</strong> <span>2026. 11. 26.</span></p>
+                <ul>
+                  <li>원문 대조에서 일부 내용이 확인되지 않아도 요약이 저장됩니다. 확인되지 않은 내용은 요약 아래에 따로 표시됩니다.</li>
+                  <li>요약의 작은 소제목이 너무 작게 보이던 문제를 수정했습니다.</li>
+                  <li>슬라이드 PDF에서 "PowerPoint 프레젠테이션" 같은 기본 제목이 보이던 문제를 수정했습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.6.0</strong> <span>2026. 11. 25.</span></p>
+                <ul>
+                  <li>문서 종류(논문·강의자료·일반)를 고를 수 있습니다. 강의자료는 개념과 응용 중심, 일반 문서는 번역과 요약 중심으로 정리합니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.5.3</strong> <span>2026. 11. 25.</span></p>
+                <ul>
+                  <li>휴대폰 연결에서 Tailscale 포트를 자동으로 찾습니다.</li>
+                  <li>요약의 근거 인용문이 원문과 맞지 않던 문제를 줄였습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.5.2</strong> <span>2026. 11. 25.</span></p>
+                <ul>
+                  <li>PDF를 추가하면 번역과 요약이 바로 시작됩니다. 원문만 추가하도록 바꿀 수 있습니다.</li>
+                  <li>한 쪽을 다시 번역해도 다른 쪽의 번역이 남습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.5.1</strong> <span>2026. 11. 25.</span></p>
+                <ul>
+                  <li>일부 2단 논문에서 번역문이 두 단에 걸쳐 보이던 문제를 수정했습니다.</li>
+                </ul>
+            </li>
+            <li>
+                <p class="version"><strong>1.5.0</strong> <span>2026. 11. 25.</span></p>
+                <ul>
+                  <li>쪽 이동·배율·본문 찾기·목차와 바로 메모하기가 추가되었습니다.</li>
+                  <li>번역·요약을 중지하고 이어서 할 수 있으며, AI 서비스로 Gemini를 고를 수 있습니다.</li>
+                  <li>라이브러리 백업·복원과 휴대폰 읽기 화면이 개선되었습니다.</li>
+                </ul>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="help" class="band help" aria-labelledby="help-title">
+      <div class="shell narrow">
+        <h2 id="help-title">도움말</h2>
+        <details id="cost"><summary>요금이 드나요?</summary><div class="answer">
+          <p>Sunlight에는 결제나 구독이 없습니다. 번역·요약·대화·비교표는 연결한 AI 계정(ChatGPT의 Codex, Claude, Gemini)의 요금제 사용량으로 처리됩니다. 읽기·강조·메모·정의 찾기·자주 인용된 논문은 AI 없이 씁니다.</p>
+        </div></details>
+        <details id="warning"><summary>다운로드나 실행이 막힐 때</summary><div class="answer" id="warning-text">
+          <p>Windows 게시자 인증서가 없어 경고가 뜰 수 있습니다. 먼저 <a href="#verify">받은 파일 확인</a>으로 이 페이지의 파일인지 확인하세요.</p>
+          <p>브라우저가 다운로드를 막으면 다운로드 목록(<kbd>Ctrl</kbd>+<kbd>J</kbd>)에서 Chrome은 <strong>계속</strong>, Edge는 <strong>⋯ → 유지 → 자세히 표시 → 그래도 유지</strong>를 고릅니다. ‘Windows의 PC 보호’ 창은 <strong>추가 정보 → 실행</strong>. 회사·학교 PC에서 막히면 관리자에게 문의하세요.</p>
+        </div></details>
+        <details id="verify"><summary>받은 파일 확인</summary><div class="answer" id="verify-text">
+          <p>받은 파일을 고르면 이 페이지의 SHA-256 값과 비교합니다. 파일은 브라우저 안에서만 읽습니다.</p>
           <form id="compare" class="compare" hidden>
             <label for="compare-file">설치 파일 또는 ZIP 선택</label>
             <input type="file" id="compare-file" accept=".exe,.zip" aria-describedby="verify-text-note">
             <p id="verify-text-note" class="sub">값이 다르면 파일을 다시 받으세요.</p>
             <p id="compare-result" class="result" role="status" aria-live="polite"></p>
           </form>
-          <details class="inline-help"><summary>확인값과 PowerShell 명령 보기</summary><div class="manual-check">
-      <!-- release:verify -->
-      <p class="hash-title">2.0.0 파일의 SHA-256</p>
-      <dl class="hashes">
-        <div data-file="Sunlight-Setup-2.0.0.exe" data-sha256="6f019f3e11d16b58d9f507ca5b0e1ea0e5473536ff02eba2d6e5c492db508e33">
-          <dt>Sunlight-Setup-2.0.0.exe <span>19.4 MB</span></dt>
-          <dd><code>6f019f3e11d16b58d9f507ca5b0e1ea0e5473536ff02eba2d6e5c492db508e33</code></dd>
-        </div>
-        <div data-file="Sunlight-Windows-2.0.0.zip" data-sha256="f417c8f979d071cbe8d0f318e1c84f37992d7d6479aae46cd99c458e5f5855d5">
-          <dt>Sunlight-Windows-2.0.0.zip <span>19.2 MB</span></dt>
-          <dd><code>f417c8f979d071cbe8d0f318e1c84f37992d7d6479aae46cd99c458e5f5855d5</code></dd>
-        </div>
-      </dl>
-      <h3>PowerShell로 확인하기</h3>
-      <p>받은 파일이 있는 폴더(보통 다운로드)를 파일 탐색기로 열고, 주소창에 <kbd>powershell</kbd>을 입력해 <kbd>Enter</kbd>를 누릅니다. 열린 창에 아래 명령을 붙여 넣고, 나온 Hash 값이 위의 값과 같은지 봅니다. ZIP을 받았다면 파일 이름을 바꿔 넣습니다.</p>
-      <pre class="command"><code>Get-FileHash -Algorithm SHA256 .\Sunlight-Setup-2.0.0.exe</code></pre>
-      <!-- /release:verify -->
+          <details class="inline-help"><summary>확인값과 PowerShell 명령</summary><div class="manual-check">
+          <!-- release:verify -->
+          <p class="hash-title">2.0.0 파일의 SHA-256</p>
+          <dl class="hashes">
+            <div data-file="Sunlight-Setup-2.0.0.exe" data-sha256="6f019f3e11d16b58d9f507ca5b0e1ea0e5473536ff02eba2d6e5c492db508e33">
+              <dt>Sunlight-Setup-2.0.0.exe <span>19.4 MB</span></dt>
+              <dd><code>6f019f3e11d16b58d9f507ca5b0e1ea0e5473536ff02eba2d6e5c492db508e33</code></dd>
+            </div>
+            <div data-file="Sunlight-Windows-2.0.0.zip" data-sha256="f417c8f979d071cbe8d0f318e1c84f37992d7d6479aae46cd99c458e5f5855d5">
+              <dt>Sunlight-Windows-2.0.0.zip <span>19.2 MB</span></dt>
+              <dd><code>f417c8f979d071cbe8d0f318e1c84f37992d7d6479aae46cd99c458e5f5855d5</code></dd>
+            </div>
+          </dl>
+          <h3>PowerShell로 확인하기</h3>
+          <p>받은 파일이 있는 폴더(보통 다운로드)를 파일 탐색기로 열고, 주소창에 <kbd>powershell</kbd>을 입력해 <kbd>Enter</kbd>를 누릅니다. 열린 창에 아래 명령을 붙여 넣고, 나온 Hash 값이 위의 값과 같은지 봅니다. ZIP을 받았다면 파일 이름을 바꿔 넣습니다.</p>
+          <pre class="command"><code>Get-FileHash -Algorithm SHA256 .\Sunlight-Setup-2.0.0.exe</code></pre>
+          <!-- /release:verify -->
           </div></details>
-          <p class="sub">이 비교로 다운로드한 파일이 게시본과 같은지 알 수 있습니다. 발행자까지 확인하려면 평소 쓰는 팀 채널로 확인값을 따로 받아 대조하세요.</p>
-        </div>
-      </details>
-      <details id="update"><summary>기존 앱 업데이트하기</summary><div class="answer">
-        <p>새 버전이 나오면 오른쪽 위 ⋯ 옆에 <strong>새 버전</strong>이 표시됩니다. 그것을 누르거나 <strong>⋯ → 업데이트 확인</strong>에서 <strong>다운로드</strong>를 누르세요. 설치할 때 <strong>저장하고 설치 창 열기 → 업데이트</strong>를 선택하세요. 앱에서 배포 서명을 확인하며, 업데이트 후에도 논문과 메모는 그대로 남습니다.</p>
-      </div></details>
-      <details id="browser"><summary>앱이 브라우저에서 열릴 때</summary><div class="answer">
-        <p>PC에 WebView2가 없으면 기본 브라우저에서 열립니다. 별도 앱 창을 쓰려면 Microsoft의 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" rel="noopener">WebView2 런타임</a>을 설치한 뒤 Sunlight를 다시 여세요.</p>
-      </div></details>
-      <details id="privacy"><summary>논문과 메모는 어디에 저장되나요?</summary><div class="answer">
-        <p>PDF, 메모, 읽던 위치는 PC의 Sunlight 폴더에 저장됩니다. AI로 번역하거나 표를 만들 때는 선택한 문장이나 논문 본문 등 해당 작업에 쓰이는 내용이 연결한 서비스로 전송됩니다. 전송된 내용에는 그 서비스의 개인정보 처리방침이 적용됩니다.</p>
-        <p>Google Drive에서 추가할 때 Sunlight는 사용자가 고른 파일에만 접근하며, 고른 파일을 PC의 Sunlight 폴더에 받아 둡니다. Google 로그인 정보는 저장하지 않습니다.</p>
-        <p>휴대폰 연결은 PC에서 승인한 기기만 사용할 수 있습니다. 이 홈페이지는 분석 도구를 쓰지 않으며 호스팅을 제공하는 GitHub Pages는 접속 기록을 보관할 수 있습니다.</p>
-      </div></details>
-      <details id="uninstall"><summary>앱 제거와 자료 백업</summary><div class="answer">
-        <p>Windows 설정의 앱 목록에서 <strong>Sunlight → 제거</strong>를 선택하세요. 기본 설정에서는 논문과 메모가 남습니다.</p>
-        <p>자료까지 삭제하거나 압축 버전의 폴더를 지우려면 먼저 백업하세요. 방법은 <a href="#backup">라이브러리 백업과 복원</a>에 있습니다.</p>
-      </div></details>
-      <details id="previous"><summary>이전 버전</summary><div class="answer">
-        <p>이전 버전으로 옮길 때는 먼저 자료를 백업하세요. 새 버전에서 저장한 라이브러리를 제대로 읽지 못할 수 있습니다.</p>
-      <!-- release:previous -->
-      <ul class="versions">
-        <li>
-          <p class="version"><strong>1.8.10</strong> <span>2026. 12. 8.</span></p>
-          <p><a href="versions/Sunlight-Setup-1.8.10.exe" download>1.8.10 설치파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.10.zip" download>1.8.10 ZIP</a> (19.0 MB)</p>
-          <details>
-            <summary>SHA-256</summary>
-            <dl class="hashes small">
-              <div data-file="Sunlight-Setup-1.8.10.exe" data-sha256="e36328595e35996b0b8f2db368a294e9ff2200b76869825639e6182cea1635aa">
-                <dt>Sunlight-Setup-1.8.10.exe <span>19.2 MB</span></dt>
-                <dd><code>e36328595e35996b0b8f2db368a294e9ff2200b76869825639e6182cea1635aa</code></dd>
-              </div>
-              <div data-file="Sunlight-Windows-1.8.10.zip" data-sha256="c895e65b05ef5850097a442f9cc0fa523bca598993d0eab524ad4181eeed00a7">
-                <dt>Sunlight-Windows-1.8.10.zip <span>19.0 MB</span></dt>
-                <dd><code>c895e65b05ef5850097a442f9cc0fa523bca598993d0eab524ad4181eeed00a7</code></dd>
-              </div>
-            </dl>
-          </details>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.9</strong> <span>2026. 12. 7.</span></p>
-          <p><a href="versions/Sunlight-Setup-1.8.9.exe" download>1.8.9 설치파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.9.zip" download>1.8.9 ZIP</a> (19.0 MB)</p>
-          <details>
-            <summary>SHA-256</summary>
-            <dl class="hashes small">
-              <div data-file="Sunlight-Setup-1.8.9.exe" data-sha256="1dc04cc88c62280f5cc5fcfcb79b8a3c774afb12527cde6da24763c93b2220b6">
-                <dt>Sunlight-Setup-1.8.9.exe <span>19.2 MB</span></dt>
-                <dd><code>1dc04cc88c62280f5cc5fcfcb79b8a3c774afb12527cde6da24763c93b2220b6</code></dd>
-              </div>
-              <div data-file="Sunlight-Windows-1.8.9.zip" data-sha256="4def9c5b648226dd37bc5e456c0fb25c988d289d83ba1e3ba9d98a008a53a756">
-                <dt>Sunlight-Windows-1.8.9.zip <span>19.0 MB</span></dt>
-                <dd><code>4def9c5b648226dd37bc5e456c0fb25c988d289d83ba1e3ba9d98a008a53a756</code></dd>
-              </div>
-            </dl>
-          </details>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.8</strong> <span>2026. 12. 7.</span></p>
-          <p><a href="versions/Sunlight-Setup-1.8.8.exe" download>1.8.8 설치파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.8.zip" download>1.8.8 ZIP</a> (19.0 MB)</p>
-          <details>
-            <summary>SHA-256</summary>
-            <dl class="hashes small">
-              <div data-file="Sunlight-Setup-1.8.8.exe" data-sha256="cb4a7f7adf471fe716a6fd3266586fbc8264f4723505e4dd1627b18d2b23ffaa">
-                <dt>Sunlight-Setup-1.8.8.exe <span>19.2 MB</span></dt>
-                <dd><code>cb4a7f7adf471fe716a6fd3266586fbc8264f4723505e4dd1627b18d2b23ffaa</code></dd>
-              </div>
-              <div data-file="Sunlight-Windows-1.8.8.zip" data-sha256="99855d508577362da57472cbbb8f547de44c1885f04d4f055e70e806443d373e">
-                <dt>Sunlight-Windows-1.8.8.zip <span>19.0 MB</span></dt>
-                <dd><code>99855d508577362da57472cbbb8f547de44c1885f04d4f055e70e806443d373e</code></dd>
-              </div>
-            </dl>
-          </details>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.7</strong> <span>2026. 12. 7.</span></p>
-          <p><a href="versions/Sunlight-Setup-1.8.7.exe" download>1.8.7 설치파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.7.zip" download>1.8.7 ZIP</a> (19.0 MB)</p>
-          <details>
-            <summary>SHA-256</summary>
-            <dl class="hashes small">
-              <div data-file="Sunlight-Setup-1.8.7.exe" data-sha256="a3497a477b8ce370306344f2baea3ae1911ba4a052a83345fd02ec47ca1d8069">
-                <dt>Sunlight-Setup-1.8.7.exe <span>19.2 MB</span></dt>
-                <dd><code>a3497a477b8ce370306344f2baea3ae1911ba4a052a83345fd02ec47ca1d8069</code></dd>
-              </div>
-              <div data-file="Sunlight-Windows-1.8.7.zip" data-sha256="a7cf18809998fc111743508533acbcc5c4477bd81743e83cbc1eae49320b4c11">
-                <dt>Sunlight-Windows-1.8.7.zip <span>19.0 MB</span></dt>
-                <dd><code>a7cf18809998fc111743508533acbcc5c4477bd81743e83cbc1eae49320b4c11</code></dd>
-              </div>
-            </dl>
-          </details>
-        </li>
-        <li>
-          <p class="version"><strong>1.8.6</strong> <span>2026. 12. 4.</span></p>
-          <p><a href="versions/Sunlight-Setup-1.8.6.exe" download>1.8.6 설치파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.6.zip" download>1.8.6 ZIP</a> (19.0 MB)</p>
-          <details>
-            <summary>SHA-256</summary>
-            <dl class="hashes small">
-              <div data-file="Sunlight-Setup-1.8.6.exe" data-sha256="ed660c81dc7a60983bf9395564df877848448663a722702b0086df3a9e578c05">
-                <dt>Sunlight-Setup-1.8.6.exe <span>19.2 MB</span></dt>
-                <dd><code>ed660c81dc7a60983bf9395564df877848448663a722702b0086df3a9e578c05</code></dd>
-              </div>
-              <div data-file="Sunlight-Windows-1.8.6.zip" data-sha256="cdb3bfdd9625a4c57047fd9f87da151ee11dfc249e5cac4585a1f7fee505ffca">
-                <dt>Sunlight-Windows-1.8.6.zip <span>19.0 MB</span></dt>
-                <dd><code>cdb3bfdd9625a4c57047fd9f87da151ee11dfc249e5cac4585a1f7fee505ffca</code></dd>
-              </div>
-            </dl>
-          </details>
-        </li>
-      </ul>
-      <!-- /release:previous -->
-      </div></details>
-      <details id="mac-help"><summary>Mac에서 쓰기 (베타)</summary><div class="answer">
-        <p>macOS 13 이상의 Mac(Apple 칩·Intel)용 베타입니다. 일부 기능과 Intel Mac에서의 실행은 아직 충분히 확인하지 못했습니다.</p>
-        <p>받은 zip을 더블클릭해 풀고 <strong>Sunlight</strong>를 <strong>응용 프로그램</strong> 폴더로 옮긴 뒤 여세요. 처음 열 때 경고가 나오면 macOS 15 이상은 <strong>완료</strong>를 누르고 <strong>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</strong>를, macOS 13·14는 Sunlight를 Control-클릭해 <strong>열기</strong>를 누르세요.</p>
-        <p>1.8.5부터는 새 버전이 나오면 ⋯ 옆에 <strong>새 버전</strong>이 보입니다. 누르면 이 페이지가 열리니, 새 zip을 받아 Sunlight를 바꿔 넣으세요. 논문과 메모는 그대로 남습니다.</p>
-      <!-- release:mac -->
-      <p class="sub mac-hash" data-file="Sunlight-Mac-1.8.7.zip" data-sha256="bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800">Sunlight-Mac-1.8.7.zip (1.8.7 · 32.0 MB · 2026. 12. 7.) SHA-256 <code>bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800</code></p>
-      <!-- /release:mac -->
-      </div></details>
-      <details id="linux"><summary>Linux 서버에서 쓰기 (Ubuntu)</summary><div class="answer">
-        <p>연구실 서버처럼 <strong>SSH로 접속하는 Ubuntu 서버</strong>(20.04 이상, x86-64)에서 쓰는 명령어판입니다. 논문과 AI 작업은 서버에서 돌고, 화면은 내 PC의 브라우저로 봅니다. 관리자 권한 없이 내 계정에만 설치되고, 같은 서버의 다른 사용자(관리자 제외)는 내 라이브러리에 들어올 수 없습니다.</p>
-        <h3>설치</h3>
-      <!-- release:linux -->
-      <p class="sub linux-hash" data-file="sunlight-2.0.0-linux-x64.tar.gz" data-sha256="180cd925a021bec1ea7bdee7c401722721ed1ab3da2d592b589025aae233601c">sunlight-2.0.0-linux-x64.tar.gz (2.0.0 · 24.5 MB · 2026. 12. 8.) SHA-256 <code>180cd925a021bec1ea7bdee7c401722721ed1ab3da2d592b589025aae233601c</code></p>
-      <p>서버에 SSH로 접속한 창에서 아래를 차례로 붙여 넣습니다. 두 번째 줄이 <code>OK</code>를 보여야 합니다.</p>
-      <pre class="command"><code>curl -fLO https://suffier1.github.io/sunlight/sunlight-2.0.0-linux-x64.tar.gz
+        </div></details>
+        <details id="update"><summary>업데이트하기</summary><div class="answer">
+          <p>새 버전이 나오면 오른쪽 위 ⋯ 옆에 <strong>새 버전</strong>이 보입니다. 누르고 <strong>다운로드 → 저장하고 설치 창 열기 → 업데이트</strong>. 앱이 배포 서명을 확인하며, 논문과 메모는 그대로 남습니다.</p>
+          <p>Mac은 <a href="#mac-help">Mac에서 쓰기</a>, Linux 서버는 <code>sunlight update</code> 한 줄이면 됩니다.</p>
+        </div></details>
+        <details id="browser"><summary>앱이 브라우저에서 열릴 때</summary><div class="answer">
+          <p>PC에 WebView2가 없으면 기본 브라우저에서 열립니다. Microsoft의 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" rel="noopener">WebView2 런타임</a>을 설치하고 Sunlight를 다시 열면 앱 창으로 열립니다.</p>
+        </div></details>
+        <details id="privacy"><summary>논문과 메모는 어디에 저장되나요?</summary><div class="answer">
+          <p>PDF·메모·읽던 위치는 내 컴퓨터의 Sunlight 폴더에 저장됩니다. AI 기능을 쓰면 그 작업에 필요한 내용(고른 문장, 논문 본문 등)이 연결한 AI 서비스로 전송되고, 그 서비스의 개인정보 처리방침이 적용됩니다.</p>
+          <p>Google Drive에서는 내가 고른 파일에만 접근하고, Google 로그인 정보는 저장하지 않습니다. 이 홈페이지는 분석 도구를 쓰지 않습니다. 호스팅하는 GitHub Pages는 접속 기록을 보관할 수 있습니다.</p>
+        </div></details>
+        <details id="uninstall"><summary>앱 제거와 자료 백업</summary><div class="answer">
+          <p>Windows 설정의 앱 목록에서 <strong>Sunlight → 제거</strong>. 기본 설정에서는 논문과 메모가 남습니다. 자료까지 지우려면 먼저 <a href="#backup">백업</a>하세요.</p>
+        </div></details>
+        <details id="mac-help"><summary>Mac에서 쓰기</summary><div class="answer">
+          <p>받은 ZIP을 더블클릭해 풀고 <strong>Sunlight</strong>를 <strong>응용 프로그램</strong> 폴더로 옮긴 뒤 엽니다.</p>
+          <p>처음 열 때 경고가 나오면 macOS 15 이상은 <strong>완료</strong>를 누르고 <strong>시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기</strong>, macOS 13·14는 Sunlight를 Control-클릭해 <strong>열기</strong>.</p>
+          <p>새 버전이 나오면 ⋯ 옆에 <strong>새 버전</strong>이 보입니다. 누르면 이 페이지가 열리니 새 ZIP으로 바꿔 넣습니다. 논문과 메모는 그대로 남습니다.</p>
+          <!-- release:mac -->
+          <p class="sub mac-hash" data-file="Sunlight-Mac-1.8.7.zip" data-sha256="bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800">Sunlight-Mac-1.8.7.zip (1.8.7 · 32.0 MB · 2026. 12. 7.) SHA-256 <code>bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800</code></p>
+          <!-- /release:mac -->
+        </div></details>
+        <details id="linux"><summary>Linux 서버에서 쓰기</summary><div class="answer">
+          <p>SSH로 접속하는 Ubuntu 서버(20.04 이상, x86-64)에 내 계정으로 설치합니다. 논문과 AI 작업은 서버에서 돌고, 화면은 내 PC 브라우저로 봅니다. 같은 서버의 다른 사용자는 내 라이브러리에 들어올 수 없습니다.</p>
+          <h3>설치</h3>
+          <!-- release:linux -->
+          <p class="sub linux-hash" data-file="sunlight-2.0.0-linux-x64.tar.gz" data-sha256="180cd925a021bec1ea7bdee7c401722721ed1ab3da2d592b589025aae233601c">sunlight-2.0.0-linux-x64.tar.gz (2.0.0 · 24.5 MB · 2026. 12. 8.) SHA-256 <code>180cd925a021bec1ea7bdee7c401722721ed1ab3da2d592b589025aae233601c</code></p>
+          <p>서버에 SSH로 접속한 창에서 아래를 차례로 붙여 넣습니다. 두 번째 줄이 <code>OK</code>를 보여야 합니다.</p>
+          <pre class="command"><code>curl -fLO https://suffier1.github.io/sunlight/sunlight-2.0.0-linux-x64.tar.gz
 echo '180cd925a021bec1ea7bdee7c401722721ed1ab3da2d592b589025aae233601c  sunlight-2.0.0-linux-x64.tar.gz' | sha256sum -c
 tar xzf sunlight-2.0.0-linux-x64.tar.gz &amp;&amp; ./sunlight-2.0.0-linux-x64/install.sh</code></pre>
-      <!-- /release:linux -->
-        <p>설치가 끝나면 나오는 안내대로 <code>~/.local/bin</code>을 PATH에 넣습니다. 다시 접속한 뒤 <code>sunlight</code>로 시작합니다.</p>
-        <h3>열기</h3>
-        <p>서버에서 <code>sunlight</code>를 실행하면 두 가지를 알려 줍니다. ① 내 PC에서 열 SSH 터널 명령(새 PowerShell 창에 붙여 넣고 그 창을 열어 둡니다) ② 브라우저에서 열 주소(2분 안에 한 번). 한 번 열고 나면 서버를 다시 켜기 전까지 즐겨찾기한 주소로 바로 열립니다. VS Code 원격 터미널에서는 주소를 Ctrl+클릭하면 됩니다.</p>
-        <h3>AI 연결</h3>
-        <p>AI 프로그램(Codex·Claude·Gemini)은 <strong>서버</strong>에 설치하고 로그인합니다. 브라우저의 AI 연결 창이 서버 터미널에 붙여 넣을 명령을 알려 줍니다. 이미 서버에서 쓰고 있다면 그대로 연결됩니다.</p>
-        <h3>자주 쓰는 명령</h3>
-        <pre class="command"><code>sunlight              # 시작하고 열 주소 보기
-sunlight add 논문.pdf  # PDF 추가 (폴더도 됨)
-sunlight folder ~/papers  # 이 폴더에 들어오는 PDF를 자동으로 가져오기
-sunlight status       # 상태 · 새 버전 알림
-sunlight update       # 새 버전으로 바꾸기
-sunlight stop         # 끄기
-sunlight autostart on # 서버가 다시 켜져도 자동 시작</code></pre>
-        <p>논문 PDF는 브라우저의 <strong>PDF 추가</strong>나 <strong>Google Drive</strong>로도 넣을 수 있습니다. Linux판에는 휴대폰 연결과 "폴더에서 보기"가 없습니다(파일이 서버에 있기 때문입니다).</p>
-      </div></details>
+          <!-- /release:linux -->
+          <p>끝나면 안내대로 <code>~/.local/bin</code>을 PATH에 넣고 다시 접속합니다.</p>
+          <h3>열기</h3>
+          <p><code>sunlight</code>를 실행하면 ① 내 PC에서 열 SSH 터널 명령(새 PowerShell 창에 붙여 넣고 열어 둡니다) ② 2분 안에 한 번만 열 수 있는 브라우저 주소를 알려 줍니다. 한 번 열고 나면 서버를 다시 켜기 전까지 즐겨찾기로 바로 열립니다.</p>
+          <h3>AI 연결</h3>
+          <p>Codex·Claude·Gemini는 서버에 설치하고 로그인합니다. 브라우저의 AI 연결 창이 붙여 넣을 명령을 알려 줍니다.</p>
+          <h3>자주 쓰는 명령</h3>
+          <pre class="command"><code>sunlight                  # 시작하고 열 주소 보기
+sunlight add 논문.pdf      # PDF 추가 (폴더도 됨)
+sunlight folder ~/papers  # 이 폴더의 새 PDF를 자동으로 가져오기
+sunlight status           # 상태 · 새 버전 알림
+sunlight update           # 새 버전으로 바꾸기
+sunlight stop             # 끄기
+sunlight autostart on     # 서버가 다시 켜져도 자동 시작</code></pre>
+          <p>휴대폰 연결과 ‘폴더에서 보기’는 Linux판에 없습니다.</p>
+        </div></details>
+        <details id="previous"><summary>이전 버전</summary><div class="answer">
+          <p>이전 버전으로 옮기기 전에 자료를 백업하세요. 새 버전이 저장한 라이브러리를 이전 버전이 제대로 읽지 못할 수 있습니다.</p>
+          <!-- release:previous -->
+          <ul class="versions">
+            <li>
+              <p class="version"><strong>1.8.10</strong> <span>2026. 12. 8.</span></p>
+              <p><a href="versions/Sunlight-Setup-1.8.10.exe" download>1.8.10 설치 파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.10.zip" download>1.8.10 ZIP</a> (19.0 MB)</p>
+              <details>
+                <summary>SHA-256</summary>
+                <dl class="hashes small">
+                  <div data-file="Sunlight-Setup-1.8.10.exe" data-sha256="e36328595e35996b0b8f2db368a294e9ff2200b76869825639e6182cea1635aa">
+                    <dt>Sunlight-Setup-1.8.10.exe <span>19.2 MB</span></dt>
+                    <dd><code>e36328595e35996b0b8f2db368a294e9ff2200b76869825639e6182cea1635aa</code></dd>
+                  </div>
+                  <div data-file="Sunlight-Windows-1.8.10.zip" data-sha256="c895e65b05ef5850097a442f9cc0fa523bca598993d0eab524ad4181eeed00a7">
+                    <dt>Sunlight-Windows-1.8.10.zip <span>19.0 MB</span></dt>
+                    <dd><code>c895e65b05ef5850097a442f9cc0fa523bca598993d0eab524ad4181eeed00a7</code></dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
+            <li>
+              <p class="version"><strong>1.8.9</strong> <span>2026. 12. 7.</span></p>
+              <p><a href="versions/Sunlight-Setup-1.8.9.exe" download>1.8.9 설치 파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.9.zip" download>1.8.9 ZIP</a> (19.0 MB)</p>
+              <details>
+                <summary>SHA-256</summary>
+                <dl class="hashes small">
+                  <div data-file="Sunlight-Setup-1.8.9.exe" data-sha256="1dc04cc88c62280f5cc5fcfcb79b8a3c774afb12527cde6da24763c93b2220b6">
+                    <dt>Sunlight-Setup-1.8.9.exe <span>19.2 MB</span></dt>
+                    <dd><code>1dc04cc88c62280f5cc5fcfcb79b8a3c774afb12527cde6da24763c93b2220b6</code></dd>
+                  </div>
+                  <div data-file="Sunlight-Windows-1.8.9.zip" data-sha256="4def9c5b648226dd37bc5e456c0fb25c988d289d83ba1e3ba9d98a008a53a756">
+                    <dt>Sunlight-Windows-1.8.9.zip <span>19.0 MB</span></dt>
+                    <dd><code>4def9c5b648226dd37bc5e456c0fb25c988d289d83ba1e3ba9d98a008a53a756</code></dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
+            <li>
+              <p class="version"><strong>1.8.8</strong> <span>2026. 12. 7.</span></p>
+              <p><a href="versions/Sunlight-Setup-1.8.8.exe" download>1.8.8 설치 파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.8.zip" download>1.8.8 ZIP</a> (19.0 MB)</p>
+              <details>
+                <summary>SHA-256</summary>
+                <dl class="hashes small">
+                  <div data-file="Sunlight-Setup-1.8.8.exe" data-sha256="cb4a7f7adf471fe716a6fd3266586fbc8264f4723505e4dd1627b18d2b23ffaa">
+                    <dt>Sunlight-Setup-1.8.8.exe <span>19.2 MB</span></dt>
+                    <dd><code>cb4a7f7adf471fe716a6fd3266586fbc8264f4723505e4dd1627b18d2b23ffaa</code></dd>
+                  </div>
+                  <div data-file="Sunlight-Windows-1.8.8.zip" data-sha256="99855d508577362da57472cbbb8f547de44c1885f04d4f055e70e806443d373e">
+                    <dt>Sunlight-Windows-1.8.8.zip <span>19.0 MB</span></dt>
+                    <dd><code>99855d508577362da57472cbbb8f547de44c1885f04d4f055e70e806443d373e</code></dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
+            <li>
+              <p class="version"><strong>1.8.7</strong> <span>2026. 12. 7.</span></p>
+              <p><a href="versions/Sunlight-Setup-1.8.7.exe" download>1.8.7 설치 파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.7.zip" download>1.8.7 ZIP</a> (19.0 MB)</p>
+              <details>
+                <summary>SHA-256</summary>
+                <dl class="hashes small">
+                  <div data-file="Sunlight-Setup-1.8.7.exe" data-sha256="a3497a477b8ce370306344f2baea3ae1911ba4a052a83345fd02ec47ca1d8069">
+                    <dt>Sunlight-Setup-1.8.7.exe <span>19.2 MB</span></dt>
+                    <dd><code>a3497a477b8ce370306344f2baea3ae1911ba4a052a83345fd02ec47ca1d8069</code></dd>
+                  </div>
+                  <div data-file="Sunlight-Windows-1.8.7.zip" data-sha256="a7cf18809998fc111743508533acbcc5c4477bd81743e83cbc1eae49320b4c11">
+                    <dt>Sunlight-Windows-1.8.7.zip <span>19.0 MB</span></dt>
+                    <dd><code>a7cf18809998fc111743508533acbcc5c4477bd81743e83cbc1eae49320b4c11</code></dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
+            <li>
+              <p class="version"><strong>1.8.6</strong> <span>2026. 12. 4.</span></p>
+              <p><a href="versions/Sunlight-Setup-1.8.6.exe" download>1.8.6 설치 파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.6.zip" download>1.8.6 ZIP</a> (19.0 MB)</p>
+              <details>
+                <summary>SHA-256</summary>
+                <dl class="hashes small">
+                  <div data-file="Sunlight-Setup-1.8.6.exe" data-sha256="ed660c81dc7a60983bf9395564df877848448663a722702b0086df3a9e578c05">
+                    <dt>Sunlight-Setup-1.8.6.exe <span>19.2 MB</span></dt>
+                    <dd><code>ed660c81dc7a60983bf9395564df877848448663a722702b0086df3a9e578c05</code></dd>
+                  </div>
+                  <div data-file="Sunlight-Windows-1.8.6.zip" data-sha256="cdb3bfdd9625a4c57047fd9f87da151ee11dfc249e5cac4585a1f7fee505ffca">
+                    <dt>Sunlight-Windows-1.8.6.zip <span>19.0 MB</span></dt>
+                    <dd><code>cdb3bfdd9625a4c57047fd9f87da151ee11dfc249e5cac4585a1f7fee505ffca</code></dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
+          </ul>
+          <!-- /release:previous -->
+        </div></details>
+      </div>
     </section>
   </main>
-  <footer class="shell footer"><a href="https://github.com/suffier1/sunlight">GitHub 저장소</a><a href="https://github.com/suffier1/sunlight/issues">문제 제보</a></footer>
+  <footer class="footer"><div class="shell footer-in"><span>Sunlight 논문리더</span><a href="https://github.com/suffier1/sunlight">GitHub 저장소</a><a href="https://github.com/suffier1/sunlight/issues">문제 제보</a></div></footer>
 </body>
 </html>

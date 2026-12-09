@@ -1,9 +1,10 @@
 {
-    "version":  "1.8.7",
+    "version":  "2.0.1",
     "page":  "https://suffier1.github.io/sunlight/#mac",
-    "file":  "Sunlight-Mac-1.8.7.zip",
-    "size":  31995799,
-    "sha256":  "bfd7fa98dcb224115460afe274a3cc9be178209d958da4c55ca8c8cc8b2cb800",
-    "date":  "2026-12-07",
-    "beta":  false
+    "file":  "Sunlight-Mac-2.0.1.zip",
+    "size":  32531203,
+    "sha256":  "323bad2e6cb85035da7ab501677f7feb859ff67eb26f9fd515c09356e7ea2bfb",
+    "date":  "2026-12-09",
+    "beta":  false,
+    "signature":  "m/zxIelUweUH8onk366XuKWgj3YhrgfF4CiK6KMGQ1drRhKKpfAq+7Q92asJf+UIjY7hxmD8sFB4oBteFKbPpqfqts5Bceyt2bgLUj3Vnq9wfqgW0AB4CVVLQzbMJIyJlNcNokCUorbCpc+hAGdg3nenhatU1uex4lItDj686OQrBPtwbXiHRhdaE0Hp/46Qhqpgn+X/JXY6Z78zkOCJ+TKhKy8nmk+F86k4Xa9RePj5IaGEBW9BQpapapC3PGJrwP9lsADTi4Jw9tthLfBUjvD2GdP7mniSy0pNmCcIG/ctLqnKx7ZDS0R+x+F0fY7KCB1Wn1b3fxA5BwrKTnTTGM7WSy8QiaPknEer2OtNC6MXLx+mGa7GJlDnDTFwh7lCfPUDSFm0N5nQbZQN+D7amdk/NiCvK6W5+DVv+Vs2XEMGrVXW1bjNpdx7GeiUpjiyaiyyw/NCIm7wMwoHjUNuTnYSEUPo+oJ6BTHq3EauX8bNVPwehFulShpARK4kOYvG"
 }

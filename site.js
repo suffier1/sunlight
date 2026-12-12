@@ -1,12 +1,33 @@
-// A single page is easier to read on a phone. Subsequent mode changes are always manual.
-if (matchMedia('(max-width: 36rem)').matches) {
-  document.querySelector('.modes [value=translation]').checked = true;
+// At large text sizes a wrapped navigation bar should scroll away with the page.
+const masthead = document.querySelector('.masthead');
+const nav = masthead.querySelector('nav');
+const brand = masthead.querySelector('.brand');
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    masthead.classList.toggle('multiline', nav.getBoundingClientRect().top >= brand.getBoundingClientRect().bottom);
+  }).observe(masthead);
 }
+
+// The release template lists platform links first. Match the visible order when tabbing.
+const linuxLink = document.querySelector('#linux-download');
+if (linuxLink) document.querySelector('.alt-download')?.after(linuxLink);
 
 // Keep the examples still until playback is requested. Load a poster only for an open example.
 const samples = [...document.querySelectorAll('.sample')];
 const demo = document.querySelector('#demo');
 const steps = document.querySelector('#demo-steps');
+
+function showSample(sample, direct = false) {
+  if (!sample.open) return;
+  // On desktop the video starts at the top of the guide, even for the last row.
+  const media = sample.querySelector('.scene');
+  const anchor = getComputedStyle(media).position === 'absolute' ? sample.closest('.guide') : sample;
+  const top = Math.max(0, masthead.getBoundingClientRect().bottom);
+  const rect = anchor.getBoundingClientRect();
+  if (direct || rect.top < top || (rect.bottom > innerHeight && rect.top > top + 16)) {
+    anchor.scrollIntoView({ block: 'start' });
+  }
+}
 
 function selectSample(sample) {
   const video = sample.querySelector('video');
@@ -23,12 +44,7 @@ for (const sample of samples) {
   sample.addEventListener('toggle', () => selectSample(sample));
   const heading = sample.querySelector('summary');
   heading.addEventListener('click', () => {
-    // Closing the previous example can move this heading behind the sticky header.
-    requestAnimationFrame(() => {
-      if (sample.open && heading.getBoundingClientRect().top < document.querySelector('.masthead').getBoundingClientRect().bottom) {
-        heading.scrollIntoView({ block: 'start' });
-      }
-    });
+    requestAnimationFrame(() => showSample(sample));
   });
 }
 if (demo && steps) {
@@ -49,6 +65,24 @@ if (demo && steps) {
   demo.addEventListener('timeupdate', mark);
   mark();
   steps.hidden = false;
+}
+
+// Commands are regenerated for each release. Copy exactly what the visitor sees.
+for (const block of document.querySelectorAll('pre.command')) block.tabIndex = 0;
+const command = document.querySelector('#linux > pre.command code');
+const copy = document.querySelector('.copy-command');
+if (command && copy && navigator.clipboard?.writeText) {
+  const status = copy.querySelector('[role=status]');
+  copy.querySelector('button').addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      status.textContent = '복사했습니다.';
+    } catch {
+      status.textContent = '위 명령을 직접 선택해 복사하세요.';
+    }
+  });
+  copy.hidden = false;
 }
 
 // Optional: compare a downloaded file with the SHA-256 values printed on this page.
@@ -103,14 +137,21 @@ function reveal(hash) {
   }
   const section = target.matches('.answer, #mac-check') ? target.closest('details') : target;
   if (section.matches('details')) section.querySelector('summary')?.focus({ preventScroll: true });
-  section.scrollIntoView({ block: 'start' });
+  if (section.matches('.sample')) showSample(section, true);
+  else section.scrollIntoView({ block: 'start' });
 }
 window.addEventListener('hashchange', () => reveal(location.hash));
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
-    reveal(link.hash);
+    // Ordinary section links retain the browser's native keyboard focus order.
+    if (document.getElementById(link.hash.slice(1))?.closest('details')) {
+      event.preventDefault();
+      reveal(link.hash);
+    }
   }
 });
-reveal(location.hash);
+if (location.hash) {
+  reveal(location.hash);
+  window.addEventListener('load', () => reveal(location.hash), { once: true });
+}

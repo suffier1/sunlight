@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Sunlight 논문리더. PDF 원문과 한국어 번역을 나란히 읽고, 요약과 인용을 원문에서 확인하세요. Windows, Mac, Linux 서버에서 사용할 수 있습니다.">
+  <meta name="description" content="Sunlight 논문리더. 논문 PDF를 한국어로 읽고, AI 답변과 요약의 근거를 원문에서 확인하세요. Windows, Mac, Linux 서버에서 사용할 수 있습니다.">
   <meta name="color-scheme" content="light dark">
   <title>Sunlight — 논문리더</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
       <div class="shell hero-in">
         <div class="intro">
           <h1 id="title">논문리더</h1>
-          <p class="lead">원문과 한국어 번역을 나란히 읽고,<br>궁금한 문장을 골라 질문하세요.</p>
+          <p class="lead">PDF 원문과 한국어 번역을 나란히 읽고,<br>궁금한 문장은 AI에 물어보세요.</p>
           <div class="get" id="download">
             <!-- release:current -->
             <a class="download" href="Sunlight-Setup-2.0.3.exe" download aria-describedby="release-meta">Windows용 받기</a>
@@ -49,7 +49,7 @@
               <legend class="sr">초록 보기 방식</legend>
               <label><input type="radio" name="view" value="original">원문</label>
               <label><input type="radio" name="view" value="translation">번역</label>
-              <label><input type="radio" name="view" value="both" checked>병렬</label>
+              <label><input type="radio" name="view" value="both" aria-label="병렬, 원문과 번역 나란히 보기" checked>병렬</label>
             </fieldset>
           </div>
           <div class="papers">
@@ -67,37 +67,46 @@
     <section class="showcase shell" id="features" aria-labelledby="features-title">
       <div class="guide">
         <h2 id="features-title">사용 예시</h2>
-        <details class="sample" id="f-notes" name="example" open>
-          <summary>메모 남기기</summary>
-          <p>문장을 고르고 <kbd>N</kbd>을 눌러 메모를 남기세요. 그림이나 수식에는 <strong>영역 선택</strong>을 쓰세요.</p>
+        <details class="sample" id="f-chat" name="example" open>
+          <summary>논문에 질문하기</summary>
+          <p>문장이나 그림을 고르고 <strong>질문</strong>을 누르세요. 답변에 표시된 쪽 번호를 누르면 논문의 해당 쪽으로 이동합니다.</p>
           <div class="scene">
-            <video controls muted playsinline preload="none" poster="images/clip-memo.webp" src="images/clip-memo.mp4" aria-label="논문에서 문장을 선택하고 오른쪽 메모 목록에서 다시 찾는 모습"><a href="images/clip-memo.mp4">영상 보기</a></video>
+            <a class="chat-preview" href="images/chat-ask.webp" target="_blank" rel="noopener" aria-label="Transformer 논문 질문과 답변 전체를 새 탭에서 크게 보기">
+              <img src="images/chat-ask.webp" width="740" height="1136" loading="lazy" alt="왜 RNN 대신 self-attention을 썼는지 묻자 병렬 계산과 단어 사이의 정보 전달을 설명하고 2쪽과 6쪽을 인용한 답변">
+            </a>
           </div>
         </details>
         <details class="sample" id="f-summary" name="example">
           <summary>요약에서 근거 찾기</summary>
-          <p><strong>논문 도구 → 요약</strong>에서 연구 방법과 결과를 읽어 보세요. 쪽 번호를 누르면 해당 부분으로 이동합니다.</p>
+          <p><strong>논문 도구 → 요약</strong>에서 3줄 요약을 읽고, 인용문 옆의 쪽 번호를 눌러 원문을 확인하세요.</p>
           <div class="scene">
             <video controls muted playsinline preload="none" data-poster="images/clip-summary.webp" src="images/clip-summary.mp4" aria-label="요약에서 근거 문장과 쪽 번호 확인하기"><a href="images/clip-summary.mp4">영상 보기</a></video>
           </div>
         </details>
         <details class="sample" id="n-mention" name="example">
-          <summary>여러 논문에 질문하기</summary>
-          <p>대화창에서 <kbd>@</kbd>를 입력하고 논문을 고르세요. 예를 들어 두 논문의 학습 방법이 어떻게 다른지 물어볼 수 있습니다.</p>
+          <summary>두 논문 비교하기</summary>
+          <p>대화창에 <kbd>@</kbd>를 입력해 BERT 논문을 추가한 뒤 “두 논문은 self-attention을 어떻게 다르게 써?”라고 물어보세요.</p>
           <div class="scene">
             <video controls muted playsinline preload="none" data-poster="images/new-mention.webp" src="images/new-mention.mp4" aria-label="대화창에서 BERT 논문을 추가해 두 논문을 비교하는 모습"><a href="images/new-mention.mp4">영상 보기</a></video>
           </div>
         </details>
         <details class="sample" id="n-citedby" name="example">
           <summary>인용 문장 확인하기</summary>
-          <p><strong>⋯ → 이 논문을 인용한 내 논문</strong>을 열면 라이브러리에 있는 다른 논문이 이 연구를 인용한 대목을 볼 수 있습니다.</p>
+          <p><strong>⋯ → 이 논문을 인용한 내 논문</strong>에서 다른 논문이 이 연구를 어떤 맥락에서 인용했는지 확인하세요.</p>
           <div class="scene">
             <video controls muted playsinline preload="none" data-poster="images/new-citedby.webp" src="images/new-citedby.mp4" aria-label="Attention Is All You Need를 인용한 논문에서 해당 문장을 찾는 모습"><a href="images/new-citedby.mp4">영상 보기</a></video>
           </div>
         </details>
+        <details class="sample" id="f-notes" name="example">
+          <summary>메모 남기기</summary>
+          <p>원문에서 문장을 선택하고 <kbd>N</kbd>을 누르면 메모를 남길 수 있습니다. 번역을 읽을 때도 같은 곳에서 메모가 보입니다.</p>
+          <div class="scene">
+            <video controls muted playsinline preload="none" data-poster="images/clip-memo.webp" src="images/clip-memo.mp4" aria-label="논문에서 문장을 선택하고 오른쪽 메모 목록에서 다시 찾는 모습"><a href="images/clip-memo.mp4">영상 보기</a></video>
+          </div>
+        </details>
         <details class="sample" id="f-library" name="example">
           <summary>논문 정리하기</summary>
-          <p>한 논문을 여러 폴더에 넣고 별점을 매길 수 있습니다. 제목이 기억나지 않으면 메모나 강조한 문장으로 검색하세요.</p>
+          <p>논문 한 편을 여러 주제의 폴더에 담아 두세요. 제목이 기억나지 않을 땐 메모나 강조한 문장으로 찾을 수 있습니다.</p>
           <div class="scene">
             <video controls muted playsinline preload="none" data-poster="images/clip-library.webp" src="images/clip-library.mp4" aria-label="라이브러리에서 폴더를 고르고 논문에 별점을 매기는 모습"><a href="images/clip-library.mp4">영상 보기</a></video>
           </div>
@@ -120,7 +129,7 @@
     <section class="info shell" id="install" aria-labelledby="install-title">
       <div>
         <h2 id="install-title">설치와 첫 사용</h2>
-        <p class="account">읽기와 메모는 무료입니다.<br>번역과 요약에는 <a href="#cost">AI 계정</a>이 필요합니다.</p>
+        <p class="account">읽기와 메모는 무료입니다.<br>번역·요약·질문에는 <a href="#cost">AI 계정</a>이 필요합니다.</p>
       </div>
       <div>
         <details id="windows">
@@ -177,9 +186,9 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
         <details>
           <summary>AI 연결과 첫 논문 추가</summary>
           <div class="answer" id="start">
-            <p><strong>⋯ → 설정</strong>에서 ChatGPT(Codex), Claude, Gemini 중 하나를 선택하고 <strong>연결하기</strong>를 누르세요.</p>
-            <p>기본 설정에서는 PDF를 추가하면 번역과 요약이 시작됩니다. AI에 보내지 않고 읽으려면 <strong>PDF 추가 ▾ → 원문만 추가</strong>를 먼저 선택하세요. 다음에도 이 선택이 유지됩니다.</p>
-            <p><strong>PDF 추가</strong>를 누르거나 파일을 창에 끌어다 놓으세요.</p>
+            <p>AI에 보내지 않고 읽으려면 <strong>PDF 추가 ▾ → 원문만 추가</strong>를 선택하세요. 다음에 파일을 추가할 때도 이 설정이 유지됩니다.</p>
+            <p>번역과 요약을 쓰려면 <strong>⋯ → 설정</strong>에서 ChatGPT(Codex), Claude, Gemini 중 하나를 고르고 안내에 따라 로그인하세요.</p>
+            <p><strong>PDF 추가</strong>를 누르거나 파일을 창에 끌어다 놓으세요. 기본 설정에서는 번역과 요약이 바로 시작됩니다.</p>
           </div>
         </details>
       </div>
@@ -350,13 +359,14 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
       <div>
         <details><summary>요금이 드나요?</summary>
           <div class="answer" id="cost">
-            <p>Sunlight는 무료입니다. 읽기와 메모에는 AI 계정이 필요 없습니다. 번역, 요약, 질문, 논문 비교표에는 연결한 AI 서비스의 요금제와 사용 한도가 적용됩니다.</p>
+            <p>Sunlight는 무료입니다. 논문을 읽고 메모하거나 인용 문장을 찾을 때는 로그인할 필요가 없습니다. 번역, 요약, 질문, 비교표에는 연결한 AI 서비스의 요금제와 사용 한도가 적용됩니다.</p>
           </div>
         </details>
         <details id="privacy"><summary>논문과 메모는 어디에 저장되나요?</summary>
           <div class="answer">
             <p>PDF와 메모, 읽던 위치는 Sunlight를 실행한 컴퓨터나 서버에 저장됩니다. Google Drive에서는 직접 선택한 파일을 가져옵니다.</p>
-            <p>번역이나 요약, 질문, 비교표 기능을 쓸 때는 논문 본문이나 선택한 문장 등 필요한 내용이 연결한 AI 서비스로 전송됩니다. <a href="#start">원문만 추가하는 방법</a></p>
+            <p>AI 기능을 쓰면 논문 본문 등 필요한 내용이 연결한 서비스로 전송됩니다. 질문할 때는 최근 대화와 첨부 파일, 함께 고른 논문도 포함될 수 있습니다.</p>
+            <p>그림 설명을 요청하면 선택한 이미지와 해당 쪽의 본문을 보냅니다. <a href="#start">원문만 추가하는 방법</a></p>
             <p>이 사이트는 분석 도구를 사용하지 않습니다. GitHub Pages는 접속 기록을 보관할 수 있습니다.</p>
           </div>
         </details>
@@ -367,18 +377,20 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
         </details>
         <details id="reading"><summary>번역과 인용, 메모 사용법</summary>
           <div class="answer">
-            <p id="n-glossary">자주 쓰는 번역어는 <strong>용어집</strong>에서 수정하세요. 이후 번역에 적용할 수 있습니다. <a href="images/clip-translate.mp4">번역 화면 보기</a></p>
+            <p id="n-glossary"><strong>⋯ → 용어집</strong>에서 전문 용어의 번역을 바꿀 수 있습니다. 이미 번역한 쪽에는 다시 번역할 때 반영됩니다.</p>
+            <p><strong>⋯ → 내보내기</strong>에서 번역 PDF나 원문과 번역을 함께 담은 PDF를 저장할 수 있습니다. <a href="images/clip-translate.mp4">번역 화면 보기</a></p>
             <p id="f-autohl"><strong>자동 하이라이트</strong>는 연구의 기여, 방법, 결과, 한계를 색으로 구분합니다. <a href="images/clip-highlight.mp4">하이라이트 보기</a></p>
             <p id="n-preview">본문의 그림 번호나 인용 번호에 마우스를 올리면 그림이나 참고문헌이 보입니다. <a href="images/new-preview.mp4">미리보기 영상</a></p>
             <p id="n-common">라이브러리의 <strong>자주 인용된 논문</strong>에서 여러 논문이 공통으로 인용한 자료를 확인하세요. <a href="images/new-common.mp4">인용 목록 보기</a></p>
-            <p id="f-chat">문장을 선택하고 <strong>설명</strong>을 누르면 설명 창이 열립니다. 대화에서 질문한 뒤에는 답변에 표시된 쪽 번호로 이동할 수 있습니다. <a href="images/chat-ask.webp">질문 예시</a></p>
+            <p>그림이나 수식은 <strong>영역 선택</strong>으로 드래그하세요. <strong>설명</strong>을 누르면 작은 창에서 설명을 읽을 수 있고, <strong>메모</strong>를 누르면 그 자리에 메모를 남길 수 있습니다.</p>
             <p id="n-annot"><strong>⋯ → 내보내기</strong>에서 원문에 단 메모와 하이라이트를 PDF에 담아 저장하세요. 다른 앱에서 같은 PDF에 남긴 주석도 가져올 수 있습니다.</p>
             <p id="f-shortcuts">문장을 선택한 뒤 번역은 <kbd>T</kbd>, 설명은 <kbd>E</kbd>, 질문은 <kbd>Q</kbd>, 메모는 <kbd>N</kbd>을 누르세요. <span id="n-define">정의 찾기는 <kbd>D</kbd></span>, 전체 단축키는 <kbd>?</kbd>입니다.</p>
           </div>
         </details>
         <details id="library"><summary>여러 논문을 모아 비교하는 방법</summary>
           <div class="answer">
-            <p id="f-import">PDF 폴더를 연결하면 새로 넣은 파일을 가져옵니다. Google Drive의 문서는 <strong>PDF 추가 ▾ → Google Drive에서 선택</strong>으로 가져오세요.</p>
+            <p id="f-import">폴더를 연결하면 새 PDF를 원문으로 가져옵니다. Google Drive에서는 <strong>PDF 추가 ▾ → Google Drive에서 선택</strong>으로 파일을 고르세요.</p>
+            <p>대화창에 <kbd>@</kbd>를 입력하면 논문이나 폴더를 추가해 함께 질문할 수 있습니다. 선택한 논문은 목록에서 뺄 때까지 다음 질문에도 포함됩니다.</p>
             <p id="f-windows"><kbd>Ctrl</kbd>을 누른 채 논문 제목을 클릭하면 새 창에서 열립니다.</p>
             <p id="f-compare"><strong>⋯ → 논문 비교표 → 새 표</strong>에서 논문과 비교할 항목을 고른 뒤 <strong>표 만들기</strong>를 누르세요. 완성된 표는 Excel이나 CSV 파일로 받을 수 있습니다.</p>
           </div>

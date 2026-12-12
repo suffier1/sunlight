@@ -11,13 +11,13 @@ const steps = document.querySelector('#demo-steps');
 function selectSample(sample) {
   const video = sample.querySelector('video');
   if (!sample.open) {
-    video.pause();
+    video?.pause();
     return;
   }
   for (const other of samples) {
     if (other !== sample) other.open = false;
   }
-  if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
+  if (video?.dataset.poster && !video.poster) video.poster = video.dataset.poster;
 }
 for (const sample of samples) {
   sample.addEventListener('toggle', () => selectSample(sample));

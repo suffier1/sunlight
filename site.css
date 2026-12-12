@@ -86,7 +86,7 @@ nav a:hover, .footer a:hover { color: var(--link); }
 
 /* The first view pairs the download with a live switch between two real captures. */
 .hero {
-  background: radial-gradient(ellipse 44% 80% at 77% 90%, color-mix(in srgb, var(--light) 65%, transparent), transparent),
+  background: radial-gradient(ellipse 44% 80% at 77% 90%, color-mix(in srgb, var(--light) 46%, transparent), transparent),
     linear-gradient(112deg, var(--bg) 6%, var(--warm) 76%);
   border-bottom: 1px solid var(--rule);
 }
@@ -173,7 +173,7 @@ h1 { font-size: clamp(3rem, 5.35vw, 4.75rem); letter-spacing: -.075em; line-heig
   border-radius: 1rem;
   color: #262626;
   background: #fff;
-  box-shadow: 0 28px 52px -20px #5a3b1745, 0 3px 9px #63390d0d;
+  box-shadow: 0 22px 46px -20px #5a3b1733, 0 3px 9px #63390d0d;
 }
 .paper-bar, .modes, .modes label { display: flex; align-items: center; }
 .paper-bar { justify-content: space-between; padding: .85rem 1.2rem; gap: .5rem; border-bottom: 1px solid #e9e7e4; }
@@ -222,7 +222,16 @@ h1 { font-size: clamp(3rem, 5.35vw, 4.75rem); letter-spacing: -.075em; line-heig
 .reader:has([value=original]:checked) .translation,
 .reader:has([value=translation]:checked) .source { display: none; }
 .reader:not(:has([value=both]:checked)) .paper img { width: 138%; }
-.paper:focus-visible { outline-color: #a2471c; outline-offset: -3px; }
+:is(.paper, .chat-preview):focus-visible { outline-color: #a2471c; outline-offset: -3px; }
+:is(.paper, .chat-preview)::after {
+  content: "↗";
+  position: absolute;
+  top: .25rem;
+  right: .48rem;
+  font: 1rem/1.2 system-ui, sans-serif;
+  color: #66625e;
+}
+:is(.paper, .chat-preview):is(:hover, :focus-visible)::after { color: #a2471c; }
 
 /* The current example sits alongside its description on wide displays. */
 .showcase { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
@@ -271,6 +280,22 @@ summary::-webkit-details-marker { display: none; }
 .guide:not(:has(.sample[open]))::after {
   content: "";
   background: var(--surface) url(images/demo2.webp) center / 92% auto no-repeat;
+}
+/* Frame the first answer and its page references. The link opens the full capture. */
+.chat-preview {
+  position: relative;
+  display: block;
+  width: min(100%, 31rem);
+  aspect-ratio: 599 / 496;
+  overflow: hidden;
+  border-radius: .65rem;
+  cursor: zoom-in;
+  box-shadow: 0 2px 14px #2121210d;
+}
+.chat-preview img {
+  width: 123.54%;
+  max-width: none;
+  transform: translate(-19.05%, -6.87%);
 }
 .scene video {
   max-height: clamp(22rem, 31vw, 28rem);
@@ -341,7 +366,7 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   .scene, .guide:not(:has(.sample[open]))::after { width: 56%; padding: 1rem; }
 }
 @media (max-width: 54rem) {
-  .hero { background: radial-gradient(ellipse 90% 52% at 64% 89%, color-mix(in srgb, var(--light) 55%, transparent), transparent), var(--warm); }
+  .hero { background: radial-gradient(ellipse 90% 52% at 64% 89%, color-mix(in srgb, var(--light) 40%, transparent), transparent), var(--warm); }
   .shell { width: min(39rem, 90%); }
   .hero-in, .info { grid-template-columns: 100%; }
   .hero-in { padding-block: 3.5rem; gap: 1.7rem; }
@@ -386,6 +411,8 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   .modes label { padding-inline: .45rem; }
 }
 @media (max-width: 21.5rem) {
+  .lead { font-size: 1rem; }
+  :is(.paper, .chat-preview)::after { top: .12rem; right: .24rem; font-size: .84rem; }
   nav { gap: .6rem; }
   .paper-bar span { font-size: .67rem; }
   .intro h1 { font-size: 2.7rem; }

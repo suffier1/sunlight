@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Sunlight 논문리더로 PDF 원문과 한국어 번역을 나란히 읽고, 요약과 답변에 인용된 문장을 찾아보세요. Windows, Mac, Linux 서버용.">
+  <meta name="description" content="Sunlight 논문리더로 PDF 원문과 한국어 번역을 나란히 읽고, 요약과 답변의 근거를 확인하세요. 여러 논문의 연구 방법과 결과를 표로 비교할 수 있습니다. Windows, Mac, Linux 서버용.">
   <meta name="color-scheme" content="light dark">
   <title>Sunlight — 논문리더</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="fonts/reader-regular.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="fonts/reader-bold.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=6">
-  <script src="site.js?v=6" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/reader-regular.woff2?v=7" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/reader-bold.woff2?v=7" crossorigin>
+  <link rel="stylesheet" href="site.css?v=7">
+  <script src="site.js?v=7" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -20,7 +20,7 @@
     <div class="shell masthead-in">
       <a class="brand" href="#main"><img src="favicon.svg" alt="" width="25" height="25">Sunlight</a>
       <nav aria-label="페이지 목차">
-        <a href="#features"><span>사용 </span>예시</a><a href="#install">설치</a><a href="#updates">업데이트</a><a href="#help">도움말</a>
+        <a href="#features"><span>주요 </span>기능</a><a href="#usage">사용법</a><a href="#install">설치</a><a href="#updates">업데이트</a><a href="#help">도움말</a>
       </nav>
     </div>
   </header>
@@ -49,44 +49,222 @@
             <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-translate.mp4" poster="images/clip-translate.webp" aria-label="원문과 번역을 나란히 보는 영상">
               <a href="images/clip-translate.mp4">영상 열기</a>
             </video>
-            <div class="film-tools" hidden>
-              <button type="button" class="toggle" aria-label="원문과 번역을 나란히 보는 영상 재생"></button>
-              <a class="enlarge" href="images/clip-translate.mp4" target="_blank" rel="noopener" aria-label="원문과 번역을 나란히 보는 영상 크게 보기"></a>
-            </div>
-            <p class="media-error" role="status" hidden>영상을 재생하지 못했습니다. <a href="images/clip-translate.mp4">영상 파일 열기</a></p>
           </div>
           <figcaption class="sr">Attention Is All You Need 논문의 같은 쪽을 원문, 한국어 번역, 병렬 보기 순서로 전환합니다.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="showcase shell" id="features" aria-label="사용 예시">
-      <div class="guide" id="guide">
+    <section class="showcase shell" id="features" aria-label="주요 기능">
+      <div class="pair overview">
+        <figure>
+          <figcaption>
+            <h2>논문 요약</h2>
+            <p>핵심 내용과 인용문을 함께 읽고, 인용문 옆의 쪽 번호를 눌러 원문을 확인하세요.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="960" height="1136" src="images/clip-summary.mp4" poster="images/clip-summary.webp" aria-label="논문 요약 영상">
+              <a href="images/clip-summary.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2>자동 하이라이트</h2>
+            <p>AI가 연구의 기여와 방법, 결과, 한계를 담은 문장을 골라 색으로 구분합니다. 번역문에도 같은 표시가 남습니다.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-highlight.mp4" poster="images/clip-highlight.webp" aria-label="자동 하이라이트 영상">
+              <a href="images/clip-highlight.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+      </div>
+      <div id="guide">
         <div class="question" id="f-chat">
           <div class="story">
-            <h2>답변에서 원문으로</h2>
-            <p>문장이나 그림을 고르고 <strong>질문</strong>을 누르세요. 앱에서 답변 끝의 <strong>p.2</strong>나 <strong>p.6</strong>을 누르면 근거가 있는 쪽으로 이동합니다.</p>
+            <h2>답변의 근거 확인하기</h2>
+            <p>문장이나 그림을 선택하고 <strong>질문</strong>을 눌러 궁금한 점을 적어 보세요.</p>
+            <p>답변의 문장 끝에 표시된 <strong>쪽 번호</strong>를 누르면 해당 쪽으로 이동합니다.</p>
           </div>
             <a class="chat-preview" href="images/chat-ask.webp" target="_blank" rel="noopener" aria-label="질문과 답변 크게 보기 (새 탭)">
-              <img src="images/chat-ask.webp" width="740" height="1136" loading="lazy" alt="self-attention이 RNN보다 나은 이유를 묻자 병렬 계산과 단어 사이의 정보 전달을 설명하고 2쪽과 6쪽을 인용한 답변">
+              <img src="images/chat-ask.webp" width="740" height="1136" loading="lazy" alt="RNN 대신 self-attention을 쓰는 이유를 설명하고 문장 끝에 근거가 있는 쪽 번호를 표시한 답변">
             </a>
         </div>
-        <div class="tour" id="new">
-          <div class="story" id="demo-steps">
-            <h2>내가 모은 논문의 인용 관계</h2>
-            <p>여러 논문이 함께 인용한 연구를 찾고, 각 논문이 그 연구를 어떻게 인용했는지 읽어 보세요.</p>
+      </div>
+      <div class="pair reading-tools">
+        <figure>
+          <figcaption>
+            <h2>그림과 참고문헌 미리보기</h2>
+            <p>그림 번호나 인용 번호에 마우스를 올리면 읽던 자리에서 그림이나 참고문헌을 볼 수 있습니다.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1080" height="700" src="images/new-preview.mp4" poster="images/new-preview.webp" aria-label="그림과 참고문헌 미리보기 영상">
+              <a href="images/new-preview.mp4">영상 열기</a>
+            </video>
           </div>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2>메모 남기기</h2>
+            <p>문장을 고르고 <kbd>N</kbd>을 눌러 메모를 남기세요. 번역문 옆의 메모 표시를 눌러 다시 읽을 수 있습니다.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-memo.mp4" poster="images/clip-memo.webp" aria-label="메모 남기기 영상">
+              <a href="images/clip-memo.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+      </div>
+      <div class="pair organize">
+        <figure>
+          <figcaption>
+            <h2>폴더와 별점</h2>
+            <p>한 논문을 여러 폴더에 담고 별점을 매길 수 있습니다. 두&nbsp;글자 이상 검색하면 메모와 하이라이트도 찾습니다.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-library.mp4" poster="images/clip-library.webp" aria-label="폴더와 별점 영상">
+              <a href="images/clip-library.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2>여러 논문에 질문하기</h2>
+            <p>대화창에 <kbd>@</kbd>를 입력해 다른 논문을 고르세요. 여러 연구의 실험 조건이나 결과를 함께 물어볼 수 있습니다.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1080" height="716" src="images/new-mention.mp4" poster="images/new-mention.webp" aria-label="여러 논문에 질문하기 영상">
+              <a href="images/new-mention.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+      </div>
+      <div class="pair references">
+        <figure>
+          <figcaption>
+            <h2>함께 인용한 논문 찾기</h2>
+            <p>폴더에서 <strong>자주 인용된 논문</strong>을 누르면 두 편 이상이 함께 인용한 연구가 보입니다.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1020" height="1136" src="images/new-common.mp4" poster="images/new-common.webp" aria-label="함께 인용한 논문 찾기 영상">
+              <a href="images/new-common.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>
+            <h2>인용 문장 확인하기</h2>
+            <p>내가 모은 논문에서 이 연구를 인용한 문장과 쪽 번호를 확인하세요.</p>
+          </figcaption>
+          <div class="film">
+            <video controls muted playsinline loop preload="none" width="1020" height="1136" src="images/new-citedby.mp4" poster="images/new-citedby.webp" aria-label="인용 문장 확인하기 영상">
+              <a href="images/new-citedby.mp4">영상 열기</a>
+            </video>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="info shell" id="usage" aria-labelledby="features-title">
+      <div id="new">
+        <h2 id="features-title">기능별 사용법</h2>
+        <figure class="walkthrough">
           <div class="film">
             <video id="demo" controls muted playsinline loop preload="none" width="1442" height="856" src="images/demo2.mp4" poster="images/demo2.webp" aria-label="라이브러리에서 번역과 인용 문장을 확인하는 영상">
               <a href="images/demo2.mp4">영상 열기</a>
             </video>
-            <div class="film-tools" hidden>
-              <button type="button" class="toggle" aria-label="라이브러리에서 번역과 인용 문장을 확인하는 영상 재생"></button>
-              <a class="enlarge" href="images/demo2.mp4" target="_blank" rel="noopener" aria-label="라이브러리에서 번역과 인용 문장을 확인하는 영상 크게 보기"></a>
-            </div>
-            <p class="media-error" role="status" hidden>영상을 재생하지 못했습니다. <a href="images/demo2.mp4">영상 파일 열기</a></p>
           </div>
-        </div>
+          <figcaption id="demo-steps">라이브러리에서 논문을 열고 번역과 인용 문장을 확인하는 과정입니다.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <details id="reading">
+          <summary>용어집 설정과 번역 PDF 저장</summary>
+          <div class="answer">
+            <p>AI를 연결한 뒤 PDF를 추가하면 기본 설정에서는 번역과 요약이 시작됩니다. <a href="#start">첫 PDF 추가와 AI 연결</a></p>
+            <p><strong>병렬</strong> 보기에서 번역한 문단에 마우스를 올리면 원문에서도 같은 문단이 강조됩니다. 그림과 표 안의 글자, 수식은 원문 그대로 두고 캡션은 번역합니다.</p>
+            <figure class="reader" id="abstract">
+              <figcaption class="paper-bar">
+                <span lang="en">Attention Is All You Need</span>
+                <fieldset class="modes">
+                  <legend class="sr">초록 보기 방식</legend>
+                  <label><input type="radio" name="view" value="original">원문</label>
+                  <label><input type="radio" name="view" value="translation">번역</label>
+                  <label><input type="radio" name="view" value="both" aria-label="병렬, 원문과 번역 나란히 보기" checked>병렬</label>
+                </fieldset>
+              </figcaption>
+              <div class="papers">
+                <div class="paper source">
+                  <p lang="en" class="paper-title">Abstract</p>
+                  <p lang="en" class="passage">Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and <mark>requiring significantly less time to train</mark>.</p>
+                  <a class="capture" href="images/clip-highlight.webp" target="_blank" rel="noopener" aria-label="원문 화면 보기 (새 탭)">원문 화면 보기</a>
+                </div>
+                <div class="paper translation">
+                  <p class="paper-title">초록</p>
+                  <p class="passage">두 가지 machine translation 과제에서 수행한 실험은 이 모델들이 더 높은 품질을 보이는 동시에 병렬화하기가 더 쉽고 <mark>학습 시간도 크게 줄어든다</mark>는 것을 보여 준다.</p>
+                  <a class="capture" href="images/clip-translate.webp" target="_blank" rel="noopener" aria-label="번역 화면 보기 (새 탭)">번역 화면 보기</a>
+                </div>
+              </div>
+            </figure>
+            <p id="n-glossary"><strong>⋯ → 용어집</strong>에서 번역어를 정하세요. <strong>모든 논문</strong>에 체크하면 다른 논문에도 적용됩니다. 이미 번역한 쪽은 다시 번역해야 바뀝니다.</p>
+            <p><strong>⋯ → 내보내기</strong>에서 <strong>번역 PDF</strong>나 <strong>원문+번역 PDF</strong>를 고르세요. 원문과 번역을 함께 저장하면 한 쪽씩 번갈아 나옵니다.</p>
+            <p>글자를 선택할 수 없는 스캔 PDF는 문자 인식(OCR)을 거친 사본을 추가하세요.</p>
+          </div>
+        </details>
+        <details id="summary">
+          <summary>요약 항목과 자동 하이라이트 설정</summary>
+          <div class="answer">
+            <p id="f-summary"><strong>논문 도구 → 요약</strong>에서 인용문 옆의 쪽 번호를 누르면 원문이 열립니다. <strong>설정 → 요약에 보일 항목</strong>에서 필요한 항목을 고르세요.</p>
+            <p id="f-autohl"><strong>자동 하이라이트</strong>를 누르면 AI가 원문에서 핵심 문장을 골라 표시합니다. <strong>논문 도구 → 메모</strong>에서 결과나 한계만 골라 볼 수도 있습니다.</p>
+          </div>
+        </details>
+        <details id="notes">
+          <summary>그림·수식 설명과 메모, 단축키</summary>
+          <div class="answer">
+            <p><strong>영역 선택</strong>(<kbd>R</kbd>)으로 그림이나 수식을 드래그하고 <strong>설명</strong>을 누르세요. 설명을 남기려면 <strong>메모에 추가</strong>를 누르세요.</p>
+            <p id="f-notes"><strong>논문 도구 → 메모</strong>에서 메모를 모아 보세요. <strong>⋯ → 내보내기 → 요약·메모 .md</strong>로 요약과 메모를 함께 저장할 수도 있습니다.</p>
+            <p id="n-annot"><strong>⋯ → 내보내기 → 하이라이트·메모 넣은 원문 PDF</strong>로 저장하면 다른 PDF 앱에서도 원문에 남긴 표시를 볼 수 있습니다. 같은 PDF에 다른 앱으로 남긴 표시는 <strong>⋯ → PDF에서 하이라이트·메모 가져오기</strong>로 불러오세요.</p>
+            <p id="f-shortcuts">원문에서 문장을 선택한 뒤 <kbd>T</kbd> 번역, <kbd>E</kbd> 설명, <kbd>Q</kbd> 질문, <kbd>N</kbd> 메모, <span id="n-define"><kbd>D</kbd> 정의 찾기</span>를 쓸 수 있습니다. <kbd>?</kbd>를 누르면 사용법이 열립니다.</p>
+          </div>
+        </details>
+        <details id="library">
+          <summary>폴더·Google Drive에서 PDF 가져오기와 분류</summary>
+          <div class="answer">
+            <p id="f-import">데스크톱 앱에서 <strong>PDF 추가&nbsp;▾ → PDF 폴더 연결</strong>을 선택하세요. 앱이 열려 있는 동안 연결한 폴더의 PDF를 원문으로 가져옵니다. 하위 폴더는 제외됩니다. <a href="#linux">Linux 서버 명령 보기</a></p>
+            <p>Google Drive에서는 <strong>PDF 추가&nbsp;▾ → Google Drive에서 선택</strong>으로 파일을 고르세요.</p>
+            <p id="f-library"><strong>라이브러리 → 정리</strong>에서 논문 옆의 <strong>분류</strong>를 누르고 폴더를 고르세요. 폴더를 삭제해도 논문은 남습니다.</p>
+            <p><strong>AI 분류</strong>에서 <strong>미분류 논문만</strong>을 고르면 이미 분류한 논문은 그대로 둡니다.</p>
+          </div>
+        </details>
+        <details id="citations">
+          <summary>인용 문장 찾기와 인용 이유 분류</summary>
+          <div class="answer">
+            <p id="n-common">폴더에서 <strong>자주 인용된 논문</strong>을 누르면 AI 없이 참고문헌을 대조합니다. <strong>내 라이브러리에 없는 논문만 보기</strong>로 다음에 읽을 논문을 찾아보세요.</p>
+            <p id="n-citedby">논문의 <strong>⋯ → 이 논문을 인용한 내 논문</strong>에서 인용 문장을 확인하세요. <strong>AI로 인용 이유 분류</strong>를 누르면 인용 문장과 두 논문의 제목을 AI에 보냅니다. 이유가 분명하지 않으면 미분류로 남습니다.</p>
+            <p id="n-preview">본문에서 그림 번호나 인용 번호에 마우스를 올리면 해당 자료가 보입니다.</p>
+          </div>
+        </details>
+        <details id="compare-papers">
+          <summary>여러 논문에 질문하고 비교표 만들기 (Excel·CSV)</summary>
+          <div class="answer">
+            <h3>여러 논문에 질문하기</h3>
+            <p id="n-mention">대화창에 <kbd>@</kbd>를 입력해 다른 논문이나 폴더를 고르세요. 현재 논문 외에 최대 8편까지 추가할 수 있습니다. 목록에서 빼기 전까지 다음 질문에도 포함됩니다.</p>
+            <p id="f-windows">두 논문을 따로 열려면 라이브러리에서 제목 옆의 <strong>새 창에서 열기</strong>를 누르세요.</p>
+            <h3>비교표 만들기</h3>
+            <ol id="f-compare">
+              <li>홈에서 <strong>⋯ → 논문 비교표 → 새 표</strong>를 열고 논문을 고르세요.</li>
+              <li><strong>열 설정</strong>에서 항목과 순서를 정한 뒤 <strong>표 만들기</strong>를 누르세요. 원하는 항목을 AI에 문장으로 설명해도 됩니다.</li>
+              <li>논문 제목을 누르고 <strong>원문 근거 보기</strong>를 펼쳐 항목별 근거를 확인하세요. 파일이 필요하면 <strong>다운로드</strong>에서 Excel이나 CSV를 고르세요.</li>
+            </ol>
+          </div>
+        </details>
+        <details id="f-phone">
+          <summary>Windows PC와 휴대폰 연결</summary>
+          <div class="answer" id="phone-title">
+            <p>Windows PC와 휴대폰을 같은 Tailscale 네트워크에 연결하세요. PC에서 <strong>⋯ → 휴대폰 연결 → 내 Tailscale로 연결</strong>을 누르세요.</p>
+            <p>휴대폰으로 QR 코드를 스캔하세요. PC에서 휴대폰에 표시된 번호를 고르면 연결됩니다. 휴대폰으로 읽는 동안 PC에 Sunlight를 열어 두세요.</p>
+          </div>
+        </details>
       </div>
     </section>
     <section class="info shell" id="install" aria-labelledby="install-title">
@@ -351,71 +529,17 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
         <details id="privacy"><summary>저장 위치와 AI에 보내는 내용</summary>
           <div class="answer">
             <p>PDF와 메모, 읽던 위치는 Sunlight를 실행한 컴퓨터나 서버에 저장됩니다. Google Drive에서 선택한 파일도 이곳에 복사됩니다.</p>
-            <p>번역과 요약에는 논문 내용을 연결한 AI로 보냅니다. 질문하거나 설명을 요청하면 선택한 문장·그림과 함께 논문 본문 전체 또는 일부를 보냅니다.</p>
-            <p>질문에는 최근 대화와 함께 고른 다른 논문의 내용도 포함될 수 있습니다. <a href="#start">AI에 보내지 않고 PDF 추가하기</a></p>
+            <p>연결한 AI에 보내는 내용은 기능에 따라 다릅니다.</p>
+            <ul class="shared-data">
+              <li><strong>번역·요약·자동 하이라이트</strong>에는 논문 내용을 보냅니다.</li>
+              <li><strong>질문·설명</strong>에는 선택한 문장이나 그림과 논문 본문 전체 또는 일부를 보냅니다. 질문에는 최근 대화와 함께 고른 다른 논문도 포함될 수 있습니다.</li>
+              <li><strong>비교표</strong>를 만들 때는 선택한 논문 내용과 열별 작성 지침을 보냅니다.</li>
+              <li><strong>AI 분류</strong>에는 폴더 이름, 논문 ID, 제목, 학회, 연도, 초록 앞부분을 보냅니다.</li>
+              <li><strong>인용 이유 분류</strong>에는 두 논문의 제목과 인용 문장을 보냅니다.</li>
+            </ul>
+            <p>여러 논문에 질문하거나 인용 이유를 분류할 때 제목이 없는 논문은 파일명이 대신 전송될 수 있습니다.</p>
+            <p><a href="#start">AI에 보내지 않고 PDF 추가하기</a></p>
             <p>이 사이트는 방문자 분석 도구를 쓰지 않습니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>는 보안을 위해 접속 IP 주소를 기록합니다.</p>
-          </div>
-        </details>
-        <details id="f-phone"><summary>Windows PC와 휴대폰 연결</summary>
-          <div class="answer" id="phone-title">
-            <p>Windows PC와 휴대폰을 같은 Tailscale 네트워크에 연결하세요. PC에서 <strong>⋯ → 휴대폰 연결 → 내 Tailscale로 연결</strong>을 누르세요.</p>
-            <p>휴대폰으로 QR 코드를 스캔하세요. PC에서 휴대폰에 표시된 번호를 고르면 연결됩니다. PC에 Sunlight를 열어 두면 휴대폰에서 논문을 읽거나 PDF를 PC로 보낼 수 있습니다.</p>
-          </div>
-        </details>
-        <details id="reading"><summary>번역·요약·인용·메모 사용법</summary>
-          <div class="answer">
-            <h3>번역과 내보내기</h3>
-            <p>같은 쪽을 <strong>원문 · 번역 · 병렬</strong>로 바꿔 볼 수 있습니다. 그림과 수식은 원래 모습으로 남습니다.</p>
-        <figure class="reader" id="abstract">
-          <figcaption class="paper-bar">
-            <span lang="en">Attention Is All You Need</span>
-            <fieldset class="modes">
-              <legend class="sr">초록 보기 방식</legend>
-              <label><input type="radio" name="view" value="original">원문</label>
-              <label><input type="radio" name="view" value="translation">번역</label>
-              <label><input type="radio" name="view" value="both" aria-label="병렬, 원문과 번역 나란히 보기" checked>병렬</label>
-            </fieldset>
-          </figcaption>
-          <div class="papers">
-            <div class="paper source">
-              <p lang="en" class="paper-title">Abstract</p>
-              <p lang="en" class="passage">Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and <mark>requiring significantly less time to train</mark>.</p>
-              <a class="capture" href="images/clip-highlight.webp" target="_blank" rel="noopener" aria-label="원문 화면 보기 (새 탭)">원문 화면 보기</a>
-            </div>
-            <div class="paper translation">
-              <p class="paper-title">초록</p>
-              <p class="passage">두 가지 machine translation 과제에서 수행한 실험은 이 모델들이 더 높은 품질을 보이는 동시에 병렬화하기가 더 쉽고 <mark>학습 시간도 크게 줄어든다</mark>는 것을 보여 준다.</p>
-              <a class="capture" href="images/clip-translate.webp" target="_blank" rel="noopener" aria-label="번역 화면 보기 (새 탭)">번역 화면 보기</a>
-            </div>
-          </div>
-        </figure>
-            <p>글자를 선택할 수 없는 스캔 PDF라면 문자 인식(OCR)을 거친 사본을 추가하세요.</p>
-            <p id="n-glossary"><strong>⋯ → 용어집</strong>에서 전문 용어의 번역을 정하세요. 이미 번역한 쪽은 다시 번역해야 바뀝니다.</p>
-            <p><strong>⋯ → 내보내기</strong>에서 <strong>번역 PDF</strong>나 <strong>원문+번역 PDF</strong>를 저장할 수 있습니다. <a href="#f-translate">번역 예시</a></p>
-            <h3>요약과 인용</h3>
-            <p id="f-summary"><strong>논문 도구 → 요약</strong>에서 인용문 옆의 쪽 번호를 누르면 원문으로 이동합니다. 요약에 넣을 항목은 <strong>설정 → 요약에 보일 항목</strong>에서 고르세요. <a href="images/clip-summary.mp4">요약 영상 보기</a></p>
-            <p id="f-autohl"><strong>자동 하이라이트</strong>는 연구의 기여·방법·결과·한계를 색으로 구분합니다. <a href="images/clip-highlight.mp4">하이라이트 영상 보기</a></p>
-            <p id="n-preview">그림 번호나 인용 번호에 마우스를 올리면 해당 자료가 보입니다. <a href="images/new-preview.mp4">미리보기 영상</a></p>
-            <h3>메모와 단축키</h3>
-            <p id="f-notes">문장을 고르고 <kbd>N</kbd>을 누르면 메모를 남길 수 있습니다. 번역문 옆의 메모 표시를 누르면 다시 읽을 수 있습니다. <a href="images/clip-memo.mp4">메모 영상 보기</a></p>
-            <p><strong>영역 선택</strong>(<kbd>R</kbd>)으로 그림이나 수식을 드래그하고 <strong>설명</strong>을 누르세요. 작은 창에서 설명을 읽고 <strong>메모에 추가</strong>로 저장할 수 있습니다.</p>
-            <p id="n-annot"><strong>⋯ → 내보내기</strong>에서 메모와 하이라이트를 담은 원문 PDF를 저장하세요. 다른 앱에서 같은 PDF에 표시한 하이라이트·밑줄·메모는 <strong>⋯ → PDF에서 하이라이트·메모 가져오기</strong>로 불러옵니다.</p>
-            <p id="f-shortcuts">원문에서 문장을 선택한 뒤 <kbd>T</kbd> 번역, <kbd>E</kbd> 설명, <kbd>Q</kbd> 질문, <kbd>N</kbd> 메모, <span id="n-define"><kbd>D</kbd> 정의 찾기</span>를 쓸 수 있습니다. <kbd>?</kbd>를 누르면 사용법이 열립니다.</p>
-          </div>
-        </details>
-        <details id="library"><summary>논문 가져오기와 정리, 비교표 만들기</summary>
-          <div class="answer">
-            <p id="f-import">데스크톱 앱에서 <strong>PDF 추가&nbsp;▾ → PDF 폴더 연결</strong>을 선택하세요. 앱이 열려 있는 동안 그 폴더의 PDF를 원문으로 가져옵니다. 하위 폴더는 제외됩니다. <a href="#linux">Linux 서버 명령 보기</a></p>
-            <p>Google Drive에서는 <strong>PDF 추가&nbsp;▾ → Google Drive에서 선택</strong>으로 파일을 고르세요.</p>
-            <p id="f-library">한 편을 여러 폴더에 담고 별점을 매길 수 있습니다. 검색창에 두 글자 이상 입력하면 메모와 하이라이트도 찾습니다. <a href="images/clip-library.mp4">정리 영상 보기</a></p>
-            <p>여러 편을 분류하려면 <strong>AI 분류</strong>에서 범위를 고르세요. <strong>미분류 논문만</strong>을 고르면 직접 분류한 논문은 그대로 둡니다.</p>
-            <h3>인용 관계</h3>
-            <p id="n-common">폴더에서 <strong>자주 인용된 논문</strong>을 누르면 두 편 이상이 공통으로 인용한 자료가 보입니다. <a href="images/new-common.mp4">공통 인용 영상 보기</a></p>
-            <p id="n-citedby"><strong>⋯ → 이 논문을 인용한 내 논문</strong>에서 인용 문장과 쪽 번호를 확인하세요. <a href="images/new-citedby.mp4">인용 문장 영상 보기</a></p>
-            <h3>여러 논문 비교하기</h3>
-            <p id="n-mention">대화창에 <kbd>@</kbd>를 입력해 논문이나 폴더를 고르세요. 현재 논문 외에 최대 8편까지 함께 질문할 수 있습니다. 목록에서 빼기 전까지 다음 질문에도 포함됩니다. <a href="images/new-mention.mp4">두 논문에 질문하는 영상 보기</a></p>
-            <p id="f-windows">두 논문을 따로 열려면 라이브러리에서 제목 옆의 <strong>새 창에서 열기</strong>를 누르세요.</p>
-            <p id="f-compare">라이브러리에서 <strong>논문 비교표 → 새 표</strong>를 열고 논문을 고르세요. <strong>열 설정</strong>에서 비교할 항목을 정하고 <strong>표 만들기</strong>를 누르세요. 완성된 표는 <strong>다운로드</strong>에서 Excel이나 CSV로 받을 수 있습니다.</p>
           </div>
         </details>
         <details><summary>자료 백업과 복원</summary>
@@ -466,11 +590,13 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
       </div>
     </section>
   </main>
-  <dialog class="clip" aria-labelledby="clip-title">
-    <div class="clip-bar"><strong id="clip-title"></strong><form method="dialog"><button>닫기</button></form></div>
-    <video controls muted playsinline preload="none"></video>
-    <p hidden>영상을 재생하지 못했습니다. <a>영상 파일 열기</a></p>
-  </dialog>
+  <template id="film-controls">
+    <div class="film-tools">
+      <button type="button" class="toggle"></button>
+      <a class="enlarge" target="_blank" rel="noopener"></a>
+    </div>
+    <p class="media-error" role="status" hidden>영상을 재생하지 못했습니다. <a>영상 파일 열기</a></p>
+  </template>
   <footer class="footer shell">
     <a class="brand" href="#main"><img src="favicon.svg" alt="" width="20" height="20">Sunlight</a>
     <a href="https://github.com/suffier1/sunlight">GitHub</a>

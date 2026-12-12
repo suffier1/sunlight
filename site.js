@@ -12,79 +12,120 @@ if ('ResizeObserver' in window) {
 const linuxLink = document.querySelector('#linux-download');
 if (linuxLink) document.querySelector('.alt-download')?.after(linuxLink);
 
-// Only the recording in view plays. A deliberate pause survives scrolling and tab changes.
-const films = [...document.querySelectorAll('.film')];
-const clip = document.querySelector('dialog.clip');
+// Play at most two demonstrations, keeping each desktop pair together.
+const films = [...document.querySelectorAll('.film video')];
+const template = document.querySelector('#film-controls');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const ratios = new Map();
-const held = new Set();
+const paused = new Set();
+const active = new Map();
+const viewport = window.visualViewport;
 let manual;
-let showing;
+let fullscreen;
+let resumeFullscreen;
 
-function updatePlayback() {
-  const fullscreen = document.fullscreenElement?.closest('.film');
-  const auto = !motion.matches && !navigator.connection?.saveData;
-  const visible = films.filter(f => ratios.get(f) >= .2 && !held.has(f));
-  const preferred = visible.includes(manual) ? manual
-    : auto && visible.sort((a, b) => ratios.get(b) - ratios.get(a))[0];
-  // Enlarging a paused film must not start it or override reduced motion.
-  const next = fullscreen ? (fullscreen === showing || fullscreen === manual) && fullscreen : preferred;
-  const active = !document.hidden && !clip.open && next && !held.has(next) ? next : null;
-  if (active === showing && (!active || !active.querySelector('video').paused)) return;
-  showing?.querySelector('video').pause();
-  showing = active;
-  if (!active) return;
-  const video = active.querySelector('video');
+function visibleFilms() {
+  const left = viewport?.offsetLeft ?? 0;
+  const right = left + (viewport?.width ?? innerWidth);
+  const top = Math.max(viewport?.offsetTop ?? 0, masthead.getBoundingClientRect().bottom);
+  const bottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight);
+  const center = (top + bottom) / 2;
+  const visible = [];
+  for (const video of films) {
+    const rect = video.getBoundingClientRect();
+    const shown = Math.min(bottom, rect.bottom) - Math.max(top, rect.top);
+    if (rect.right <= left || rect.left >= right || shown <= 0) continue;
+    if (video !== manual && shown < .25 * Math.min(bottom - top, rect.height)) continue;
+    visible.push({ video, top: rect.top, inFrame: shown >= .95 * rect.height,
+      distance: Math.abs(rect.top + rect.height / 2 - center) });
+  }
+  const selected = visible.find(item => item.video === manual);
+  if (!selected) manual = null;
+  if (motion.matches || navigator.connection?.saveData) return manual ? [manual] : [];
+  // On tall screens the second row can already be closer to the centre at page load.
+  const first = scrollY <= 1 && visible.find(item => item.video === films[0]);
+  const nearest = selected || first || visible.sort((a, b) => a.distance - b.distance)[0];
+  if (!nearest) return [];
+  const row = visible.filter(item => Math.abs(item.top - nearest.top) < 2);
+  // A phone can fit both stacked landscape clips. Neither should look like a still.
+  if (!first && row.length === 1 && nearest.inFrame) {
+    const pair = visible.filter(item => item.inFrame);
+    if (pair.length === 2) return pair.map(item => item.video);
+  }
+  return row.map(item => item.video);
+}
+
+function startVideo(video) {
   video.muted = true;
-  video.play().catch(reason => {
-    // Autoplay can be disabled by the phone. Leave an explicit play control available.
-    if (reason.name !== 'AbortError' && showing === active) {
-      held.add(active);
-      showing = null;
-    }
+  const request = video.play();
+  active.set(video, request);
+  request.catch(error => {
+    // A rejected request for a previous row must not cancel a newer play.
+    if (active.get(video) !== request) return;
+    active.delete(video);
+    if (error.name !== 'AbortError') paused.add(video);
   });
 }
 
-const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    ratios.set(entry.target, entry.intersectionRatio);
-    if (!entry.isIntersecting && manual === entry.target) manual = null;
+function updatePlayback() {
+  if (fullscreen) return; // Leave native controls in charge until exit.
+  const row = document.hidden ? [] : visibleFilms();
+  for (const video of active.keys()) {
+    if (!row.includes(video) || paused.has(video)) {
+      active.delete(video);
+      video.pause();
+    }
   }
-  updatePlayback();
-}, { threshold: [0, .2, .4, .6, .8, 1] });
+  for (const video of row) {
+    if (!paused.has(video) && !active.has(video)) startVideo(video);
+  }
+}
 
-for (const film of films) {
-  const video = film.querySelector('video');
+let frame;
+function schedulePlayback() {
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = null;
+    updatePlayback();
+  });
+}
+
+for (const video of films) {
+  const film = video.parentElement;
+  film.append(template.content.cloneNode(true));
   const toggle = film.querySelector('.toggle');
   const enlarge = film.querySelector('.enlarge');
   const label = video.getAttribute('aria-label');
+  enlarge.setAttribute('aria-label', label + ' 크게 보기');
+  enlarge.href = film.querySelector('.media-error a').href = video.src;
   function sync() {
-    const playing = !video.paused;
-    toggle.classList.toggle('playing', playing);
-    toggle.setAttribute('aria-label', label + (playing ? ' 일시정지' : ' 재생'));
+    toggle.classList.toggle('playing', !video.paused);
+    toggle.setAttribute('aria-label', label + (video.paused ? ' 재생' : ' 일시정지'));
   }
   function flip() {
+    // A browser or a hardware media key may have paused the video independently.
+    active.delete(video);
     if (video.paused) {
-      held.delete(film);
-      ratios.set(film, 1);
-      manual = film;
+      paused.delete(video);
+      manual = video;
     } else {
-      held.add(film);
+      paused.add(video);
       manual = null;
       video.pause();
     }
     updatePlayback();
   }
+  function failed() {
+    paused.add(video);
+    active.delete(video);
+    film.querySelector('.media-error').hidden = false;
+    film.querySelector('.film-tools').hidden = true;
+  }
   video.addEventListener('play', sync);
   video.addEventListener('pause', sync);
   video.addEventListener('click', () => { if (!video.controls) flip(); });
   toggle.addEventListener('click', flip);
-  video.addEventListener('error', () => {
-    held.add(film);
-    film.querySelector('.media-error').hidden = false;
-    film.querySelector('.film-tools').hidden = true;
-    updatePlayback();
-  });
+  video.addEventListener('error', failed);
+  if (video.error) failed();
   enlarge.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (document.fullscreenEnabled && video.requestFullscreen) {
@@ -95,67 +136,52 @@ for (const film of films) {
       video.webkitEnterFullscreen();
     }
   });
-  // Use the browser's seek bar in full screen, including on Safari.
-  function fullscreenChanged(expanded) {
-    video.controls = expanded;
-    if (!expanded) {
-      if (video.paused) held.add(film);
-      else {
-        held.delete(film);
-        manual = film;
-      }
+  function expand() {
+    fullscreen = video;
+    video.controls = true;
+    for (const other of active.keys()) if (other !== video) other.pause();
+    active.clear();
+  }
+  function collapse() {
+    if (video !== fullscreen) return;
+    fullscreen = null;
+    video.controls = false;
+    if (video.paused && !resumeFullscreen) paused.add(video);
+    else {
+      paused.delete(video);
+      manual = video;
+      if (!video.paused) active.set(video, null);
     }
+    resumeFullscreen = false;
     updatePlayback();
   }
-  video.addEventListener('fullscreenchange', () => fullscreenChanged(document.fullscreenElement === video));
-  video.addEventListener('webkitendfullscreen', () => fullscreenChanged(false));
+  video.addEventListener('fullscreenchange', () => document.fullscreenElement === video ? expand() : collapse());
+  video.addEventListener('webkitbeginfullscreen', expand);
+  video.addEventListener('webkitendfullscreen', collapse);
   video.controls = false;
-  film.querySelector('.film-tools').hidden = false;
-  if (observer) observer.observe(film);
+  sync();
 }
-document.addEventListener('visibilitychange', updatePlayback);
-motion.addEventListener('change', updatePlayback);
 
-// Detail clips stay ordinary links if dialogs are unavailable.
-if (clip.showModal) {
-  const video = clip.querySelector('video');
-  const error = clip.querySelector('p');
-  const title = clip.querySelector('strong');
-  document.querySelectorAll('.answer a[href$=".mp4"]').forEach(link => {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      title.textContent = link.textContent.replace(/ 보기$/, '');
-      video.setAttribute('aria-label', title.textContent);
-      error.hidden = true;
-      error.querySelector('a').href = link.href;
-      video.src = link.href;
-      clip.showModal();
-      updatePlayback();
-      video.play().catch(() => { /* Native controls allow manual playback. */ });
-    });
-  });
-  video.addEventListener('error', () => { if (clip.open) error.hidden = false; });
-  let resumeClip = false;
-  document.addEventListener('visibilitychange', () => {
-    if (!clip.open) return;
-    if (document.hidden) {
-      resumeClip = !video.paused;
-      video.pause();
-    } else if (resumeClip) {
-      resumeClip = false;
-      video.play().catch(() => {});
-    }
-  });
-  clip.addEventListener('close', () => {
-    resumeClip = false;
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    updatePlayback();
-  });
-}
+document.addEventListener('visibilitychange', () => {
+  if (!fullscreen) return updatePlayback();
+  if (document.hidden) {
+    resumeFullscreen = !fullscreen.paused;
+    fullscreen.pause();
+  } else if (resumeFullscreen) {
+    resumeFullscreen = false;
+    fullscreen.play().catch(() => {});
+  }
+});
+window.addEventListener('scroll', schedulePlayback, { passive: true });
+window.addEventListener('resize', schedulePlayback);
+viewport?.addEventListener('scroll', schedulePlayback);
+viewport?.addEventListener('resize', schedulePlayback);
+window.addEventListener('pageshow', schedulePlayback);
+document.addEventListener('toggle', schedulePlayback, true);
+motion.addEventListener('change', schedulePlayback);
+navigator.connection?.addEventListener?.('change', schedulePlayback);
+document.fonts.ready.then(schedulePlayback);
+schedulePlayback();
 
 // Commands are regenerated for each release. Copy exactly what the visitor sees.
 for (const block of document.querySelectorAll('pre.command')) block.tabIndex = 0;

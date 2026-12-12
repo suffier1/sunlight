@@ -31,12 +31,12 @@
         <p class="lead">사용 중인 ChatGPT·<wbr>Claude·<wbr>Gemini 계정을 연결하세요.</p>
         <div class="get">
           <!-- release:current -->
-          <a class="download" href="Sunlight-Setup-2.0.2.exe" download aria-describedby="release-meta">Windows용 내려받기</a>
-          <a class="download download-alt" id="mac" href="Sunlight-Mac-2.0.2.zip" download>Mac용 내려받기</a>
+          <a class="download" href="Sunlight-Setup-2.0.3.exe" download aria-describedby="release-meta">Windows용 내려받기</a>
+          <a class="download download-alt" id="mac" href="Sunlight-Mac-2.0.2.zip" download>Mac용 내려받기 <span class="ver">2.0.2</span></a>
           <a class="download download-alt" id="linux-download" href="#linux">Linux 서버용</a>
-          <p class="release-meta" id="release-meta">2.0.2 · 19.4 MB · 2026. 12. 9.</p>
+          <p class="release-meta" id="release-meta">2.0.3 · 19.5 MB · 2026. 12. 12.</p>
           <details class="alt-download"><summary>Windows 압축 버전(ZIP)</summary>
-          <p><a href="Sunlight-Windows-2.0.2.zip" download>ZIP 받기(19.3 MB)</a> · 원하는 폴더에 압축을 모두 풀고 <code>Sunlight.exe</code>를 열면 됩니다.</p></details>
+          <p><a href="Sunlight-Windows-2.0.3.zip" download>ZIP 받기(19.3 MB)</a> · 원하는 폴더에 압축을 모두 풀고 <code>Sunlight.exe</code>를 열면 됩니다.</p></details>
           <!-- /release:current -->
         </div>
         <p class="platforms">Windows 10·11 · macOS 13 이상 · Ubuntu 20.04 이상 서버</p>
@@ -537,20 +537,20 @@
           </form>
           <details class="inline-help"><summary>확인값과 PowerShell 명령</summary><div class="manual-check">
           <!-- release:verify -->
-          <p class="hash-title">2.0.2 파일의 SHA-256</p>
+          <p class="hash-title">2.0.3 파일의 SHA-256</p>
           <dl class="hashes">
-            <div data-file="Sunlight-Setup-2.0.2.exe" data-sha256="ec695fb8900a5feda84466db9f1c239a6817e001c13e2cba285e3038dace66a4">
-              <dt>Sunlight-Setup-2.0.2.exe <span>19.4 MB</span></dt>
-              <dd><code>ec695fb8900a5feda84466db9f1c239a6817e001c13e2cba285e3038dace66a4</code></dd>
+            <div data-file="Sunlight-Setup-2.0.3.exe" data-sha256="b36b99f5982495acaf7b43a83438bdc4a4eff1677a362b1b995b99d2235caa82">
+              <dt>Sunlight-Setup-2.0.3.exe <span>19.5 MB</span></dt>
+              <dd><code>b36b99f5982495acaf7b43a83438bdc4a4eff1677a362b1b995b99d2235caa82</code></dd>
             </div>
-            <div data-file="Sunlight-Windows-2.0.2.zip" data-sha256="0be6c52eef4d0be4b972ab992ef0776424a44973b9ac9d6de47db6971d46e0bf">
-              <dt>Sunlight-Windows-2.0.2.zip <span>19.3 MB</span></dt>
-              <dd><code>0be6c52eef4d0be4b972ab992ef0776424a44973b9ac9d6de47db6971d46e0bf</code></dd>
+            <div data-file="Sunlight-Windows-2.0.3.zip" data-sha256="d100806bc5b637aa08beca912d47089efbd7525c591c157a798e34f85c20c407">
+              <dt>Sunlight-Windows-2.0.3.zip <span>19.3 MB</span></dt>
+              <dd><code>d100806bc5b637aa08beca912d47089efbd7525c591c157a798e34f85c20c407</code></dd>
             </div>
           </dl>
           <h3>PowerShell로 확인하기</h3>
           <p>받은 파일이 있는 폴더(보통 다운로드)를 파일 탐색기로 열고, 주소창에 <kbd>powershell</kbd>을 입력해 <kbd>Enter</kbd>를 누릅니다. 열린 창에 아래 명령을 붙여 넣고, 나온 Hash 값이 위의 값과 같은지 봅니다. ZIP을 받았다면 파일 이름을 바꿔 넣습니다.</p>
-          <pre class="command"><code>Get-FileHash -Algorithm SHA256 .\Sunlight-Setup-2.0.2.exe</code></pre>
+          <pre class="command"><code>Get-FileHash -Algorithm SHA256 .\Sunlight-Setup-2.0.3.exe</code></pre>
           <!-- /release:verify -->
           </div></details>
         </div></details>
@@ -605,6 +605,23 @@ sunlight autostart on     # 서버가 다시 켜져도 자동 시작</code></pre
           <p>이전 버전으로 옮기기 전에 자료를 백업하세요. 새 버전이 저장한 라이브러리를 이전 버전이 제대로 읽지 못할 수 있습니다.</p>
           <!-- release:previous -->
           <ul class="versions">
+            <li>
+              <p class="version"><strong>2.0.2</strong> <span>2026. 12. 9.</span></p>
+              <p><a href="versions/Sunlight-Setup-2.0.2.exe" download>2.0.2 설치 파일</a> (19.4 MB) · <a href="versions/Sunlight-Windows-2.0.2.zip" download>2.0.2 ZIP</a> (19.3 MB)</p>
+              <details>
+                <summary>SHA-256</summary>
+                <dl class="hashes small">
+                  <div data-file="Sunlight-Setup-2.0.2.exe" data-sha256="ec695fb8900a5feda84466db9f1c239a6817e001c13e2cba285e3038dace66a4">
+                    <dt>Sunlight-Setup-2.0.2.exe <span>19.4 MB</span></dt>
+                    <dd><code>ec695fb8900a5feda84466db9f1c239a6817e001c13e2cba285e3038dace66a4</code></dd>
+                  </div>
+                  <div data-file="Sunlight-Windows-2.0.2.zip" data-sha256="0be6c52eef4d0be4b972ab992ef0776424a44973b9ac9d6de47db6971d46e0bf">
+                    <dt>Sunlight-Windows-2.0.2.zip <span>19.3 MB</span></dt>
+                    <dd><code>0be6c52eef4d0be4b972ab992ef0776424a44973b9ac9d6de47db6971d46e0bf</code></dd>
+                  </div>
+                </dl>
+              </details>
+            </li>
             <li>
               <p class="version"><strong>2.0.1</strong> <span>2026. 12. 8.</span></p>
               <p><a href="versions/Sunlight-Setup-2.0.1.exe" download>2.0.1 설치 파일</a> (19.4 MB) · <a href="versions/Sunlight-Windows-2.0.1.zip" download>2.0.1 ZIP</a> (19.2 MB)</p>
@@ -669,23 +686,6 @@ sunlight autostart on     # 서버가 다시 켜져도 자동 시작</code></pre
                   <div data-file="Sunlight-Windows-1.8.9.zip" data-sha256="4def9c5b648226dd37bc5e456c0fb25c988d289d83ba1e3ba9d98a008a53a756">
                     <dt>Sunlight-Windows-1.8.9.zip <span>19.0 MB</span></dt>
                     <dd><code>4def9c5b648226dd37bc5e456c0fb25c988d289d83ba1e3ba9d98a008a53a756</code></dd>
-                  </div>
-                </dl>
-              </details>
-            </li>
-            <li>
-              <p class="version"><strong>1.8.8</strong> <span>2026. 12. 7.</span></p>
-              <p><a href="versions/Sunlight-Setup-1.8.8.exe" download>1.8.8 설치 파일</a> (19.2 MB) · <a href="versions/Sunlight-Windows-1.8.8.zip" download>1.8.8 ZIP</a> (19.0 MB)</p>
-              <details>
-                <summary>SHA-256</summary>
-                <dl class="hashes small">
-                  <div data-file="Sunlight-Setup-1.8.8.exe" data-sha256="cb4a7f7adf471fe716a6fd3266586fbc8264f4723505e4dd1627b18d2b23ffaa">
-                    <dt>Sunlight-Setup-1.8.8.exe <span>19.2 MB</span></dt>
-                    <dd><code>cb4a7f7adf471fe716a6fd3266586fbc8264f4723505e4dd1627b18d2b23ffaa</code></dd>
-                  </div>
-                  <div data-file="Sunlight-Windows-1.8.8.zip" data-sha256="99855d508577362da57472cbbb8f547de44c1885f04d4f055e70e806443d373e">
-                    <dt>Sunlight-Windows-1.8.8.zip <span>19.0 MB</span></dt>
-                    <dd><code>99855d508577362da57472cbbb8f547de44c1885f04d4f055e70e806443d373e</code></dd>
                   </div>
                 </dl>
               </details>

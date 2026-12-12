@@ -102,7 +102,7 @@ nav a, .footer a:not(.brand) { color: var(--sub); font-size: .925rem; line-heigh
 nav a, .brand, .footer a { text-decoration: none; }
 nav a:hover, .footer a:hover { color: var(--link); }
 
-/* The first view pairs the download with an interactive excerpt from the reader. */
+/* Downloads and translation preview */
 .hero {
   background: radial-gradient(ellipse 44% 80% at 77% 90%, color-mix(in srgb, var(--light) 46%, transparent), transparent),
     linear-gradient(112deg, var(--bg) 6%, var(--warm) 76%);
@@ -113,7 +113,7 @@ nav a:hover, .footer a:hover { color: var(--link); }
   grid-template-columns: var(--left) var(--right);
   justify-content: space-between;
   align-items: center;
-  padding-block: clamp(3.7rem, 6.8vw, 6.25rem);
+  padding-block: clamp(2.8rem, 4.6vw, 4.5rem);
 }
 h1 { font-size: clamp(3rem, 5.35vw, 4.75rem); letter-spacing: -.018em; line-height: 1.14; }
 .lead {
@@ -123,12 +123,12 @@ h1 { font-size: clamp(3rem, 5.35vw, 4.75rem); letter-spacing: -.018em; line-heig
   line-height: 1.58;
   letter-spacing: 0;
 }
-.account { color: var(--sub); font-size: .91rem; margin-top: 1rem; }
+.account { color: var(--sub); font-size: .91rem; margin-top: .95rem; text-wrap: balance; }
 .get {
   container: downloads / inline-size;
   display: grid;
   max-width: 23rem;
-  margin-top: 2.1rem;
+  margin-top: 1.9rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: .75rem;
   text-align: center;
@@ -300,14 +300,102 @@ mark { background: linear-gradient(transparent 58%, #ffe195 58%); color: inherit
   .download { white-space: normal; }
 }
 
-/* The current example sits alongside its description on wide displays. */
-.showcase { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
-.guide { position: relative; min-height: clamp(28rem, 40vw, 33rem); padding-right: calc(100% - var(--left)); }
-.guide h2 { margin-bottom: 1.55rem; }
+/* Real recordings. Keep controls off the paper until the viewer needs them. */
+.hero-film, .story { min-width: 0; }
+.film {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #342a1f20;
+  border-radius: .95rem;
+  box-shadow: 0 22px 48px -24px #5a3b1738, 0 2px 6px #63390d0d;
+  background: white;
+}
+.film video { width: 100%; cursor: pointer; }
+.film-tools {
+  position: absolute;
+  right: .35rem;
+  bottom: .35rem;
+  display: flex;
+}
+.film-tools > * {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(closest-side, #fffffff5 74%, #20293130 76%, transparent 82%);
+  color: #202931;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  width: 2.7rem;
+  height: 2.7rem;
+}
+.film-tools > *:hover { color: #984019; }
+.film-tools > *:focus-visible { outline-color: #984019; outline-offset: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .film:not(:hover, :focus-within) .film-tools:has(.playing) { opacity: 0; }
+}
+.toggle::before, .enlarge::before {
+  content: "";
+  width: .91rem;
+  height: .91rem;
+  background: currentColor;
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+.toggle.playing::before { clip-path: polygon(12% 0, 38% 0, 38% 100%, 12% 100%, 12% 0, 62% 0, 88% 0, 88% 100%, 62% 100%, 62% 0); }
+.enlarge::before {
+  background:
+    linear-gradient(currentColor 0 0) top left, linear-gradient(currentColor 0 0) top right,
+    linear-gradient(currentColor 0 0) bottom left, linear-gradient(currentColor 0 0) bottom right;
+  background-repeat: no-repeat;
+  background-size: 38% 38%;
+  clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 0,13% 13%,13% 87%,87% 87%,87% 13%,13% 13%);
+}
+.film video:fullscreen { object-fit: contain; background: black; cursor: auto; }
+.media-error, .clip p { padding: .8rem; background: var(--surface); }
+.showcase { padding-block: clamp(3rem, 6vw, 5.5rem); }
+.question {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 8%;
+  padding: 0 5%;
+}
+.question .story { grid-column: 2; grid-row: 1; }
+.story p { margin-top: 1rem; line-height: 1.75; color: var(--sub); font-size: 1.08rem; text-wrap: pretty; }
+.story strong { color: var(--ink); }
+.tour { padding-top: clamp(4rem, 8vw, 7rem); text-align: center; }
+.tour .film { max-width: min(64rem, 110vh); margin: 2.1rem auto 0; }
+.chat-preview {
+  position: relative;
+  display: block;
+  aspect-ratio: 599 / 496;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
+  cursor: zoom-in;
+  box-shadow: 0 8px 35px -15px #231c111f;
+}
+.chat-preview img { width: 123.54%; max-width: none; transform: translate(-19.05%, -6.87%); }
+.chat-preview::after {
+  content: "크게 보기 ↗";
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  color: #464b52;
+  font-size: .83rem;
+}
+.chat-preview:hover::after { color: #954116; text-decoration: underline; }
+.clip { width: min(92vw, 66rem); border: 0; border-radius: .85rem; padding: 0; color: var(--ink); background: var(--bg); }
+.clip::backdrop { background: #101522ae; }
+.clip-bar { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .5rem 1rem; }
+.clip-bar button { padding: .45rem .7rem; background: none; color: var(--link); border: 0; }
+.clip video { width: 100%; max-height: 72vh; background: var(--surface); }
+@media (forced-colors: active) {
+  .film-tools > *::before { forced-color-adjust: none; color: ButtonText; }
+}
+
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
-.sample { border-bottom: 1px solid var(--rule); }
-.sample summary, .info summary {
+.info summary {
   display: flex;
   gap: .65rem;
   align-items: center;
@@ -315,11 +403,7 @@ summary::-webkit-details-marker { display: none; }
   padding: .8rem 0;
   line-height: 1.45;
 }
-.sample summary { font-size: 1.16rem; font-weight: 600; justify-content: space-between; }
-.sample[open] summary { color: var(--link); }
-.sample p { color: var(--sub); padding: 0 1rem 1.35rem 0; }
-.sample strong { font-weight: 600; color: var(--ink); white-space: nowrap; }
-.sample summary::after, .info summary::after {
+.info summary::after {
   content: "";
   width: .52rem;
   height: .52rem;
@@ -330,73 +414,7 @@ summary::-webkit-details-marker { display: none; }
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg) translate(-.1rem,-.1rem);
 }
-.sample[open] > summary::after, .info details[open] > summary::after { transform: rotate(225deg) translate(-.1rem,-.1rem); }
-.tour { border: 0; }
-.tour summary { font-size: 1rem; }
-.tour summary::before {
-  content: "";
-  width: .7em;
-  height: .8em;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-.scene, .tour-cover {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: var(--right);
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  background: var(--surface);
-  padding: 1.75rem;
-  border-radius: 1.25rem;
-}
-.guide:not(:has(.sample[open])) .tour-cover { display: grid; }
-.tour-cover {
-  display: none;
-  background: var(--surface) url(images/demo2.webp) center / 92% auto no-repeat;
-}
-.tour-cover span, .chat-preview::after {
-  background: var(--control);
-  color: var(--button-text);
-  border-radius: .5rem;
-  padding: .6rem 1rem;
-}
-.chat-preview::after {
-  content: "크게 보기 ↗";
-  padding: .32rem .7rem;
-  position: absolute;
-  top: .65rem;
-  right: .65rem;
-  font-size: .8rem;
-}
-.chat-preview:hover::after, .tour-cover:hover span { background: var(--link); color: var(--bg); }
-/* Frame the first answer and its page references. The link opens the full capture. */
-.chat-preview {
-  position: relative;
-  display: block;
-  width: min(100%, 31rem);
-  aspect-ratio: 599 / 496;
-  overflow: hidden;
-  border-radius: .65rem;
-  cursor: zoom-in;
-  box-shadow: 0 2px 14px #2121210d;
-}
-.chat-preview img {
-  width: 123.54%;
-  max-width: none;
-  transform: translate(-19.05%, -6.87%);
-}
-.scene video {
-  max-height: clamp(22rem, 31vw, 28rem);
-  border-radius: .5rem;
-  box-shadow: 0 3px 18px #21212112;
-  background: #fff;
-}
-#demo-steps { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem .95rem; margin-top: 1rem; }
-#demo-steps button { min-height: 2.6rem; padding: 0; background: none; border: 0; color: var(--sub); font-size: .92rem; }
-#demo-steps button[aria-current] { font-weight: 700; color: var(--link); }
-
+.info details[open] > summary::after { transform: rotate(225deg) translate(-.1rem,-.1rem); }
 /* Installation, release history and help share a single column of disclosures. */
 .info {
   display: grid;
@@ -469,7 +487,6 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   .release-meta { font-size: .8rem; }
   .download { font-size: .94rem; }
   .paper-bar { padding: .65rem .8rem; }
-  .scene, .tour-cover { padding: 1rem; }
 }
 @media (max-width: 54rem) {
   .hero { background: radial-gradient(ellipse 90% 52% at 64% 89%, color-mix(in srgb, var(--light) 40%, transparent), transparent), var(--warm); }
@@ -477,18 +494,16 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   .hero-in, .info { grid-template-columns: 100%; }
   .hero-in { padding-block: 3.5rem; gap: 1.7rem; }
   .intro { text-align: center; }
-  .get { margin: 1.55rem auto 0; }
+  .get { margin: 1rem auto 0; }
   .info h2 { margin-bottom: .9rem; }
   .info > :first-child { position: static; }
   .section-links { margin: 0 0 1rem; }
-}
-@media (max-width: 54rem), (max-height: 40rem) {
-  .guide:not(:has(.sample[open])) .tour-cover { display: none; }
-  .guide { padding: 0; min-height: 0; max-width: 42rem; margin-inline: auto; }
-  .scene { position: static; width: auto; padding: .8rem; margin-bottom: 1.15rem; border-radius: .8rem; }
-  .scene video { max-height: min(24rem, 55vh); }
-  .guide h2 { margin-bottom: 1rem; }
-  .sample p { padding-bottom: .85rem; }
+  .question { grid-template-columns: 1fr; padding: 0; gap: 1.5rem; }
+  .question .story { grid-column: 1; }
+  .chat-preview { width: min(100%, 30rem); margin-inline: auto; }
+  .tour { text-align: left; padding-top: 3rem; }
+  .tour .film { margin-top: 1.5rem; }
+  .story p { font-size: 1rem; margin-top: .7rem; }
 }
 @media (max-width: 36rem) {
   :root { scroll-padding-top: 4.5rem; }
@@ -498,7 +513,10 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   nav a, .footer a:not(.brand) { font-size: .83rem; }
   .hero-in { padding-block: 2.1rem; gap: 1.1rem; }
   .lead { font-size: 1.08rem; margin-top: 1rem; }
-  .get { column-gap: .5rem; margin-top: 1.3rem; }
+  .get { column-gap: .5rem; margin-top: 1.25rem; }
+  .film { border-radius: .65rem; }
+  .film-tools { bottom: .1rem; right: .1rem; }
+  .film-tools > * { width: 2.55rem; height: 2.55rem; }
   .account { margin-top: .5rem; }
   .download { font-size: .93rem; gap: .32rem; min-height: 2.95rem; }
   .paper-bar { padding: .5rem .65rem; }
@@ -507,7 +525,7 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   .reader { border-radius: .74rem; }
   .footer { flex-wrap: wrap; gap: .2rem 1.1rem; }
   .footer .brand { width: 100%; }
-  .sample summary, .info summary { font-size: 1rem; }
+  .info summary { font-size: 1rem; }
   .info summary small { font-size: .8rem; }
   .info { padding-block: 2rem; }
   .showcase { padding-block: 2.35rem; }
@@ -521,7 +539,6 @@ pre code { padding: 0; font: inherit; white-space: pre; }
   nav { gap: .6rem; }
   .paper-bar span { font-size: .72rem; }
   .intro h1 { font-size: 2.7rem; }
-  .get { margin-top: 1.15rem; }
 }
 @media (max-height: 30rem) {
   .masthead { position: static; }

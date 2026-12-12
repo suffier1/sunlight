@@ -12,59 +12,149 @@ if ('ResizeObserver' in window) {
 const linuxLink = document.querySelector('#linux-download');
 if (linuxLink) document.querySelector('.alt-download')?.after(linuxLink);
 
-// Keep the examples still until playback is requested. Load a poster only for an open example.
-const samples = [...document.querySelectorAll('.sample')];
-const demo = document.querySelector('#demo');
-const steps = document.querySelector('#demo-steps');
+// Only the recording in view plays. A deliberate pause survives scrolling and tab changes.
+const films = [...document.querySelectorAll('.film')];
+const clip = document.querySelector('dialog.clip');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const ratios = new Map();
+const held = new Set();
+let manual;
+let showing;
 
-function showSample(sample, direct = false) {
-  if (!sample.open) return;
-  // On desktop the video starts at the top of the guide, even for the last row.
-  const media = sample.querySelector('.scene');
-  const anchor = getComputedStyle(media).position === 'absolute' ? sample.closest('.guide') : sample;
-  const top = Math.max(0, masthead.getBoundingClientRect().bottom);
-  const rect = anchor.getBoundingClientRect();
-  if (direct || rect.top < top || (rect.bottom > innerHeight && rect.top > top + 16)) {
-    anchor.scrollIntoView({ block: 'start' });
-  }
-}
-
-function selectSample(sample) {
-  const video = sample.querySelector('video');
-  if (!sample.open) {
-    video?.pause();
-    return;
-  }
-  for (const other of samples) {
-    if (other !== sample) other.open = false;
-  }
-  if (video?.dataset.poster && !video.poster) video.poster = video.dataset.poster;
-}
-for (const sample of samples) {
-  sample.addEventListener('toggle', () => selectSample(sample));
-  const heading = sample.querySelector('summary');
-  heading.addEventListener('click', () => {
-    requestAnimationFrame(() => showSample(sample));
+function updatePlayback() {
+  const fullscreen = document.fullscreenElement?.closest('.film');
+  const auto = !motion.matches && !navigator.connection?.saveData;
+  const visible = films.filter(f => ratios.get(f) >= .2 && !held.has(f));
+  const preferred = visible.includes(manual) ? manual
+    : auto && visible.sort((a, b) => ratios.get(b) - ratios.get(a))[0];
+  // Enlarging a paused film must not start it or override reduced motion.
+  const next = fullscreen ? (fullscreen === showing || fullscreen === manual) && fullscreen : preferred;
+  const active = !document.hidden && !clip.open && next && !held.has(next) ? next : null;
+  if (active === showing && (!active || !active.querySelector('video').paused)) return;
+  showing?.querySelector('video').pause();
+  showing = active;
+  if (!active) return;
+  const video = active.querySelector('video');
+  video.muted = true;
+  video.play().catch(reason => {
+    // Autoplay can be disabled by the phone. Leave an explicit play control available.
+    if (reason.name !== 'AbortError' && showing === active) {
+      held.add(active);
+      showing = null;
+    }
   });
 }
-if (demo && steps) {
-  const buttons = [...steps.querySelectorAll('button[data-at]')];
-  const positions = buttons.map(button => Number(button.dataset.at));
-  const mark = () => {
-    let current = 0;
-    while (current + 1 < positions.length && demo.currentTime >= positions[current + 1]) current++;
-    buttons.forEach((button, i) => {
-      if (i === current) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
+
+const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    ratios.set(entry.target, entry.intersectionRatio);
+    if (!entry.isIntersecting && manual === entry.target) manual = null;
+  }
+  updatePlayback();
+}, { threshold: [0, .2, .4, .6, .8, 1] });
+
+for (const film of films) {
+  const video = film.querySelector('video');
+  const toggle = film.querySelector('.toggle');
+  const enlarge = film.querySelector('.enlarge');
+  const label = video.getAttribute('aria-label');
+  function sync() {
+    const playing = !video.paused;
+    toggle.classList.toggle('playing', playing);
+    toggle.setAttribute('aria-label', label + (playing ? ' 일시정지' : ' 재생'));
+  }
+  function flip() {
+    if (video.paused) {
+      held.delete(film);
+      ratios.set(film, 1);
+      manual = film;
+    } else {
+      held.add(film);
+      manual = null;
+      video.pause();
+    }
+    updatePlayback();
+  }
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('click', () => { if (!video.controls) flip(); });
+  toggle.addEventListener('click', flip);
+  video.addEventListener('error', () => {
+    held.add(film);
+    film.querySelector('.media-error').hidden = false;
+    film.querySelector('.film-tools').hidden = true;
+    updatePlayback();
+  });
+  enlarge.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (document.fullscreenEnabled && video.requestFullscreen) {
+      event.preventDefault();
+      video.requestFullscreen().catch(() => window.open(enlarge.href, '_blank', 'noopener'));
+    } else if (video.webkitEnterFullscreen && video.readyState) {
+      event.preventDefault();
+      video.webkitEnterFullscreen();
+    }
+  });
+  // Use the browser's seek bar in full screen, including on Safari.
+  function fullscreenChanged(expanded) {
+    video.controls = expanded;
+    if (!expanded) {
+      if (video.paused) held.add(film);
+      else {
+        held.delete(film);
+        manual = film;
+      }
+    }
+    updatePlayback();
+  }
+  video.addEventListener('fullscreenchange', () => fullscreenChanged(document.fullscreenElement === video));
+  video.addEventListener('webkitendfullscreen', () => fullscreenChanged(false));
+  video.controls = false;
+  film.querySelector('.film-tools').hidden = false;
+  if (observer) observer.observe(film);
+}
+document.addEventListener('visibilitychange', updatePlayback);
+motion.addEventListener('change', updatePlayback);
+
+// Detail clips stay ordinary links if dialogs are unavailable.
+if (clip.showModal) {
+  const video = clip.querySelector('video');
+  const error = clip.querySelector('p');
+  const title = clip.querySelector('strong');
+  document.querySelectorAll('.answer a[href$=".mp4"]').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      title.textContent = link.textContent.replace(/ 보기$/, '');
+      video.setAttribute('aria-label', title.textContent);
+      error.hidden = true;
+      error.querySelector('a').href = link.href;
+      video.src = link.href;
+      clip.showModal();
+      updatePlayback();
+      video.play().catch(() => { /* Native controls allow manual playback. */ });
     });
-  };
-  buttons.forEach((button, i) => button.addEventListener('click', () => {
-    demo.currentTime = positions[i];
-    demo.play().catch(() => demo.focus());
-  }));
-  demo.addEventListener('timeupdate', mark);
-  mark();
-  steps.hidden = false;
+  });
+  video.addEventListener('error', () => { if (clip.open) error.hidden = false; });
+  let resumeClip = false;
+  document.addEventListener('visibilitychange', () => {
+    if (!clip.open) return;
+    if (document.hidden) {
+      resumeClip = !video.paused;
+      video.pause();
+    } else if (resumeClip) {
+      resumeClip = false;
+      video.play().catch(() => {});
+    }
+  });
+  clip.addEventListener('close', () => {
+    resumeClip = false;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    updatePlayback();
+  });
 }
 
 // Commands are regenerated for each release. Copy exactly what the visitor sees.
@@ -137,18 +227,16 @@ function reveal(hash) {
   }
   const section = target.matches('.answer, #mac-check') ? target.closest('details') : target;
   if (section.matches('details')) section.querySelector('summary')?.focus({ preventScroll: true });
-  if (section.matches('.sample')) showSample(section, true);
-  else section.scrollIntoView({ block: 'start' });
+  section.scrollIntoView({ block: 'start' });
 }
 window.addEventListener('hashchange', () => reveal(location.hash));
 document.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    // Ordinary section links retain the browser's native keyboard focus order.
-    if (document.getElementById(link.hash.slice(1))?.closest('details')) {
-      event.preventDefault();
-      reveal(link.hash);
-    }
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a');
+  if (!link) return;
+  if (link.hash && link.hash === location.hash && document.getElementById(link.hash.slice(1))?.closest('details')) {
+    event.preventDefault();
+    reveal(link.hash);
   }
 });
 if (location.hash) {

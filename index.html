@@ -10,8 +10,8 @@
   <title>Sunlight — 논문리더</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="images/clip-translate.webp" fetchpriority="high">
-  <link rel="stylesheet" href="site.css?v=3">
-  <script src="site.js?v=3" defer></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script src="site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -106,7 +106,7 @@
         </details>
         <details class="sample" id="f-library" name="example">
           <summary>논문 정리하기</summary>
-          <p>논문 한 편을 여러 주제의 폴더에 담아 두세요. 제목이 기억나지 않을 땐 메모나 강조한 문장으로 찾을 수 있습니다.</p>
+          <p>논문 한 편을 여러 폴더에 담을 수 있습니다. 제목이 기억나지 않으면 메모나 하이라이트에 있는 단어를 두 글자 이상 입력하세요.</p>
           <div class="scene">
             <video controls muted playsinline preload="none" data-poster="images/clip-library.webp" src="images/clip-library.mp4" aria-label="라이브러리에서 폴더를 고르고 논문에 별점을 매기는 모습"><a href="images/clip-library.mp4">영상 보기</a></video>
           </div>
@@ -184,11 +184,19 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
           </div>
         </details>
         <details>
-          <summary>AI 연결과 첫 논문 추가</summary>
+          <summary>첫 PDF 추가와 AI 연결</summary>
           <div class="answer" id="start">
-            <p>AI에 보내지 않고 읽으려면 <strong>PDF 추가 ▾ → 원문만 추가</strong>를 선택하세요. 다음에 파일을 추가할 때도 이 설정이 유지됩니다.</p>
-            <p>번역과 요약을 쓰려면 <strong>⋯ → 설정</strong>에서 ChatGPT(Codex), Claude, Gemini 중 하나를 고르고 안내에 따라 로그인하세요.</p>
-            <p><strong>PDF 추가</strong>를 누르거나 파일을 창에 끌어다 놓으세요. 기본 설정에서는 번역과 요약이 바로 시작됩니다.</p>
+            <p><strong>AI 연결하기</strong> 또는 <strong>⋯ → 설정</strong>에서 ChatGPT(Codex), Claude, Gemini 중 하나에 로그인하세요.</p>
+            <p><strong>PDF 추가</strong>를 누르거나 파일을 창에 끌어다 놓으세요. 기본 설정에서는 논문 내용을 연결한 AI에 보내 번역하고 요약합니다.</p>
+            <a class="first-screen" href="images/first-pdf.webp" target="_blank" rel="noopener" aria-label="첫 PDF 추가 화면을 새 탭에서 크게 보기">
+              <picture>
+                <source media="(max-width: 36rem)" srcset="images/first-pdf-small.webp" width="828" height="672">
+                <img src="images/first-pdf.webp" width="1480" height="640" alt="검색창의 PDF 추가 메뉴와 아래의 원문만 추가, AI 연결하기 버튼" loading="lazy">
+              </picture>
+            </a>
+            <p><strong>AI에 보내지 않고 읽기</strong></p>
+            <p>Windows와 Linux에서는 첫 화면의 <strong>원문만 추가</strong>를 누르세요. 이번에 고른 파일에만 적용됩니다.</p>
+            <p>항상 원문만 읽으려면 <strong>PDF 추가&nbsp;▾ → 원문만 추가</strong>를 선택하세요. Mac에서도 같은 설정을 쓸 수 있습니다.</p>
           </div>
         </details>
       </div>
@@ -197,12 +205,14 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
       <h2 id="updates-title">업데이트</h2>
       <div>
         <ul class="release-notes">
-          <li><p class="version"><strong>2.0.3</strong> <span>Windows · Linux · 2026. 12. 12.</span></p>
-              <p>보안을 강화하고 일부 기능을 개선했습니다.</p></li>
+          <li><p class="version"><strong>2.0.4</strong> <span>Windows · Linux · 2026. 12. 13.</span></p>
+              <p>첫 화면에 ‘원문만 추가’ 버튼을 넣고 메모 검색 결과를 정리했습니다.</p></li>
         </ul>
         <details class="older">
           <summary>이전 업데이트 내역</summary>
           <ul class="release-notes">
+            <li><p class="version"><strong>2.0.3</strong> <span>Windows · Linux · 2026. 12. 12.</span></p>
+              <p>보안을 강화하고 일부 기능을 개선했습니다.</p></li>
             <li><p class="version"><strong>2.0.2</strong> <span>Windows · Mac · Linux · 2026. 12. 9.</span></p>
               <p>논문이 많은 라이브러리에서 목록을 더 빠르게 열고 스크롤할 수 있습니다.</p></li>
             <li><p class="version"><strong>2.0.1</strong> <span>Windows · Mac · Linux · 2026. 12. 8.</span></p>

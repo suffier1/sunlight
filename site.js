@@ -21,6 +21,15 @@ function selectSample(sample) {
 }
 for (const sample of samples) {
   sample.addEventListener('toggle', () => selectSample(sample));
+  const heading = sample.querySelector('summary');
+  heading.addEventListener('click', () => {
+    // Closing the previous example can move this heading behind the sticky header.
+    requestAnimationFrame(() => {
+      if (sample.open && heading.getBoundingClientRect().top < document.querySelector('.masthead').getBoundingClientRect().bottom) {
+        heading.scrollIntoView({ block: 'start' });
+      }
+    });
+  });
 }
 if (demo && steps) {
   const buttons = [...steps.querySelectorAll('button[data-at]')];

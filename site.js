@@ -70,7 +70,7 @@ if (demo && steps) {
     const mine = ++run;
     result.textContent = '';
     if (!file) return;
-    if (file.size > maxBytes) { result.textContent = '300MB 이하의 파일을 선택하세요.'; return; }
+    if (file.size > maxBytes) { result.textContent = '300 MB 이하의 파일을 선택하세요.'; return; }
     result.textContent = '확인하는 중…';
     try {
       const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
@@ -79,8 +79,8 @@ if (demo && steps) {
       const match = published.find(p => p.sha === sha);
       if (match) {
         result.textContent = match.file === file.name
-          ? `${match.file}와 일치합니다.`
-          : `${match.file}와 내용이 같습니다. 파일 이름이 다릅니다.`;
+          ? `${match.file} 파일의 확인값과 일치합니다.`
+          : `이름은 다르지만 ${match.file} 파일의 확인값과 일치합니다.`;
       } else {
         result.textContent = '이 페이지에 일치하는 파일이 없습니다. 실행하지 말고 다시 받으세요.';
       }

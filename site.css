@@ -347,7 +347,7 @@ pre code { padding: 0; font: inherit; white-space: pre; }
 #compare label { font-weight: 600; }
 #compare-file { width: 100%; min-width: 0; font-size: .92rem; }
 #compare-file::file-selector-button { border-radius: .5rem; padding: .6rem .86rem; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
-#compare-result:empty { display: none; }
+#compare-result:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }
 .release-notes li { padding-bottom: 1.45rem; border-bottom: 1px solid var(--rule); }
 .release-notes li + li { padding-top: 1.45rem; }
 .older li:last-child { border-bottom: 0; }

@@ -520,12 +520,12 @@ html:not(.download-allowed) #linux > pre.command,
 html:not(.download-allowed) #linux > .copy-command { display: none; }
 a[download][role="button"] { cursor: pointer; }
 #stats { color: var(--ink); background: var(--surface); border: 0; padding: 0; margin: auto; }
-#stats[open]:not(:modal) { position: static; width: 100%; max-width: none; border-bottom: 1px solid var(--rule); }
 #stats:modal { width: min(28rem, 92%); border-radius: 1rem; background: var(--bg); }
 #stats::backdrop { background: #1116; }
 .stats-inner, .stats-actions { display: flex; align-items: center; gap: .5rem; }
-.stats-inner { width: min(71rem, 90%); margin: auto; justify-content: space-between; padding-block: .6rem; font-size: .9rem; }
-#stats:modal .stats-inner { flex-direction: column; padding-block: 1.3rem; gap: 1rem; }
+.stats-inner { width: 88%; margin: auto; flex-direction: column; padding-block: 1.4rem; gap: 1.1rem; font-size: .94rem; }
+.stats-actions { width: 100%; flex-wrap: wrap; }
+.stats-actions button { flex: 1; }
 .stats-actions button, #show-command {
   min-height: 2.65rem;
   padding: .4rem .9rem;
@@ -539,9 +539,6 @@ a[download][role="button"] { cursor: pointer; }
 #cookie-choice { padding: 0; min-height: 2.75rem; color: var(--sub); border: 0; background: none; font-size: .925rem; }
 #cookie-choice:hover { color: var(--link); }
 @media (max-width: 52rem) {
-  .stats-inner { align-items: start; flex-direction: column; font-size: .86rem; }
-  .stats-actions { width: 100%; flex-wrap: wrap; }
-  .stats-actions button { flex: 1; }
   #cookie-choice { font-size: .83rem; }
 }
 

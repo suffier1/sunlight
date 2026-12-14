@@ -35,7 +35,7 @@
         ask(link);
       } else if (active && !loaded) {
         // Once gtag loads, GA4 enhanced measurement handles file_download itself.
-        // Queue the first click if the same gesture accepted cookies and downloaded.
+        // Handle a download before the asynchronous tag finishes loading.
         const file = new URL(link.href);
         gtag('event', 'file_download', {
           file_name: file.pathname, file_extension: file.pathname.split('.').pop(), link_url: file.href
@@ -46,23 +46,16 @@
   settings.onclick = () => ask();
   linux.onclick = () => ask(linux);
   settings.hidden = false;
-  bar.oncancel = () => {
-    pending = null;
-    if (!choice) setTimeout(() => { if (!bar.open && !choice) bar.open = true; }, 0);
-  };
+  bar.oncancel = () => { pending = null; };
   bar.querySelector('a').onclick = () => {
     pending = null;
-    if (bar.matches(':modal')) {
-      bar.close();
-      if (!choice) bar.open = true;
-    }
+    bar.close();
   };
 
   function update(value) {
     const previous = choice;
     choice = value;
     if (bar.open) bar.close();
-    if (!choice) bar.open = true;
     linux.hidden = !!choice;
     for (const button of bar.querySelectorAll('button')) {
       button.setAttribute('aria-pressed', String(choice === button.value));
@@ -81,13 +74,15 @@
     document.documentElement.classList.toggle('download-allowed', !!choice);
     document.documentElement.classList.add('download-ready');
     if (!published) return;
-    if (active && previous !== choice) {
-      // Reset automatic listeners and identifiers when switching consent modes.
+    if (!active) {
+      if (!navigator.globalPrivacyControl && navigator.doNotTrack !== '1') enable();
+    } else if (previous !== 'all' && choice === 'all') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      observePage();
+    } else if (previous === 'all' && choice !== 'all') {
       window['ga-disable-' + id] = true;
-      if (previous === 'all') clearAnalyticsCookies();
+      clearAnalyticsCookies();
       location.reload();
-    } else if (choice && !active && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
-      enable();
     }
   }
 
@@ -112,15 +107,21 @@
       try {
         document.cookie = 'sunlight_choice=' + button.value + '; Path=/sunlight/; Max-Age=' + lifetime + '; Secure; SameSite=Lax';
       } catch { /* If cookies are blocked, keep the choice for this page only. */ }
+      previousSaved = !!readChoice();
       update(button.value);
       if (link === linux) document.querySelector('#linux pre.command')?.focus();
       else if (link) { link.focus({ preventScroll: true }); link.click(); }
     };
   }
-  update(readChoice());
+  const initialChoice = readChoice();
+  let previousSaved = !!initialChoice;
+  update(initialChoice);
   function syncChoice() {
     const value = readChoice();
-    if (value !== choice && (value || active)) update(value);
+    if (value !== choice && (value || previousSaved)) {
+      previousSaved = !!value;
+      update(value);
+    }
   }
   window.addEventListener('pageshow', e => { if (e.persisted) syncChoice(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) syncChoice(); });

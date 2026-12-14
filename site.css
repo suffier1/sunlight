@@ -302,6 +302,18 @@ mark { background: linear-gradient(transparent 58%, #ffe195 58%); color: inherit
 
 /* Real recordings. Keep controls off the paper until the viewer needs them. */
 .hero-film, .story { min-width: 0; }
+.auto-video {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+  width: fit-content;
+  margin: .55rem 0 0 auto;
+  min-height: 1.8rem;
+  color: var(--sub);
+  font-size: .86rem;
+  cursor: pointer;
+}
+.auto-video input { margin: 0; accent-color: var(--control); cursor: pointer; }
 .film {
   position: relative;
   overflow: hidden;

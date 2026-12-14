@@ -12,71 +12,65 @@ if ('ResizeObserver' in window) {
 const linuxLink = document.querySelector('#linux-download');
 if (linuxLink) document.querySelector('.alt-download')?.after(linuxLink);
 
-// Play at most two demonstrations, keeping each desktop pair together.
+// In-view demonstrations loop independently. Windows animation settings also
+// affect Chrome's reduced-motion query, so use a separate playback preference.
 const films = [...document.querySelectorAll('.film video')];
 const template = document.querySelector('#film-controls');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const autoplay = document.querySelector('#auto-video');
+const preferenceKey = 'sunlight.videoAutoplay';
 const paused = new Set();
-const active = new Map();
+const manual = new Set();
+const requested = new Set();
 const viewport = window.visualViewport;
-let manual;
 let fullscreen;
 let resumeFullscreen;
+
+let preference;
+try { preference = localStorage.getItem(preferenceKey); } catch { /* Storage is optional. */ }
+function syncAutoplay() {
+  autoplay.checked = preference == null ? !navigator.connection?.saveData : preference === 'on';
+  updatePlayback();
+}
+autoplay.addEventListener('change', () => {
+  preference = autoplay.checked ? 'on' : 'off';
+  try { localStorage.setItem(preferenceKey, preference); } catch { /* Keep it for this page. */ }
+  manual.clear();
+  syncAutoplay();
+});
+autoplay.parentElement.hidden = false;
 
 function visibleFilms() {
   const left = viewport?.offsetLeft ?? 0;
   const right = left + (viewport?.width ?? innerWidth);
   const top = Math.max(viewport?.offsetTop ?? 0, masthead.getBoundingClientRect().bottom);
   const bottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight);
-  const center = (top + bottom) / 2;
-  const visible = [];
-  for (const video of films) {
+  return films.filter(video => {
+    if (paused.has(video) || video.error || (!autoplay.checked && !manual.has(video))) return false;
     const rect = video.getBoundingClientRect();
-    const shown = Math.min(bottom, rect.bottom) - Math.max(top, rect.top);
-    if (rect.right <= left || rect.left >= right || shown <= 0) continue;
-    if (video !== manual && shown < .25 * Math.min(bottom - top, rect.height)) continue;
-    visible.push({ video, top: rect.top, inFrame: shown >= .95 * rect.height,
-      distance: Math.abs(rect.top + rect.height / 2 - center) });
-  }
-  const selected = visible.find(item => item.video === manual);
-  if (!selected) manual = null;
-  if (motion.matches || navigator.connection?.saveData) return manual ? [manual] : [];
-  // On tall screens the second row can already be closer to the centre at page load.
-  const first = scrollY <= 1 && visible.find(item => item.video === films[0]);
-  const nearest = selected || first || visible.sort((a, b) => a.distance - b.distance)[0];
-  if (!nearest) return [];
-  const row = visible.filter(item => Math.abs(item.top - nearest.top) < 2);
-  // A phone can fit both stacked landscape clips. Neither should look like a still.
-  if (!first && row.length === 1 && nearest.inFrame) {
-    const pair = visible.filter(item => item.inFrame);
-    if (pair.length === 2) return pair.map(item => item.video);
-  }
-  return row.map(item => item.video);
+    return rect.right > left && rect.left < right && rect.bottom > top && rect.top < bottom;
+  });
 }
 
 function startVideo(video) {
+  requested.add(video);
   video.muted = true;
-  const request = video.play();
-  active.set(video, request);
-  request.catch(error => {
-    // A rejected request for a previous row must not cancel a newer play.
-    if (active.get(video) !== request) return;
-    active.delete(video);
-    if (error.name !== 'AbortError') paused.add(video);
-  });
+  video.loop = true;
+  if (video.ended) video.currentTime = 0;
+  // Try once per visit to the viewport. A blocked play is not a user pause.
+  video.play().catch(() => { /* The play button remains available. */ });
 }
 
 function updatePlayback() {
   if (fullscreen) return; // Leave native controls in charge until exit.
-  const row = document.hidden ? [] : visibleFilms();
-  for (const video of active.keys()) {
-    if (!row.includes(video) || paused.has(video)) {
-      active.delete(video);
+  const visible = document.hidden ? [] : visibleFilms();
+  for (const video of requested) {
+    if (!visible.includes(video)) {
+      requested.delete(video);
       video.pause();
     }
   }
-  for (const video of row) {
-    if (!paused.has(video) && !active.has(video)) startVideo(video);
+  for (const video of visible) {
+    if (!requested.has(video)) startVideo(video);
   }
 }
 
@@ -103,25 +97,29 @@ for (const video of films) {
   }
   function flip() {
     // A browser or a hardware media key may have paused the video independently.
-    active.delete(video);
+    requested.delete(video);
     if (video.paused) {
       paused.delete(video);
-      manual = video;
+      manual.add(video);
     } else {
       paused.add(video);
-      manual = null;
+      manual.delete(video);
       video.pause();
     }
     updatePlayback();
   }
   function failed() {
-    paused.add(video);
-    active.delete(video);
+    requested.delete(video);
     film.querySelector('.media-error').hidden = false;
     film.querySelector('.film-tools').hidden = true;
   }
   video.addEventListener('play', sync);
   video.addEventListener('pause', sync);
+  video.addEventListener('ended', () => {
+    // Native looping normally skips ended. Recover if playback reached the end.
+    if (!video.ended || fullscreen || !requested.delete(video)) return;
+    updatePlayback();
+  });
   video.addEventListener('click', () => { if (!video.controls) flip(); });
   toggle.addEventListener('click', flip);
   video.addEventListener('error', failed);
@@ -139,8 +137,8 @@ for (const video of films) {
   function expand() {
     fullscreen = video;
     video.controls = true;
-    for (const other of active.keys()) if (other !== video) other.pause();
-    active.clear();
+    for (const other of requested) if (other !== video) other.pause();
+    requested.clear();
   }
   function collapse() {
     if (video !== fullscreen) return;
@@ -149,8 +147,8 @@ for (const video of films) {
     if (video.paused && !resumeFullscreen) paused.add(video);
     else {
       paused.delete(video);
-      manual = video;
-      if (!video.paused) active.set(video, null);
+      manual.add(video);
+      if (!video.paused) requested.add(video);
     }
     resumeFullscreen = false;
     updatePlayback();
@@ -178,10 +176,9 @@ viewport?.addEventListener('scroll', schedulePlayback);
 viewport?.addEventListener('resize', schedulePlayback);
 window.addEventListener('pageshow', schedulePlayback);
 document.addEventListener('toggle', schedulePlayback, true);
-motion.addEventListener('change', schedulePlayback);
-navigator.connection?.addEventListener?.('change', schedulePlayback);
+navigator.connection?.addEventListener?.('change', syncAutoplay);
 document.fonts.ready.then(schedulePlayback);
-schedulePlayback();
+syncAutoplay();
 
 // Commands are regenerated for each release. Copy exactly what the visitor sees.
 for (const block of document.querySelectorAll('pre.command')) block.tabIndex = 0;

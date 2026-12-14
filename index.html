@@ -11,8 +11,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="fonts/reader-regular.woff2?v=7" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/reader-bold.woff2?v=7" crossorigin>
-  <link rel="stylesheet" href="site.css?v=7">
-  <script src="site.js?v=7" defer></script>
+  <link rel="stylesheet" href="site.css?v=8">
+  <script src="site.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -46,11 +46,14 @@
         </div>
         <figure class="hero-film" id="f-translate">
           <div class="film" id="translation-demo">
-            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-translate.mp4" poster="images/clip-translate.webp" aria-label="원문과 번역을 나란히 보는 영상">
-              <a href="images/clip-translate.mp4">영상 열기</a>
+            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-translate.mp4?v=8" poster="images/clip-translate.webp" aria-label="원문과 번역을 나란히 보는 영상">
+              <a href="images/clip-translate.mp4?v=8">영상 열기</a>
             </video>
           </div>
-          <figcaption class="sr">Attention Is All You Need 논문의 같은 쪽을 원문, 한국어 번역, 병렬 보기 순서로 전환합니다.</figcaption>
+          <figcaption>
+            <span class="sr">Attention Is All You Need 논문의 같은 쪽을 원문, 한국어 번역, 병렬 보기 순서로 전환합니다.</span>
+            <label class="auto-video" hidden><input id="auto-video" type="checkbox" checked>영상 자동 재생</label>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -63,8 +66,8 @@
             <p>핵심 내용과 인용문을 함께 읽고, 인용문 옆의 쪽 번호를 눌러 원문을 확인하세요.</p>
           </figcaption>
           <div class="film">
-            <video controls muted playsinline loop preload="none" width="960" height="1136" src="images/clip-summary.mp4" poster="images/clip-summary.webp" aria-label="논문 요약 영상">
-              <a href="images/clip-summary.mp4">영상 열기</a>
+            <video controls muted playsinline loop preload="none" width="960" height="1136" src="images/clip-summary.mp4?v=8" poster="images/clip-summary.webp" aria-label="논문 요약 영상">
+              <a href="images/clip-summary.mp4?v=8">영상 열기</a>
             </video>
           </div>
         </figure>
@@ -74,8 +77,8 @@
             <p>AI가 연구의 기여와 방법, 결과, 한계를 담은 문장을 골라 색으로 구분합니다. 번역문에도 같은 표시가 남습니다.</p>
           </figcaption>
           <div class="film">
-            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-highlight.mp4" poster="images/clip-highlight.webp" aria-label="자동 하이라이트 영상">
-              <a href="images/clip-highlight.mp4">영상 열기</a>
+            <video controls muted playsinline loop preload="none" width="1280" height="760" src="images/clip-highlight.mp4?v=8" poster="images/clip-highlight.webp" aria-label="자동 하이라이트 영상">
+              <a href="images/clip-highlight.mp4?v=8">영상 열기</a>
             </video>
           </div>
         </figure>
@@ -99,8 +102,8 @@
             <p>그림 번호나 인용 번호에 마우스를 올리면 읽던 자리에서 그림이나 참고문헌을 볼 수 있습니다.</p>
           </figcaption>
           <div class="film">
-            <video controls muted playsinline loop preload="none" width="1080" height="700" src="images/new-preview.mp4" poster="images/new-preview.webp" aria-label="그림과 참고문헌 미리보기 영상">
-              <a href="images/new-preview.mp4">영상 열기</a>
+            <video controls muted playsinline loop preload="none" width="1080" height="700" src="images/new-preview.mp4?v=8" poster="images/new-preview.webp" aria-label="그림과 참고문헌 미리보기 영상">
+              <a href="images/new-preview.mp4?v=8">영상 열기</a>
             </video>
           </div>
         </figure>
@@ -147,8 +150,8 @@
             <p>폴더에서 <strong>자주 인용된 논문</strong>을 누르면 두 편 이상이 함께 인용한 연구가 보입니다.</p>
           </figcaption>
           <div class="film">
-            <video controls muted playsinline loop preload="none" width="1020" height="1136" src="images/new-common.mp4" poster="images/new-common.webp" aria-label="함께 인용한 논문 찾기 영상">
-              <a href="images/new-common.mp4">영상 열기</a>
+            <video controls muted playsinline loop preload="none" width="1020" height="1136" src="images/new-common.mp4?v=8" poster="images/new-common.webp" aria-label="함께 인용한 논문 찾기 영상">
+              <a href="images/new-common.mp4?v=8">영상 열기</a>
             </video>
           </div>
         </figure>
@@ -158,8 +161,8 @@
             <p>내가 모은 논문에서 이 연구를 인용한 문장과 쪽 번호를 확인하세요.</p>
           </figcaption>
           <div class="film">
-            <video controls muted playsinline loop preload="none" width="1020" height="1136" src="images/new-citedby.mp4" poster="images/new-citedby.webp" aria-label="인용 문장 확인하기 영상">
-              <a href="images/new-citedby.mp4">영상 열기</a>
+            <video controls muted playsinline loop preload="none" width="1020" height="1136" src="images/new-citedby.mp4?v=8" poster="images/new-citedby.webp" aria-label="인용 문장 확인하기 영상">
+              <a href="images/new-citedby.mp4?v=8">영상 열기</a>
             </video>
           </div>
         </figure>
@@ -170,8 +173,8 @@
         <h2 id="features-title">기능별 사용법</h2>
         <figure class="walkthrough">
           <div class="film">
-            <video id="demo" controls muted playsinline loop preload="none" width="1442" height="856" src="images/demo2.mp4" poster="images/demo2.webp" aria-label="라이브러리에서 번역과 인용 문장을 확인하는 영상">
-              <a href="images/demo2.mp4">영상 열기</a>
+            <video id="demo" controls muted playsinline loop preload="none" width="1442" height="856" src="images/demo2.mp4?v=8" poster="images/demo2.webp" aria-label="라이브러리에서 번역과 인용 문장을 확인하는 영상">
+              <a href="images/demo2.mp4?v=8">영상 열기</a>
             </video>
           </div>
           <figcaption id="demo-steps">라이브러리에서 논문을 열고 번역과 인용 문장을 확인하는 과정입니다.</figcaption>

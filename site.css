@@ -520,13 +520,20 @@ html:not(.download-allowed) #linux > pre.command,
 html:not(.download-allowed) #linux > .copy-command { display: none; }
 a[download][role="button"] { cursor: pointer; }
 #stats { color: var(--ink); background: var(--surface); border: 0; padding: 0; margin: auto; }
-#stats:modal { width: min(28rem, 92%); border-radius: 1rem; background: var(--bg); }
+#stats:modal { width: min(29rem, 92%); border-radius: 1rem; background: var(--bg); }
 #stats::backdrop { background: #1116; }
 .stats-inner, .stats-actions { display: flex; align-items: center; gap: .5rem; }
-.stats-inner { width: 88%; margin: auto; flex-direction: column; padding-block: 1.4rem; gap: 1.1rem; font-size: .94rem; }
-.stats-actions { width: 100%; flex-wrap: wrap; }
-.stats-actions button { flex: 1; }
-.stats-actions button, #show-command {
+.stats-inner { width: 88%; margin: auto; flex-direction: column; align-items: stretch; padding-block: 1.6rem; gap: 1.1rem; font-size: .94rem; }
+#cookie-title { font-size: 1.25rem; line-height: 1.4; }
+#download-name { margin-top: .18rem; font-size: .84rem; color: var(--sub); }
+#download-intro { color: var(--sub); }
+.cookie-checks { border-top: 1px solid var(--rule); padding-top: .7rem; }
+.cookie-checks label { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; cursor: pointer; }
+.cookie-checks input { width: 1.12rem; height: 1.12rem; margin: 0; accent-color: var(--link); flex: none; }
+.cookie-checks small { margin-left: .25rem; color: var(--sub); white-space: nowrap; }
+.cookie-checks a { font-size: .85rem; display: inline-block; padding: .25rem 0; }
+.stats-actions { justify-content: flex-end; flex-wrap: wrap; }
+.stats-actions button, #show-command, #cookie-return {
   min-height: 2.65rem;
   padding: .4rem .9rem;
   border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
@@ -535,7 +542,10 @@ a[download][role="button"] { cursor: pointer; }
   color: var(--ink);
   white-space: nowrap;
 }
-.stats-actions button:hover, .stats-actions button[aria-pressed="true"] { border-color: var(--link); color: var(--link); }
+.stats-actions button { white-space: normal; min-height: 2.9rem; }
+.stats-actions button:hover:not(:disabled) { border-color: var(--link); }
+#cookie-confirm { background: var(--control); color: var(--button-text); font-weight: 600; min-width: 7.5rem; }
+#cookie-confirm:disabled { background: var(--surface); color: var(--sub); border-color: var(--rule); cursor: not-allowed; }
 #cookie-choice { padding: 0; min-height: 2.75rem; color: var(--sub); border: 0; background: none; font-size: .925rem; }
 #cookie-choice:hover { color: var(--link); }
 @media (max-width: 52rem) {

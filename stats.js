@@ -8,6 +8,10 @@
   const settings = document.getElementById('cookie-choice');
   const linux = document.getElementById('show-command');
   const links = [...document.querySelectorAll('a[download]')].map(a => [a, a.getAttribute('href')]);
+  const required = document.getElementById('essential');
+  const analytics = document.getElementById('analytics');
+  const confirm = document.getElementById('cookie-confirm');
+  const back = document.getElementById('cookie-return');
   let pending, choice, active = false, loaded = false;
 
   function readChoice() {
@@ -17,6 +21,19 @@
 
   function ask(link) {
     pending = link;
+    const file = links.find(([a]) => a === link)?.[1];
+    const name = document.getElementById('download-name');
+    name.hidden = !file;
+    name.textContent = file?.split('/').pop() || '';
+    const platform = name.textContent.startsWith('Sunlight-Mac-') ? 'Mac' : 'Windows';
+    document.getElementById('cookie-title').textContent = file
+      ? platform + '용 Sunlight를 다운로드할까요?' : link === linux ? 'Linux 설치 명령' : '쿠키 선택';
+    document.getElementById('download-intro').hidden = !link;
+    confirm.textContent = file ? '다운로드' : link === linux ? '명령 보기' : '저장';
+    required.checked = !!choice;
+    analytics.checked = choice === 'all';
+    confirm.disabled = !required.checked;
+    back.hidden = true;
     if (bar.open) bar.close();
     bar.showModal();
   }
@@ -47,9 +64,20 @@
   linux.onclick = () => ask(linux);
   settings.hidden = false;
   bar.oncancel = () => { pending = null; };
-  bar.querySelector('a').onclick = () => {
+  document.getElementById('cookie-cancel').onclick = () => {
     pending = null;
     bar.close();
+  };
+  required.onchange = () => { confirm.disabled = !required.checked; };
+  bar.querySelector('a').onclick = () => {
+    back.hidden = false;
+    back.textContent = pending && pending !== linux ? '다운로드로 돌아가기' : '쿠키 선택으로 돌아가기';
+    bar.close();
+  };
+  back.onclick = () => {
+    back.hidden = true;
+    (pending || settings).focus();
+    bar.showModal();
   };
 
   function update(value) {
@@ -57,9 +85,7 @@
     choice = value;
     if (bar.open) bar.close();
     linux.hidden = !!choice;
-    for (const button of bar.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(choice === button.value));
-    }
+    back.hidden = true;
     for (const [link, href] of links) {
       if (choice) {
         link.setAttribute('href', href);
@@ -100,19 +126,19 @@
     }
   }
 
-  for (const button of bar.querySelectorAll('button')) {
-    button.onclick = () => {
-      const link = pending;
-      pending = null;
-      try {
-        document.cookie = 'sunlight_choice=' + button.value + '; Path=/sunlight/; Max-Age=' + lifetime + '; Secure; SameSite=Lax';
-      } catch { /* If cookies are blocked, keep the choice for this page only. */ }
-      previousSaved = !!readChoice();
-      update(button.value);
-      if (link === linux) document.querySelector('#linux pre.command')?.focus();
-      else if (link) { link.focus({ preventScroll: true }); link.click(); }
-    };
-  }
+  confirm.onclick = () => {
+    if (!required.checked) return;
+    const value = analytics.checked ? 'all' : 'essential';
+    const link = pending;
+    pending = null;
+    try {
+      document.cookie = 'sunlight_choice=' + value + '; Path=/sunlight/; Max-Age=' + lifetime + '; Secure; SameSite=Lax';
+    } catch { /* If cookies are blocked, keep the choice for this page only. */ }
+    previousSaved = !!readChoice();
+    update(value);
+    if (link === linux) document.querySelector('#linux pre.command')?.focus();
+    else if (link) { link.focus({ preventScroll: true }); link.click(); }
+  };
   const initialChoice = readChoice();
   let previousSaved = !!initialChoice;
   update(initialChoice);

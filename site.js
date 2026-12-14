@@ -191,6 +191,7 @@ if (command && copy && navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(command.textContent);
       status.textContent = '복사했습니다.';
+      document.dispatchEvent(new Event('sunlight:linux-copied'));
     } catch {
       status.textContent = '위 명령을 직접 선택해 복사하세요.';
     }

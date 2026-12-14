@@ -11,9 +11,9 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="fonts/reader-regular.woff2?v=7" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/reader-bold.woff2?v=7" crossorigin>
-  <link rel="stylesheet" href="site.css?v=12">
+  <link rel="stylesheet" href="site.css?v=13">
   <script src="site.js?v=9" defer></script>
-  <script src="stats.js?v=4" defer></script>
+  <script src="stats.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -25,25 +25,6 @@
       </nav>
     </div>
   </header>
-  <dialog id="stats" aria-labelledby="cookie-title">
-    <div class="stats-inner">
-      <div>
-        <h2 id="cookie-title">쿠키 선택</h2>
-        <p id="download-name" hidden></p>
-      </div>
-      <p id="download-intro" hidden>원문과 번역을 나란히 읽고, 요약에서 쪽 번호를 눌러 근거를 바로 확인하세요.</p>
-      <div class="cookie-checks">
-        <label><input id="essential" type="checkbox" required> <span>선택을 기억하는 쿠키에 동의합니다. <small>필수</small></span></label>
-        <label><input id="analytics" type="checkbox"> <span>재방문 분석 쿠키를 허용합니다. <small>선택</small></span></label>
-        <a href="#site-privacy">쿠키 사용 안내</a>
-      </div>
-      <div class="stats-actions">
-        <button type="button" id="cookie-cancel">취소</button>
-        <button type="button" id="cookie-confirm" disabled>다운로드</button>
-      </div>
-    </div>
-  </dialog>
-  <noscript><p class="shell">다운로드하려면 브라우저에서 자바스크립트를 켜고 쿠키 사용 범위를 선택하세요.</p></noscript>
 
   <main id="main">
     <section class="hero" aria-labelledby="title">
@@ -322,7 +303,6 @@
           <summary><span>Linux 서버</span><small>Ubuntu 20.04 이상, x86-64</small></summary>
           <div class="answer" id="linux">
             <p>논문은 서버에 저장하고 내 PC의 브라우저에서 읽습니다.</p>
-            <button type="button" id="show-command" hidden>설치 명령 보기</button>
             <!-- release:linux -->
             <p class="sub linux-hash" data-file="sunlight-2.0.5-linux-x64.tar.gz" data-sha256="5d90066d48640f2d1cbede8c89d5eabc2aec74d0cd9361698d1133ff320e1f41">sunlight-2.0.5-linux-x64.tar.gz (2.0.5 · 23.2 MB · 2026. 12. 14.) SHA-256 <code>5d90066d48640f2d1cbede8c89d5eabc2aec74d0cd9361698d1133ff320e1f41</code></p>
             <p>SSH로 서버에 접속한 뒤 아래 세 줄을 한 번에 붙여 넣으세요. 파일의 확인값이 일치하면 설치가 시작됩니다.</p>
@@ -571,11 +551,10 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
         </details>
         <details id="site-privacy"><summary>홈페이지 쿠키와 방문 통계</summary>
           <div class="answer">
-            <p><strong>필수 쿠키</strong>는 이 브라우저에서 선택한 내용을 180일 동안 기억합니다. 분석 쿠키를 허용하지 않아도 모든 파일을 받을 수 있습니다.</p>
-            <p>방문 시 Google Analytics에 페이지 조회, 스크롤, 링크·다운로드 클릭, 유입 경로와 기기·브라우저 정보를 보냅니다. 기본적으로 분석 쿠키는 쓰지 않습니다. 앱 사용 기록과 파일 내용은 보내지 않습니다.</p>
-            <p><strong>분석 쿠키</strong>를 허용하면 재방문을 구분하고 사용법 열람과 영상 재생도 집계합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 정보 처리 방식</a></p>
-            <p>통신 과정에서 IP 주소가 Google에 전달되며 대략적인 지역을 파악하는 데 쓰일 수 있습니다. 페이지 하단의 ‘쿠키 선택’에서 언제든 바꿀 수 있습니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>는 보안을 위해 접속 IP 주소를 기록합니다.</p>
-            <button type="button" id="cookie-return" hidden>이전 화면으로 돌아가기</button>
+            <p>Google Analytics로 방문 수, 유입 경로, 기기와 브라우저, 영상 재생, 사용법 열람, 다운로드 클릭을 집계합니다. 재방문을 구분하는 데 쿠키를 사용할 수 있습니다. 앱 사용 기록과 파일 내용은 보내지 않습니다.</p>
+            <p>접속 IP 주소는 Google에 전달되며 대략적인 지역을 파악하는 데 쓰일 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 정보 처리 방식</a> · <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages의 보안 로그</a></p>
+            <button id="stop-stats" type="button" hidden>이 브라우저에서 방문 통계 끄기</button>
+            <p id="stats-status" role="status" hidden></p>
           </div>
         </details>
         <details><summary>자료 백업과 복원</summary>
@@ -637,7 +616,7 @@ sunlight autostart on     # 서버 재시작 시 자동 실행</code></pre>
     <a class="brand" href="#main"><img src="favicon.svg" alt="" width="20" height="20">Sunlight</a>
     <a href="https://github.com/suffier1/sunlight">GitHub</a>
     <a href="https://github.com/suffier1/sunlight/issues">문제 제보(공개)</a>
-    <button type="button" id="cookie-choice" hidden>쿠키 선택</button>
+    <a href="#site-privacy">방문 통계</a>
     <a href="#main">맨 위로 ↑</a>
   </footer>
 </body>

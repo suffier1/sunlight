@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Sunlight Text";
-  src: url("fonts/reader-regular.woff2?v=7") format("woff2");
+  src: url("fonts/reader-regular.woff2?v=8") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "Sunlight Text";
-  src: url("fonts/reader-bold.woff2?v=7") format("woff2");
+  src: url("fonts/reader-bold.woff2?v=8") format("woff2");
   font-weight: 700;
   font-display: swap;
 }

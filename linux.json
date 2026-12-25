@@ -1,9 +1,9 @@
 {
-    "version":  "2.0.8",
+    "version":  "2.0.9",
     "page":  "https://suffier1.github.io/sunlight/#linux",
-    "file":  "sunlight-2.0.8-linux-x64.tar.gz",
-    "size":  24028141,
-    "sha256":  "74f396d99a21a943437d130238bba598afbfe676fbc2fb75014092f54d0dfdc1",
-    "date":  "2026-12-22",
-    "signature":  "CaHTzo3leV4a1CHnRKeuTYxgPztz6/i2GQEV0CC3yXiNHa03wNam7eahdoRvVwHISQMGRKDvls+TncJyzEAB0jF6CricuaS8KDw0sjEtczsnuJ4nXCnQFayzJ0RIiomGQMgYjcpWxp9gJINmISkaNkB+etzFfgO/QA1bbcCpBW1P4qIe1RLy3it64/kNrYFMbB92kSBsim0l4kpq3vtckQtnkNSs/ijLfwizvx5g3XumkPmgrzJd8apllszcH78wcgcRb9SWEg+sp7Uy2cHIANcVnzXgsSZQPZ5y8tleDzWrGPEDDMI67gnijRB+96kp510y2ZAU5cd3fkA7tw1kAJwROG4LVh6iFrxV7YV+SVNyRKMve7P4xaPtFC6zdwz9Bxd2Bk59vPintoZuYWFb/J1K9aa/1NM0GUmH2Y2w/nkR4D5IVgwXdP/THWEV915boFb6fT1aw/LaXLaGcubKx5UNaL7GcxnAEKj2JGvb3ouwRy9+MqCdbcsYcmOmkOzL"
+    "file":  "sunlight-2.0.9-linux-x64.tar.gz",
+    "size":  24423407,
+    "sha256":  "4886b3af190d777ccbbd9aab260df9c3dca98e5083f0736854320466391c37d7",
+    "date":  "2026-12-25",
+    "signature":  "fbiIElbMK1BjvDzzQ8mnhflxx3Efw8UTdvQfAp0TNvfKKLhTE0T1VdBTvgYa/QueFIZfdnSX2rfzpnR5ksAJ2ZbDv7SXbOMVGsDPy0s5lUkif9b2gMTzug+DVtTJXiszjNnIukBvrr0LJdkVVMLM+CTfBmrKMWsj3HtaNcPbCrXHW0OS4h3S701KyETGHeMRjlph9NLLS+Nx2pnqCuObRrFiCJ7DO8SnnTyEYLM1t4katZG8Gk8rdr+uoBJqM+q+gRiHHzXAub47JFJgVcHMBbV7ruplrXdd0LlveS+m6zRHGXgBfkAEtnNo6vS1zhe/ikacXrEF5mOcMB1nJMZ+ZsMD+5wbWMDRmTbMIqr1M1QPDbyTsqaHQ1iOu63zoPzJMV8sAcARQcAjSbJf/THmmTPVkNx5OCISrUC6gkzZOe5QE1mZ8mWXTxzcsFDMIedLQM7ka0jLaAzKCVUYdor6+/llEsp1jRNRLFnuiYQmBbpTIrioInrSdZR8iIcftLa0"
 }
